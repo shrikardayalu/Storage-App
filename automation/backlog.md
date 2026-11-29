@@ -66,7 +66,8 @@ When Search Console has data, real queries beat anything on this list.
 | open | optimize iphone storage explained | What it keeps on the phone, when it fails to help | Shrinking shrinks the iCloud copy too |
 | open | does deleting photos from iphone delete from icloud | Sync is not backup | Shrink instead of delete |
 | open | how to back up iphone photos before deleting | Mac, PC, external drive, a second cloud | Safety before cleanup |
-| open | icloud storage full what to delete | Photos, backups, messages, mail in order of size | Smaller library, smaller bill |
+| published | icloud storage full what to delete | `icloud-storage-full-what-to-delete` | Smaller library, smaller bill |
+| open | delete old iphone backup icloud | Search results lead with it; which backup is safe to delete after an upgrade, the 180-day rule (Apple 108922) | Clean up before upgrading |
 | open | is icloud+ worth it | What 50 GB / 200 GB / 2 TB buys vs trimming the library | Cheaper to shrink |
 
 ## Adjacent: sharing and transfer

@@ -2,6 +2,16 @@
 
 One entry per run, newest first. Each says what changed, why it was picked, where the facts came from, and what to check later. Entries marked **device check** have steps a person should confirm on a real iPhone.
 
+## 2026-11-29 · new guide · `icloud-storage-full-what-to-delete`
+
+- **Keyword:** icloud storage full what to delete (secondary: icloud storage full what to do, why is my icloud full, what happens when iCloud storage is full).
+- **Why:** Search Console (28 days) shows "icloud storage full", "icloud full", "icloud space full", "icloud storage almost full", "icloud storage full what to do" and "why is my icloud full" landing on iphone-storage-full-icloud-has-space at positions 48-57; that page targets the opposite problem (phone full, iCloud not). Backlog row "icloud storage full what to delete" was open. The results are Engadget, TechRadar, Tom's Guide, iPhoneLife, IONOS and MacPaw tip lists plus Apple 108922; most skip the over-the-limit trap (deleted photos bypass Recently Deleted) or bury it, and none puts the deletions in a safe order. Adjacent iCloud & backup page; the last two were core (videos, photos).
+- **Sources (opened this run, read through fetch summaries):** Apple Support 108922, "Manage your iCloud storage" (5 GB free; what stops when full; Settings → name → iCloud → Storage / Manage Account Storage; Recommended for You on iOS 17+; Backups → device → turn off apps → Turn Off, some apps always backed up; Turn Off and Delete from iCloud → Turn Off and Delete; deleting a backup turns off iCloud Backup; 180 days after stopping; a restoring backup can't be deleted; Photo Library in backup without iCloud Photos; deletes everywhere with iCloud Photos; Recently Deleted 30 days and not counted; over the limit deletes are immediate and unrecoverable; Messages attachments steps for iOS 26+; delete conversation; Mail delete, Trash, iCloud Mail Cleanup; Files → Browse → iCloud Drive → More → Select → Delete). Apple Support 108047, "iCloud+ plans and pricing" (50 GB, 200 GB, 2 TB, 6 TB, 12 TB; prices vary by country). iPhone User Guide, "Subscribe to iCloud+ on iPhone" (Storage → Manage Plan). App claim from docs/PRICING.md (Pro: shrink videos, Live Photos to stills).
+- **Inference, not stated by Apple:** that a smaller copy replacing the original lowers iCloud usage (same as the 2026-11-23 page). Left out: US prices (vary by country), anything about how fast the iCloud meter updates.
+- **Links:** out to iphone-storage-full-icloud-has-space, delete-duplicate-photos-iphone, empty-recently-deleted-iphone, live-photos-storage-iphone, compress-videos-iphone; in from iphone-storage-full-icloud-has-space ("If it's iCloud that's full instead"). `updated` not bumped there.
+- **Device check:** on iOS 26/27, the **Recommended for You** row on the iCloud screen; the Messages path **contact name → Photos → Edit → Select Photos → Delete → Delete Attachment**; the Mail path **More → Cleanup Recommendations → iCloud Mail Cleanup**.
+- **Check on 2026-12-27:** indexed? Impressions for "icloud storage full" moving off the has-space page?
+
 ## 2026-11-27 · new guide · `cut-middle-of-video-iphone`
 
 - **Keyword:** how to cut out the middle of a video on iphone (secondary: cut out part of a video on iphone, delete part of a video, Photos two-clip workaround).

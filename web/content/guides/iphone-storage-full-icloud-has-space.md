@@ -89,7 +89,7 @@ One more catch from Apple's iCloud page: if you're already **over** your iCloud 
 
 ## If it's iCloud that's full instead
 
-If **Settings → [your name] → iCloud** is the screen showing a full bar, Apple's iCloud storage page suggests:
+If **Settings → [your name] → iCloud** is the screen showing a full bar, Apple's iCloud storage page suggests the steps below. For the full order, and the deletions to avoid, see [what to delete when iCloud storage is full](/guides/icloud-storage-full-what-to-delete).
 
 1. Check **Recommended for You** on the iCloud screen for quick wins.
 2. Open **Storage** (or **Manage Account Storage**) → **Backups**, tap your device, and turn off apps you don't need backed up. You can also choose **Turn Off and Delete from iCloud** for a backup you no longer need.
