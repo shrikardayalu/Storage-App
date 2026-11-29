@@ -4,7 +4,7 @@ Format: ~60 s (~230 words) vertical cartoon short, ~3.7 words/s, one steady dead
 Tone: wry and calm. The leak is the joke, the Syria withdrawal is the serious turn (no `<chuckle>` there).
 Ending: callback twist (the world's backup keeps only what can't be replaced; your phone backs up everything),
 with a light plug in the last ~5 s.
-Status: **draft, waiting for a hook pick and approval.**
+Status: **approved 2026-11-29 with hook A** and the new standard plug.
 
 ## Facts and sources
 - The Svalbard Global Seed Vault opened in 2008, blasted into the mountain Platåfjellet near Longyearbyen on
@@ -35,7 +35,7 @@ Status: **draft, waiting for a hook pick and approval.**
 - Longyearbyen's polar bear warning sign at the edge of town is real and famous.
 - "One copy of each, only what can't be replaced" is the vault's job (safety duplicates of gene bank seeds), told as
   the story's moral. "Forty copies of the same sunset" is an everyday line, not a statistic.
-- App line: "cleans up gigabytes in minutes" is the backed claim in `docs/PRICING.md`.
+- App line: "cleans up gigabytes of your phone storage in minutes" is the backed claim in `docs/PRICING.md`; "try it free" is true (the free scan and free cleanup by hand).
 
 ## Script (with hook A)
 ```
@@ -58,9 +58,9 @@ So they asked the ice for their copies.
 Thirty-eight thousand seeds came out of the mountain and grew again in Lebanon and Morocco.
 <short pause> The world's backup keeps one copy of each, only what can't be replaced.
 Your phone backs up everything. Forty copies of the same sunset.
-SimpleShrink cleans up gigabytes in minutes. Link in bio.
+SimpleShrink cleans up gigabytes of your phone storage in minutes. Try it free today, link in bio.
 ```
-About 248 words, roughly 67 s at 3.7 words/s. Two tags. Note: "thirty-eight thousand seeds" is really 38,073
+About 256 words, roughly 69 s at 3.7 words/s. Two tags. Note: "thirty-eight thousand seeds" is really 38,073
 *samples* (each many seeds); say "samples" if you want it exact, at the cost of a stiffer word.
 
 ## Hook options (2026-11-29, pick one)

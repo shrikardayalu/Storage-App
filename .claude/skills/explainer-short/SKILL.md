@@ -21,8 +21,12 @@ plug is a small thank-you at the end.
   storage. The payoff of the story lands fully before any plug starts.
 - The plug fits in the last ~5-15 s. It is one or two sentences, in the same narrator
   voice and pace, and the video ends on it.
+- **Standard plug (since 2026-11-29):** "SimpleShrink cleans up gigabytes of your phone storage in minutes. Try it
+  free today, link in bio." The older "SimpleShrink cleans up gigabytes in minutes. Link in bio." was too quick a
+  mention: it never said what gets freed (phone storage) or what to do (try it free). Retention doesn't dip much on a
+  plug this short, so use the full line. Only the callback line before it changes per video.
 - Give up detail before you give up naturalness. Leave out features, prices, "Pro" and
-  any list. Say one benefit, the name, and at most "link in bio" or "free to try".
+  any list. Say one benefit (phone storage freed), the name, "try it free today" and "link in bio".
 - It must never feel like the story was a trick. No "but first", no "this video is
   sponsored by", and no hard turn like the "Wants and Needs" style.
 
@@ -31,7 +35,8 @@ Use one of these endings (rotate them across videos):
 1. **Callback twist (default).** The story's ironic last line turns to the viewer's
    phone, and then a quick plug follows.
    Example (a hoarder who filled five houses): "...which is why your camera roll has
-   4,000 screenshots. SimpleShrink cleans up gigabytes in minutes. Link in bio."
+   4,000 screenshots. SimpleShrink cleans up gigabytes of your phone storage in minutes.
+   Try it free today, link in bio."
 2. **Self-aware thank-you.** After the payoff, the narrator says something short and honest,
    10-15 s at most: "Thanks for watching. We built an app called SimpleShrink. If your
    phone's always full, you can try it free." No hype words.
@@ -159,6 +164,10 @@ only), each with a short label for its angle (strange action, contradiction, mon
 needs, and a matching title. Say which one you recommend and why in one line, and note what in the rest of the script
 or the build would change for each. The user picks before the voice is made. Save the options in `SCRIPT.md` next to
 the script.
+- **Write each hook out in full, in chat too.** For every option, show the exact words the narrator would say (its one
+  or two lines, in a code block, in TTS form), then its title, first frame and changes. A one-line summary of the idea
+  ("B, nearly lost to a rainy winter") is not a hook option; the user has to be able to read and compare the real lines
+  without opening `SCRIPT.md`. (User feedback, 2026-11-29.)
 
 ## Script format (every time a script is shown or saved)
 Whenever the user asks for a script, give it in the form it gets pasted into the TTS, in a code block in chat and the

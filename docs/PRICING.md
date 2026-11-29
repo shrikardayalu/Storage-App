@@ -53,6 +53,10 @@ Claims that social posts, shorts and the site may use, with what backs them:
   library. Video shrinking is a Pro tool, so say it about the app as a whole
   and don't promise it on the free tier. Keep it at "gigabytes"; don't quote
   "30 GB" as what everyone gets.
+- **"Try it free today."** True because the app is free to download, scan and
+  clean by hand. It means the free tier, not a trial of Pro (there is none).
+  Standard shorts plug since 2026-11-29: "SimpleShrink cleans up gigabytes of
+  your phone storage in minutes. Try it free today, link in bio."
 
 No free trial, by choice: cleanup is a one-and-done job, so a trial would let
 people free their space and cancel without paying. The free scan (which shows
