@@ -2,6 +2,17 @@
 
 One entry per run, newest first. Each says what changed, why it was picked, where the facts came from, and what to check later. Entries marked **device check** have steps a person should confirm on a real iPhone.
 
+## 2026-11-30 · improve (Search Console) · `video-too-large-to-send-iphone`, `high-efficiency-vs-most-compatible-iphone`, `iphone-storage-full-icloud-has-space`, `iphone-system-data-too-large`
+
+- **Why:** first real Search Console read (Nov 16-28). Impressions rose from 0 to about 220 a day; 9 clicks in total. Question-shaped pages hold positions 7 to 10; broad how-tos sit at 40 to 90. Three page-1 pages had about 450 impressions and 4 clicks (all on System Data). video-too-large-to-send-iphone had the most impressions (324), mostly iMessage length and size searches at 17 to 20.
+- **video-too-large-to-send-iphone (skill option c):** new section "How long a video can you send on iMessage?" and a blurry-after-sending FAQ. Apple publishes no number, so the section says so and gives only what Apple states in "Take and edit photos or videos in Messages on iPhone" (iph3d039f23): carriers may set attachment size limits; iPhone may compress photo and video attachments when necessary. Read through a fetch summary, not verbatim. No 100 MB or minutes figure, because the third-party figures disagree. Description now names iMessage. `updated` bumped.
+- **Title and description tests (option b).** Compare click rate on 2026-12-28.
+  - high-efficiency-vs-most-compatible-iphone: seoTitle "High Efficiency vs Most Compatible: Which iPhone Format?" → "High Efficiency vs Most Compatible: Which Is Better?". Description now leads with "the difference" and "which is better" (the two top queries).
+  - iphone-storage-full-icloud-has-space: seoTitle "iPhone Storage Full but iCloud Has Space? Why It Happens" → "iPhone Full but iCloud Has Space (Even 2 TB)? Here's Why". Description now opens with the 2 TB situation and "doesn't free up space on iPhone".
+  - iphone-system-data-too-large: seoTitle "Why Is iPhone System Data So Large? How to Shrink It" → "Why Is iPhone System Data So Big? What Actually Helps". Description now opens with "iOS & System Data too big?" and is cut to 151 characters (was 164).
+- **Topic rule:** the skill and backlog now prefer question and "X vs Y" topics with weak results. The iMessage backlog row is marked dropped (folded in).
+- **Check on 2026-12-28:** click rate on the three retitled pages; does video-too-large-to-send-iphone move onto page 1 for the iMessage queries?
+
 ## 2026-11-29 · new guide · `icloud-storage-full-what-to-delete`
 
 - **Keyword:** icloud storage full what to delete (secondary: icloud storage full what to do, why is my icloud full, what happens when iCloud storage is full).

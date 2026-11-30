@@ -8,6 +8,8 @@ Candidates for new guides. The `seo` skill picks from here when there's no Searc
 
 When Search Console has data, real queries beat anything on this list.
 
+**What the first data says (2026-11-30, 13 days):** question and comparison searches with weak results reach page 1 within days (high-efficiency-vs-most-compatible, iphone-storage-full-icloud-has-space, iphone-system-data-too-large: positions 7 to 10). Broad how-tos that Apple and big publishers answer well sit at 40 to 90 (compress, trim, delete duplicates). So when choosing between open rows, prefer the ones phrased as a question or an "X vs Y" / "X but Y" where the current results are forums and content farms, and give broad how-tos a narrower angle first.
+
 ## Core: free up space
 
 | Status | Keyword | Angle | Tie-back |
@@ -75,7 +77,7 @@ When Search Console has data, real queries beat anything on this list.
 | Status | Keyword | Angle | Tie-back |
 | --- | --- | --- | --- |
 | published | video too large to send iphone | `video-too-large-to-send-iphone` | Video shrink |
-| open | imessage video length limit | Search Console shows impressions; needs an Apple source for any limit, else fold into video-too-large-to-send-iphone | Video shrink |
+| dropped | imessage video length limit | Folded into `video-too-large-to-send-iphone` on 2026-11-30: Apple publishes no number, so it's a section there, not a page | Video shrink |
 | open | share video with icloud link iphone | Copy iCloud Link: steps, how long the link lasts (not on Apple's sharing pages checked 2026-11-20; find a source) | Video shrink |
 | open | airdrop not working iphone | Range, Wi-Fi/Bluetooth, Everyone for 10 Minutes, over-the-internet fallback | Sending big videos |
 | open | how to email a large video from iphone | Mail Drop and its limits | Video shrink |

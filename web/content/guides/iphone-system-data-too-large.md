@@ -1,7 +1,7 @@
 ---
 title: "Why Is iPhone System Data So Large? (And How to Shrink It)"
-seoTitle: "Why Is iPhone System Data So Large? How to Shrink It"
-description: "System Data (formerly “Other”) is caches, logs, and temporary files iOS manages itself. Here's what's in it, why it balloons, and the fixes that actually reduce it."
+seoTitle: "Why Is iPhone System Data So Big? What Actually Helps"
+description: "iOS & System Data too big? System Data is caches, logs, and temporary files iOS manages itself. What's in it, why it balloons, and the fixes that work."
 topic: free-up-space
 primaryKeyword: "iphone system data too large"
 published: 2026-10-20

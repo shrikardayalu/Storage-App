@@ -1,11 +1,11 @@
 ---
 title: "Video Too Large to Send on iPhone? Four Ways to Get It There"
 seoTitle: "Video Too Large to Send on iPhone? How to Send It Anyway"
-description: "When a video is too big for a text or email, use AirDrop, Mail Drop (up to 5 GB), trimming, or a smaller copy. Steps for each, from Apple's own guides."
+description: "Video too big for iMessage, a text, or email? What Apple says about Messages limits, plus AirDrop, Mail Drop (up to 5 GB), trimming, or a smaller copy."
 topic: sharing-and-transfer
 primaryKeyword: "video too large to send iphone"
 published: 2026-11-20
-updated: 2026-11-20
+updated: 2026-11-30
 illustration: ill-video
 related:
   - compress-videos-iphone
@@ -15,6 +15,8 @@ ctaTitle: "Make the video small enough to send"
 ctaBody: "{app} lists your largest videos first and can shrink or trim supported ones, so the next long clip fits in a message without you deleting it."
 quickAnswer: "If the person is nearby, use **AirDrop**: in **Photos**, tap the video, tap **Share**, tap **AirDrop**, and pick their device. If they aren't, send it by email with **Mail Drop**: tap **Share → Mail**, and when the video is over your email provider's limit, Mail offers to send it through iCloud as a download link, for attachments up to 5 GB. Otherwise, **trim** the video in Photos or make a smaller copy so it fits."
 faq:
+  - q: "Why does my video look blurry after I send it in Messages?"
+    a: "Apple says iPhone may compress photo and video attachments when necessary, so a long video can arrive at lower quality. To send it at full quality, use AirDrop or Mail Drop instead."
   - q: "Does Mail Drop use up my iCloud storage?"
     a: "No. Apple says Mail Drop attachments don't count against your iCloud storage. There's a separate 1 TB Mail Drop limit, and each attachment expires after 30 days, which frees that space again."
   - q: "Can the other person open a Mail Drop link on a non-Apple device?"
@@ -37,6 +39,17 @@ There are four:
 | Mail Drop | They're far away, or don't use Apple devices | 5 GB per message |
 | Trim | Only part of the video matters | Whatever's left |
 | Smaller copy | It has to go through a text or a messaging app | Whatever the copy comes to |
+
+## How long a video can you send on iMessage?
+
+Apple doesn't publish a maximum length or file size for videos in Messages. Any figure you see quoted online is someone's own test, and those tests disagree. What Apple does say, in its guide to [photos and videos in Messages](https://support.apple.com/guide/iphone/take-and-edit-photos-or-videos-iph3d039f23/ios):
+
+- **Your carrier may set size limits for attachments.** This matters most for green-bubble texts (SMS and MMS), which go through your carrier rather than iMessage.
+- **iPhone may compress photo and video attachments when necessary.** A long video can arrive smaller and blurrier than the one you shot.
+
+So the limit is really about file size, not minutes. A minute of 4K video is much bigger than a minute of 1080p, which is why one long clip sends fine and a shorter one doesn't. To see roughly how big a minute is at your settings, open **Settings → Camera → Record Video**.
+
+If the video won't send, or the other person needs it at full quality, use AirDrop or Mail Drop below instead of Messages.
 
 ## Send it with AirDrop (nearby Apple devices)
 

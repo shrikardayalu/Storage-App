@@ -48,6 +48,12 @@ c. A page at positions 5 to 20: make it more complete (missing sub-question,
    table, FAQ) and link to it from more pages.
 d. Guides that should link to each other and don't: add the links.
 
+Prefer question-shaped topics ("why is…", "does…", "X vs Y", "X but Y")
+whose results are forums, content farms, or vendor blogs. On this site they
+reach page 1 within days, while broad how-tos that Apple Support answers sit
+past position 40 (Search Console, 2026-11-30). A broad how-to still needs a
+narrower angle (step 3).
+
 Without data, take an `open` row from the backlog. Keep the week mixed: about
 two core, one or two adjacent, a comparison every week or two. Check the log
 so you don't write three of one kind in a row.

@@ -1,7 +1,7 @@
 ---
 title: "iPhone Storage Full but iCloud Has Space? Here's Why, and What Helps"
-seoTitle: "iPhone Storage Full but iCloud Has Space? Why It Happens"
-description: "iCloud storage doesn't add room to your iPhone. How the two meters differ, the one setting that lets iCloud hold your photos for you, and what to do next."
+seoTitle: "iPhone Full but iCloud Has Space (Even 2 TB)? Here's Why"
+description: "Have 2 TB of iCloud and your iPhone is still full? iCloud doesn't free up space on iPhone by itself. Why, and the one setting that makes it help."
 topic: icloud-and-backup
 primaryKeyword: "iphone storage full but icloud has space"
 published: 2026-11-23
