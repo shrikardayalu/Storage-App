@@ -5,7 +5,7 @@ Tone: wry and warm. The staged eating photo, the vetoed nude and Chuck Berry are
 quiet turn (no `<chuckle>` there).
 Ending: callback twist (NASA kept one picture of each thing; you kept 116 of one brunch), with a light plug in the
 last ~5 s.
-Status: **draft, hook not picked yet.**
+Status: **hook C picked 2026-11-30**; script reworked around it (below). Not built yet.
 
 ## Facts and sources
 - 1977: NASA launched Voyager 1 and 2, both headed out of the solar system. Each carries a 12-inch gold-plated copper
@@ -39,7 +39,40 @@ Status: **draft, hook not picked yet.**
 - App line: "cleans up gigabytes of your phone storage in minutes" is the backed claim in `docs/PRICING.md`; "try it
   free" is true (the free scan and free cleanup by hand).
 
-## Script (with hook A)
+## Script (with hook C, picked 2026-11-30)
+```
+NASA sent aliens a picture of humans with no clothes on. <short pause> Well. Almost.
+The plan was a naked couple, for science. NASA said no. The aliens got silhouettes.
+It was one of a hundred and sixteen pictures meant to explain all of Earth.
+In nineteen seventy-seven, two Voyager probes were about to leave the solar system. Forever.
+So Carl Sagan's team made them a record. Gold-plated copper, with a needle, and instructions drawn on the cover.
+Hello in fifty-five languages. Whale songs. A kiss. Ninety minutes of music.
+Then the pictures. DNA. The planets. A supermarket.
+They wanted to show how humans eat, but no photo did it right.
+So they staged one. A woman licking an ice cream, a man biting a sandwich, and a man pouring water into his mouth from a jug.
+The music went from Bach to Beethoven, and exactly one rock song. Chuck Berry.
+On TV, a comedian predicted the aliens' first reply. <short pause> Send more Chuck Berry.
+Then, in nineteen ninety, Sagan asked for one last picture.
+Six billion kilometers from home, Voyager turned around and photographed Earth.
+It came out smaller than a single pixel. A pale blue dot.
+A hundred and sixteen pictures to show everything. And the one that said it best showed almost nothing.
+To fit a whole planet, they kept one picture of each thing.
+You have a hundred and sixteen photos of one brunch. <short pause> And in every one, somebody's blinking.
+SimpleShrink cleans up gigabytes of your phone storage in minutes. Try it free today, link in bio.
+```
+About 255 words, roughly 69 s at 3.7 words/s. Four tags.
+
+What changed for hook C, and why it holds together:
+- The naked-couple line moved up to second, as the answer to "Almost." (silhouettes), so the gag pays off inside
+  ~6 s and the viewer gets a laugh before the setup starts.
+- The new third line brings in the 116 right away, so the bigger question (what else did they pick?) carries the
+  middle, and the brunch callback still has its number.
+- Sagan is now named on the record line, since the hook no longer introduces him.
+- The hook's "Almost." comes back at the turn: the picture that said it best "showed almost nothing". That echo is
+  the loop.
+- Honesty: the record really carries silhouettes of a nude man and pregnant woman, so "Well. Almost." is accurate.
+
+## Superseded: script with hook A
 ```
 Carl Sagan had to explain all of Earth to aliens. <short pause> In a hundred and sixteen pictures.
 In nineteen seventy-seven, NASA was about to throw two Voyager probes out of the solar system. Forever.
@@ -105,18 +138,19 @@ Dot moves to the top and the record becomes the backstory, so the "one last pict
 away the turn, so the loop closes early; not recommended. ("Almost by mistake" would also need softening: NASA
 hesitated, it wasn't an accident.)
 
-## Shot ideas (rough, for the build)
-- "Carl Sagan had to explain...": low wide on Sagan's desk drowning in photos, a gold record glinting; on "a hundred
-  and sixteen", photos fan out in the air into a grid.
-- "NASA was about to throw two Voyager probes...": whip to a launch pad, a rocket rising past the camera.
+## Shot ideas (rough, for the build; updated for hook C)
+- "NASA sent aliens a picture...": frame 0, low wide on a photo studio, a camera on a tripod, a curtain screen; on
+  "Almost.", the light flips on behind it and two silhouettes appear.
+- "The plan was a naked couple...": a NASA man with a clipboard walks in shaking his head; the photographer shrugs.
+- "one of a hundred and sixteen pictures...": the silhouette print flies up and joins a wall of photos fanning out
+  into a grid around Sagan's desk.
+- "two Voyager probes were about to leave...": whip to a launch pad, a rocket rising past the camera.
 - "So Sagan's team made a record...": slow orbit around the gold record and its etched cover; a needle drops.
 - "Hello in fifty-five languages...": speech bubbles in different scripts float by (no readable text), a whale tail
   splashes, two cartoon faces kiss.
 - "DNA. The planets. A supermarket.": truck along a corkboard wall as each picture pins up on its word.
 - "So they staged one...": a little photo set with a lamp and backdrop; the ice-cream lick, the sandwich bite, the
   water jug splash, each on its word, a photographer's flash.
-- "They planned a photo of a naked couple...": a curtain whips across, two silhouettes, a NASA man with a clipboard
-  shaking his head.
 - "Bach to Beethoven... Chuck Berry": a record player; staid violin, then a sudden guitar riff, the needle bounces.
 - "On TV, a comedian...": an old TV set in a living room, a cartoon family laughing, the screen glows.
 - "Then, in nineteen ninety...": dissolve to the probe drifting in space, slowly turning back toward the Sun.
@@ -129,4 +163,4 @@ hesitated, it wasn't an accident.)
   generic silhouette; no Steve Martin likeness.
 
 ## Caption (draft)
-NASA had 116 photos to explain Earth to aliens 🛰️📀 #space #history #nasa #iphonestorage
+The photo NASA wouldn't send to aliens 🛰️📀 #space #history #nasa #iphonestorage
