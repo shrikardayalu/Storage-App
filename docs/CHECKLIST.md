@@ -104,7 +104,7 @@ Story first, light SimpleShrink plug only at the very end (callback twist by def
 - [ ] **Kodak's 1975 digital camera, shelved.** The first photo took 23 seconds to save. Callback: 4,000 screenshots now.
 - [ ] **Winchester Mystery House.** 38 years of nonstop building, stairs into ceilings. Callback: storage that only grows.
 - [ ] **The Library of Alexandria didn't burn in a day.** It faded from neglect and budget cuts. Myth-buster hook.
-- [ ] **Svalbard seed vault.** The world's seed backup flooded in 2017. What's actually worth backing up. *Script v1 drafted 2026-11-29 with five hooks (`marketing/shorts/svalbard-seed-vault/SCRIPT.md`); waiting for a hook pick.*
+- [ ] **Svalbard seed vault.** The world's seed backup flooded in 2017. What's actually worth backing up. *Script approved 2026-11-29 (hook A). Scratch cut rendered with a placeholder voice (`marketing/shorts/svalbard-seed-vault/svalbard-v1-scratch-voice.mp4`, checks pass); waiting on the Charon narration (VOICE_SCRIPT.md).*
 - [ ] **Vatican Apostolic Archive.** About 85 km of shelves, sealed for centuries. "What's in there?" mystery.
 
 ## Where things are
