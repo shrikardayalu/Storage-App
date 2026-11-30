@@ -5,7 +5,7 @@ Tone: wry and warm. The staged eating photo, the vetoed nude and Chuck Berry are
 quiet turn (no `<chuckle>` there).
 Ending: callback twist (NASA kept one picture of each thing; you kept 116 of one brunch), with a light plug in the
 last ~5 s.
-Status: **hook C picked 2026-11-30**; script reworked around it (below). Not built yet.
+Status: **hook C picked 2026-11-30**, script v2 approved; scratch cut built 2026-11-30 (see NOTES.md), waiting on the Charon take.
 
 ## Facts and sources
 - 1977: NASA launched Voyager 1 and 2, both headed out of the solar system. Each carries a 12-inch gold-plated copper
