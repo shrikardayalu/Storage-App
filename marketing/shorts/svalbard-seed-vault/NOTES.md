@@ -35,6 +35,17 @@ over it: forty copies of the same sunset, then the picker and results screens fo
 - **BNK** (x 1200): ochre plaster room, tiled floor, shelves of seed jars, a desk and two empty chairs, one window.
 - **FLD** (x -800): ploughed rows, low hills, 286 shoots that grow in a wave.
 
+## Status (2026-11-29, v3 final)
+- **Final cut with the Charon narration: `svalbard-v3-final.mp4`** (75.4 s, not in git; full size at
+  `C:/Users/shrik/shorts-studio/out/svalbard/final.mp4`).
+- The take was 76.7 s; `svalbard/tighten.py` cut 14 gaps between lines to 0.35 s (75.3 s). Whisper aligned 257 of 262
+  words; the two years ("two thousand eight", "twenty fifteen") came back as digits and were interpolated from their
+  neighbours. Every line start sits within 0.11 s of the speech onset, so no hand fixes.
+- Checks: motion median 2.2, still frames 4.7 %, -14.3 LUFS, peak -1.1 dBFS, no silences, no black, white or frozen
+  frames. The five "hard cuts" are the four whips and the lights going out.
+- Post caption (draft): The doomsday vault that sprang a leak 🌱🧊 #history #science #arctic #iphonestorage. On TikTok,
+  switch on the "Your brand" content disclosure.
+
 ## Status (2026-11-29, v2)
 - New callback joke (user's ask): "Your phone backs up everything too. Even that blurry photo of the inside of your
   pocket. Twice." The phone now shows a grid of blurry pocket shots, and the two identical ones light up on "Twice".
@@ -74,6 +85,8 @@ over it: forty copies of the same sunset, then the picker and results screens fo
 - An effect that lands on the hook's last word gets eaten by the whip out; start it a word earlier and crossfade
   instead of whipping.
 - Pale water on pale snow disappears: give puddles a dark blue and real size.
+- Whisper writes spoken years as digits; script.txt spells them out, so add them to SPOKEN in align.py next time
+  (here they were interpolated, which was close enough).
 - Long sets (a 27 m hall, open snow) need bigger camera moves than rooms: a 4 m dolly down a long hall measured as
   more than half still frames. Check still frames per shot, not just the total.
 
@@ -81,3 +94,4 @@ over it: forty copies of the same sunset, then the picker and results screens fo
 - Build start: 5-hour window 4 %, weekly 31 % (2026-11-29).
 - Scratch cut done (six new sets, two new hats, a new score and effects, four still rounds, two full renders):
   5-hour window 4 % -> 24 %, weekly 31 % -> 34 %.
+- v2 (rebuilt opening, pocket joke) and the final with the real voice: 5-hour window 24 % -> 52 %, weekly 34 % -> 37 %.
