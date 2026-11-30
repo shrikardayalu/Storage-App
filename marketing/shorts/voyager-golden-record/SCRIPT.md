@@ -39,38 +39,46 @@ Status: **hook C picked 2026-11-30**; script reworked around it (below). Not bui
 - App line: "cleans up gigabytes of your phone storage in minutes" is the backed claim in `docs/PRICING.md`; "try it
   free" is true (the free scan and free cleanup by hand).
 
-## Script (with hook C, picked 2026-11-30)
+## Script v2 (hook C, suspense pass, 2026-11-30)
 ```
 NASA sent aliens a picture of humans with no clothes on. <short pause> Well. Almost.
-The plan was a naked couple, for science. NASA said no. The aliens got silhouettes.
-It was one of a hundred and sixteen pictures meant to explain all of Earth.
-In nineteen seventy-seven, two Voyager probes were about to leave the solar system. Forever.
-So Carl Sagan's team made them a record. Gold-plated copper, with a needle, and instructions drawn on the cover.
-Hello in fifty-five languages. Whale songs. A kiss. Ninety minutes of music.
-Then the pictures. DNA. The planets. A supermarket.
-They wanted to show how humans eat, but no photo did it right.
-So they staged one. A woman licking an ice cream, a man biting a sandwich, and a man pouring water into his mouth from a jug.
-The music went from Bach to Beethoven, and exactly one rock song. Chuck Berry.
+In nineteen seventy-seven, NASA was about to throw two Voyager probes out of the solar system. Forever.
+If anyone out there ever found one, it had to explain who sent it.
+So the astronomer Carl Sagan and his team made a golden record, with playing instructions on the cover.
+Hello in fifty-five languages. Whale songs. Ninety minutes of music.
+And a hundred and sixteen pictures to show aliens everything on Earth.
+DNA. The planets. A supermarket. Most of them were easy.
+Some weren't. They wanted to show how humans eat, but no photo did it right.
+So they staged one. A woman licking an ice cream. A man pouring water into his face.
+For music, exactly one rock song made it. Chuck Berry.
 On TV, a comedian predicted the aliens' first reply. <short pause> Send more Chuck Berry.
-Then, in nineteen ninety, Sagan asked for one last picture.
-Six billion kilometers from home, Voyager turned around and photographed Earth.
+But the hardest picture was the simplest one. What does a human actually look like?
+The honest answer was a naked couple. For science.
+NASA said no. A naked drawing on an earlier probe had already drawn complaints.
+<short pause> So the aliens got silhouettes.
+Then, in nineteen ninety, Sagan asked Voyager for one last picture.
+Six billion kilometers from home, it turned around and photographed Earth.
 It came out smaller than a single pixel. A pale blue dot.
 A hundred and sixteen pictures to show everything. And the one that said it best showed almost nothing.
 To fit a whole planet, they kept one picture of each thing.
 You have a hundred and sixteen photos of one brunch. <short pause> And in every one, somebody's blinking.
 SimpleShrink cleans up gigabytes of your phone storage in minutes. Try it free today, link in bio.
 ```
-About 255 words, roughly 69 s at 3.7 words/s. Four tags.
+About 290 words, roughly 75-78 s at 3.7 words/s (a touch long; fine per the length rule). Four tags.
 
-What changed for hook C, and why it holds together:
-- The naked-couple line moved up to second, as the answer to "Almost." (silhouettes), so the gag pays off inside
-  ~6 s and the viewer gets a laugh before the setup starts.
-- The new third line brings in the 116 right away, so the bigger question (what else did they pick?) carries the
-  middle, and the brunch callback still has its number.
-- Sagan is now named on the record line, since the hook no longer introduces him.
-- The hook's "Almost." comes back at the turn: the picture that said it best "showed almost nothing". That echo is
-  the loop.
-- Honesty: the record really carries silhouettes of a nude man and pregnant woman, so "Well. Almost." is accurate.
+How the suspense runs:
+- The hook asks "naked pictures? to aliens? why, and what does 'almost' mean?" The answer waits until ~45 s.
+- "it had to explain who sent it" sets the stakes; "Most of them were easy. / Some weren't." and "the hardest
+  picture was the simplest one" pull back toward the question twice in the middle without answering it.
+- The staged eating photo and Chuck Berry are small payoffs on the way, so the middle never feels like waiting.
+- The reveal (naked couple, NASA's no, silhouettes) lands right before the turn, then the Pale Blue Dot and the
+  brunch callback close it. "Almost" from the hook echoes in "showed almost nothing".
+- Sagan is introduced once ("the astronomer Carl Sagan and his team"), then just "Sagan".
+- Honesty: the record really carries silhouettes of a nude man and pregnant woman; the earlier probe is Pioneer,
+  whose nude-figure plaque was criticised (Wikipedia, Air & Space).
+
+## Superseded: hook C v1 (reveal in line two)
+The first hook C draft explained the photo in its second line, which closed the question in ~6 s. Replaced by v2.
 
 ## Superseded: script with hook A
 ```
@@ -82,7 +90,7 @@ Then the pictures. DNA. The planets. A supermarket.
 They wanted to show how humans eat, but no photo did it right.
 So they staged one. A woman licking an ice cream, a man biting a sandwich, and a man pouring water into his mouth from a jug.
 They planned a photo of a naked couple. For science. NASA said no. The aliens got silhouettes.
-The music went from Bach to Beethoven, and exactly one rock song. Chuck Berry.
+For music, exactly one rock song made it. Chuck Berry.
 On TV, a comedian predicted the aliens' first reply. <short pause> Send more Chuck Berry.
 Then, in nineteen ninety, Sagan asked for one last picture.
 Six billion kilometers from home, Voyager turned around and photographed Earth.
@@ -141,9 +149,12 @@ hesitated, it wasn't an accident.)
 ## Shot ideas (rough, for the build; updated for hook C)
 - "NASA sent aliens a picture...": frame 0, low wide on a photo studio, a camera on a tripod, a curtain screen; on
   "Almost.", the light flips on behind it and two silhouettes appear.
-- "The plan was a naked couple...": a NASA man with a clipboard walks in shaking his head; the photographer shrugs.
-- "one of a hundred and sixteen pictures...": the silhouette print flies up and joins a wall of photos fanning out
-  into a grid around Sagan's desk.
+  (Only the curtain and light are shown; the couple stays hidden until the reveal near the end.)
+- "And a hundred and sixteen pictures...": photos fan out into a grid around Sagan's desk.
+- "But the hardest picture was the simplest one...": back to the curtain from the opening, now lit, the camera
+  creeping toward it.
+- "NASA said no...": a NASA man with a clipboard walks in shaking his head; on "silhouettes" the curtain drops to
+  two black cut-outs. The photographer shrugs.
 - "two Voyager probes were about to leave...": whip to a launch pad, a rocket rising past the camera.
 - "So Sagan's team made a record...": slow orbit around the gold record and its etched cover; a needle drops.
 - "Hello in fifty-five languages...": speech bubbles in different scripts float by (no readable text), a whale tail

@@ -143,6 +143,19 @@ That is too heavy for this plan. Instead:
   `--gl=angle`, Chrome as `--browser-executable`, `TEMP`/`TMP` set to `C:/remotion-tmp`.
 - Kenney models aren't installed (their download is behind a JS page). Props are built from boxes and textures instead.
 
+## Suspense is the whole game (user rule, 2026-11-30)
+These shorts exist to keep people watching to the end. The viewer should spend the whole video thinking "why would
+they do that?" and stay for the answer.
+- **The hook plants one question, and the script holds it open until late.** The answer to the hook (the reveal, the
+  reason, what really happened) comes in the last third, right before the turn into the ending, never in the first
+  half. On the Voyager short the hook was the near-naked photo; the first draft explained it in line two and the user
+  moved it to the end.
+- **Keep the question alive in the middle.** Every ~15-20 s, add a line that nudges back toward it without answering
+  ("Most of them were easy. Some weren't.", "But the hardest one was the simplest."). Small payoffs (gags, odd facts)
+  can land along the way, as long as the big one waits.
+- **Check every draft:** where does the hook's question get answered? If it's before the last third, move it.
+- **Length: 60-70 s, about 230-270 words at ~3.7 words/s.** Longer is fine if it earns it; don't go much under 60 s.
+
 ## The hook (first line and first frames)
 Most viewers who leave do it in the first ~3 seconds, so the hook decides whether anything else gets seen. Researched
 2026-11-27 on the top story shorts in this style (2D cartoon cards in 3D sets) and on short-form retention write-ups.
