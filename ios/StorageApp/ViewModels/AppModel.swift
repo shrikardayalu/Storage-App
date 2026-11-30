@@ -182,8 +182,12 @@ final class AppModel {
 
     /// Measurements per photo, kept across scans and launches so only new photos are measured again.
     private var photoSignals: [MediaItem.ID: PhotoSignals] = [:]
-    /// Whether the saved measurements have been read from disk yet.
-    private var loadedSavedSignals = false
+    /// Reading the saved measurements from disk, started at most once. Callers
+    /// wait on it, so two that ask at once both see every measurement.
+    private var savedSignalsLoad: Task<Void, Never>?
+    /// The last finished photo check, so a launch with an unchanged library
+    /// shows its numbers at once instead of working them out all over again.
+    private let resultsStore: SavedResultsStore
     /// The measuring that's running, if any. The model owns it, so it carries
     /// on when the screen that asked for it goes away.
     private var junkTask: Task<Void, Never>?
@@ -332,6 +336,7 @@ final class AppModel {
         photoChanges: any PhotoChangeService = MockPhotoLibrary(items: []),
         photoAnalyzer: any PhotoAnalysisService = MockPhotoAnalysis(),
         signalsStore: PhotoSignalsStore = .inMemory,
+        resultsStore: SavedResultsStore = .inMemory,
         folderFiles: any FolderFilesService = MockFolderFiles(files: []),
         restartStore: RestartCoachStore = .inMemory,
         swipeKeptDefaults: UserDefaults? = nil,
@@ -348,6 +353,7 @@ final class AppModel {
         self.photoChanges = photoChanges
         self.photoAnalyzer = photoAnalyzer
         self.signalsStore = signalsStore
+        self.resultsStore = resultsStore
         self.folderFiles = folderFiles
         self.storageHistory = historyStore.load()
         self.deviceStorage = storageHistory.latest
@@ -381,6 +387,8 @@ final class AppModel {
             // A cache: iOS may clear it when space is short, and it's measured again.
             signalsStore: PhotoSignalsStore(fileURL: FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
                 .appendingPathComponent("photo-signals.bin")),
+            resultsStore: SavedResultsStore(fileURL: FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
+                .appendingPathComponent("photo-results.plist")),
             folderFiles: PickedFolderFiles(),
             restartStore: .applicationSupport,
             swipeKeptDefaults: .standard,
@@ -428,10 +436,19 @@ final class AppModel {
         // Show what the last launch found straight away, then check it against
         // the library. Changes never rely on it: each one looks its items up fresh.
         if let items = await photoScanner.lastScan(), !items.isEmpty, libraryScan == nil, !isScanning {
-            let (scan, lists) = await Task.detached(priority: .userInitiated) { Self.organize(items) }.value
+            let store = resultsStore
+            let build = Self.buildStamp
+            let (scan, lists, saved) = await Task.detached(priority: .userInitiated) {
+                let (scan, lists) = Self.organize(items)
+                return (scan, lists, store.load(for: items, build: build))
+            }.value
             if libraryScan == nil {
                 libraryScan = scan
                 self.lists = lists
+                // The last check's answer for exactly this library: the same
+                // numbers it would work out again, shown now. If Photos turns out
+                // to have changed, the scan below works out new ones.
+                if let saved { adopt(saved) }
             }
         }
         await scanLibrary()
@@ -472,6 +489,9 @@ final class AppModel {
             // is already known, so the savings figures don't wait for that.
             junkAnalysisFinished = false
             if junkReport != nil {
+                // An answer from the last launch: the measurements it came from
+                // are needed before it can be worked out again.
+                await loadSavedSignals()
                 await updateJunkReport()
             } else {
                 // A report still being worked out is for the library as it was.
@@ -490,6 +510,7 @@ final class AppModel {
                 junkAnalysisFinished = true
                 liveCheckFinished = true
                 liveAnalysisProgress = 1
+                saveResults()
             }
         } catch let error as PhotoScanError {
             scanError = error
@@ -633,13 +654,9 @@ final class AppModel {
         analysisRun += 1
         let run = analysisRun
         let store = signalsStore
-        if !loadedSavedSignals {
-            loadedSavedSignals = true
-            let saved = await Task.detached(priority: .userInitiated) { store.load() }.value
-            photoSignals.merge(saved) { current, _ in current }
-            // The library changed while the file was being read: start over on the new one.
-            guard !Task.isCancelled else { return }
-        }
+        await loadSavedSignals()
+        // The library changed while the file was being read: start over on the new one.
+        guard !Task.isCancelled else { return }
         let ids = lists.ids
         // Photos kept on a swipe that have since left the library are forgotten,
         // so the saved list doesn't grow for ever. Only with the whole library
@@ -756,7 +773,60 @@ final class AppModel {
         reportTask = nil
         await updateJunkReport()
         junkAnalysisFinished = !Task.isCancelled && libraryScan?.date == scan.date
+        if junkAnalysisFinished { saveResults() }
     }
+
+    /// Reads the measurements saved by earlier launches, once.
+    private func loadSavedSignals() async {
+        if savedSignalsLoad == nil {
+            let store = signalsStore
+            savedSignalsLoad = Task { [weak self] in
+                let saved = await Task.detached(priority: .userInitiated) { store.load() }.value
+                self?.photoSignals.merge(saved) { current, _ in current }
+            }
+        }
+        await savedSignalsLoad?.value
+    }
+
+    /// Shows a saved answer as if the photo check had just finished on this library.
+    private func adopt(_ saved: SavedResults) {
+        junkReport = saved.report
+        junkSaving = saved.report.suggestedBytes
+        allSwipeCandidates = SwipeCandidate.all(from: saved.report)
+        publishSwipeFeed()
+        let livePhotos = lists.convertibleLivePhotos
+        let suggested = livePhotos.filter { saved.liveKeepReasons[$0.id] == nil }
+        liveKeepReasons = saved.liveKeepReasons
+        suggestedLivePhotos = suggested
+        suggestedLiveSaving = suggested.reduce(Int64(0)) { $0 + $1.livePhotoVideoBytes }
+        photoCleanupPlan = PhotoCleanupPlan(report: saved.report, livePhotos: suggested)
+        liveCheckFinished = true
+        liveAnalysisProgress = 1
+        analysisProgress = 1
+        junkAnalysisFinished = true
+    }
+
+    /// Saves the finished answer for the library it was worked out on.
+    private func saveResults() {
+        guard junkAnalysisFinished, let report = junkReport, let keep = liveKeepReasons, let scan = libraryScan else { return }
+        let store = resultsStore
+        let build = Self.buildStamp
+        Task.detached(priority: .utility) {
+            store.save(SavedResults(fingerprint: LibraryFingerprint.of(scan.items), build: build, date: Date(),
+                                    report: report, liveKeepReasons: keep))
+        }
+    }
+
+    /// Changes with every build of the app, so a build that judges photos
+    /// differently never shows an answer an older one worked out.
+    nonisolated static let buildStamp: String = {
+        let info = Bundle.main.infoDictionary
+        let version = "\(info?["CFBundleShortVersionString"] ?? "")-\(info?["CFBundleVersion"] ?? "")"
+        // Builds made while developing keep the same version, so the app's own date tells them apart.
+        let built = Bundle.main.executableURL
+            .flatMap { try? FileManager.default.attributesOfItem(atPath: $0.path)[.modificationDate] as? Date }
+        return "\(version)-\(built?.timeIntervalSince1970 ?? 0)"
+    }()
 
     /// Whether `item` should be measured on this run: not measured yet (or by
     /// an older version), and not one Photos already failed to hand over.

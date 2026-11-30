@@ -233,7 +233,7 @@ public struct JunkRules: Hashable, Sendable {
 }
 
 /// Photos that are the same shot, best first. The first is kept unless the person picks another.
-public struct DuplicateGroup: Identifiable, Hashable, Sendable {
+public struct DuplicateGroup: Identifiable, Hashable, Codable, Sendable {
     public let items: [MediaItem]
     /// True when every copy is the same picture, not just a near-duplicate.
     public let isExact: Bool
@@ -250,13 +250,27 @@ public struct DuplicateGroup: Identifiable, Hashable, Sendable {
         self.id = items.map(\.id).sorted().joined(separator: "|")
     }
 
+    private enum CodingKeys: String, CodingKey { case items, isExact }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(items: try container.decode([MediaItem].self, forKey: .items),
+                  isExact: try container.decode(Bool.self, forKey: .isExact))
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(items, forKey: .items)
+        try container.encode(isExact, forKey: .isExact)
+    }
+
     public func savedBytes(keeping keeper: MediaItem.ID) -> Int64 {
         items.filter { $0.id != keeper }.reduce(0) { $0 + $1.currentBytes }
     }
 }
 
 /// One photo flagged for a single reason.
-public struct JunkFinding: Identifiable, Hashable, Sendable {
+public struct JunkFinding: Identifiable, Hashable, Codable, Sendable {
     public let item: MediaItem
     public let reason: JunkReason
 
@@ -270,7 +284,7 @@ public struct JunkFinding: Identifiable, Hashable, Sendable {
 
 /// Everything the junk finder suggests for the library. Nothing in it is
 /// removed until the person reviews and approves it.
-public struct JunkReport: Hashable, Sendable {
+public struct JunkReport: Hashable, Codable, Sendable {
     public let duplicates: [DuplicateGroup]
     /// Single-photo findings, one reason each. Never includes a duplicate group's member.
     public let findings: [JunkFinding]

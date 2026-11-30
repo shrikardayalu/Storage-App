@@ -325,6 +325,58 @@ final class AppModelTests: XCTestCase {
         XCTAssertFalse(second.isAnalyzing)
     }
 
+    /// The last launch's scan, as `PhotoKitScanService` keeps it, then a fresh scan.
+    private struct RememberingScanner: PhotoScanService {
+        let library: MockPhotoLibrary
+        let remembered: [MediaItem]
+        func access() async -> PhotoAccess { .granted }
+        func requestAccess() async -> PhotoAccess { .granted }
+        func scanLibrary() async throws -> [MediaItem] { try await library.scanLibrary() }
+        func lastScan() async -> [MediaItem]? { remembered }
+    }
+
+    func testAnUnchangedLibraryShowsTheLastAnswerWithoutCheckingAgain() async throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("results-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let results = SavedResultsStore(fileURL: folder.appendingPathComponent("results.plist"))
+        let signals = PhotoSignalsStore(fileURL: folder.appendingPathComponent("signals.bin"))
+        let (library, analysis) = junkLibrary()
+
+        let first = AppModel(photoScanner: library, photoChanges: library, photoAnalyzer: analysis,
+                             signalsStore: signals, resultsStore: results)
+        await first.scanLibrary()
+        await first.findJunk()
+        let expected = try XCTUnwrap(first.junkReport)
+        // Saved off the main thread; give it a moment.
+        for _ in 0..<50 where results.load(for: library.items, build: AppModel.buildStamp) == nil {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+
+        // Nothing can be measured or read back on this launch, so the answer can only be the saved one.
+        let items = try await library.scanLibrary()
+        let scanner = RememberingScanner(library: library, remembered: items)
+        let second = AppModel(photoScanner: scanner, photoChanges: library, photoAnalyzer: MockPhotoAnalysis(),
+                              signalsStore: .inMemory, resultsStore: results)
+        await second.scanIfAllowed()
+        XCTAssertEqual(second.junkReport, expected)
+        XCTAssertEqual(second.saving(for: .duplicates), first.saving(for: .duplicates))
+        XCTAssertTrue(second.junkAnalysisFinished)
+        XCTAssertFalse(second.isAnalyzing)
+
+        // Photos changed since the answer was saved: it's shown first, then worked
+        // out again from the saved measurements, not from none.
+        let grown = MockPhotoLibrary(items: items + [item("new")])
+        let changed = RememberingScanner(library: grown, remembered: items)
+        let third = AppModel(photoScanner: changed, photoChanges: grown, photoAnalyzer: MockPhotoAnalysis(),
+                             signalsStore: signals, resultsStore: results)
+        await third.scanIfAllowed()
+        await third.findJunk()
+        XCTAssertEqual(third.libraryScan?.total.count, items.count + 1)
+        XCTAssertEqual(third.junkReport?.duplicates.count, 1)
+        XCTAssertEqual(third.junkReport?.findings.map(\.id), ["blur"])
+        XCTAssertTrue(third.junkAnalysisFinished)
+    }
+
     func testFindingJunkFlagsCopiesAndBlurButNotGoodPhotos() async {
         let (library, analysis) = junkLibrary()
         let model = AppModel(library: library, analysis: analysis)
