@@ -337,6 +337,7 @@ private struct SwipePhoto: View {
     let preview: SwipePhotoStore.Preview?
     let retry: () -> Void
     let skip: () -> Void
+    @State private var slow = false
 
     var body: some View {
         ZStack {
@@ -364,6 +365,12 @@ private struct SwipePhoto: View {
                         if let progress = preview?.progress {
                             ProgressView(value: progress).frame(maxWidth: 140)
                         }
+                        // Never stuck on a spinner: after a few seconds, a way past it.
+                        if slow {
+                            Button("Skip photo", action: skip)
+                                .font(.subheadline.weight(.semibold))
+                                .frame(minHeight: 44)
+                        }
                     }
                 }
                 .padding(16)
@@ -371,6 +378,11 @@ private struct SwipePhoto: View {
         }
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.ink.opacity(0.8), lineWidth: 1.25))
+        .task {
+            // The card is rebuilt for each photo (it has the photo's id), so this restarts per photo.
+            try? await Task.sleep(for: .seconds(5))
+            slow = true
+        }
     }
 }
 

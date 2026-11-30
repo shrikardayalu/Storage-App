@@ -10,6 +10,8 @@ final class SwipePhotoStore {
         var image: UIImage?
         var progress: Double?
         var failed = false
+        /// The full-size picture has arrived; a quick thumbnail never replaces it.
+        var sharp = false
     }
 
     enum Event {
@@ -59,7 +61,10 @@ final class SwipePhotoStore {
                 switch event {
                 case .progress(let progress): self.previews[id]?.progress = progress
                 case .image(let image, let final):
-                    self.previews[id]?.image = image
+                    if final || self.previews[id]?.sharp != true {
+                        self.previews[id]?.image = image
+                        self.previews[id]?.sharp = final
+                    }
                     if final { self.finish(id) }
                 case .failed: self.finish(id)
                 }
@@ -94,6 +99,21 @@ final class SwipePhotoStore {
     private static func photoKitRequest(_ id: String, receive: @escaping (Event) -> Void) -> (() -> Void)? {
         guard let asset = PhotoLibrary.asset(id) else { return nil }
         let manager = PHImageManager.default()
+
+        // While the library is still being analysed, the full-size request can
+        // wait behind hundreds of others, and a tester saw the first cards spin.
+        // Photos' own thumbnail comes back right away, so it's shown first.
+        let quick = PHImageRequestOptions()
+        quick.deliveryMode = .fastFormat
+        quick.resizeMode = .fast
+        quick.version = .current
+        quick.isNetworkAccessAllowed = false
+        let quickRequest = manager.requestImage(for: asset,
+            targetSize: CGSize(width: 540, height: 540), contentMode: .aspectFit, options: quick
+        ) { image, _ in
+            if let image { receive(.image(image, final: false)) }
+        }
+
         let options = PHImageRequestOptions()
         options.deliveryMode = .opportunistic
         options.resizeMode = .fast
@@ -111,6 +131,9 @@ final class SwipePhotoStore {
                 receive(.failed)
             }
         }
-        return { manager.cancelImageRequest(request) }
+        return {
+            manager.cancelImageRequest(quickRequest)
+            manager.cancelImageRequest(request)
+        }
     }
 }
