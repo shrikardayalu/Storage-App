@@ -5,7 +5,7 @@ Tone: wry and warm. The staged eating photo, the vetoed nude and Chuck Berry are
 quiet turn (no `<chuckle>` there).
 Ending: callback twist (NASA kept one picture of each thing; you kept 116 of one brunch), with a light plug in the
 last ~5 s.
-Status: **hook C picked 2026-11-30**, script v2 approved; scratch cut built 2026-11-30 (see NOTES.md), waiting on the Charon take.
+Status: **hook C picked 2026-11-30**, script v2 approved; final cut rendered 2026-11-30 with the Charon take (see NOTES.md).
 
 ## Facts and sources
 - 1977: NASA launched Voyager 1 and 2, both headed out of the solar system. Each carries a 12-inch gold-plated copper
@@ -147,8 +147,8 @@ away the turn, so the loop closes early; not recommended. ("Almost by mistake" w
 hesitated, it wasn't an accident.)
 
 ## Shot ideas (rough, for the build; updated for hook C)
-- "NASA sent aliens a picture...": frame 0, low wide on a photo studio, a camera on a tripod, a curtain screen; on
-  "Almost.", the light flips on behind it and two silhouettes appear.
+- "NASA sent aliens a picture...": frame 0, low wide on a photo studio, a camera on a tripod, a lit sheet, a couple
+  posing in front of it under a heavy pixel mosaic (user's ask); on "Almost." the NASA man strides in front of them.
   (Only the curtain and light are shown; the couple stays hidden until the reveal near the end.)
 - "And a hundred and sixteen pictures...": photos fan out into a grid around Sagan's desk.
 - "But the hardest picture was the simplest one...": back to the curtain from the opening, now lit, the camera

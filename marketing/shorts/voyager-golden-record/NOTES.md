@@ -38,6 +38,20 @@ is shown in the hook, revisited at 46 s, and only then explained.
   a bookcase.
 - **TVR** (x 1200): 1970s wallpaper, carpet, a couch, a wood TV with a glowing picture, a floor lamp.
 
+## Status (2026-11-30, v2 final)
+- **Final cut with the Charon narration: `voyager-v2-final.mp4`** (82.2 s, not in git; full size at
+  `C:/Users/shrik/shorts-studio/out/voyager/final.mp4`).
+- The take was 84.9 s; `voyager/tighten.py` cut 17 gaps between lines to 0.35 s (81.9 s). Whisper aligned all 289
+  words after tightening (no interpolation), numbers included.
+- User asks for this cut: the hook now shows the couple in front of the sheet under a heavy pixel mosaic (their two
+  figures as coarse skin and hair blocks that reshuffle every 4 frames); the NASA man strides in front of them on
+  "Almost." The TV shot holds on the picture and glides to the family just before "send more".
+- Fixed after the first final render: the wider orbit in the staged eating photo put the tripod in front of the lens.
+- Checks: motion median 2.2, still frames 14.3 %, -14.4 LUFS, peak -1.1 dBFS, no silences, no black, white or frozen
+  frames. The four hard cuts are the whips. Still frames are high for the reason below (the dark space shots).
+- Post caption (draft): The photo NASA wouldn't send to aliens 🛰️📀 #space #history #nasa #iphonestorage. On TikTok,
+  switch on the "Your brand" content disclosure.
+
 ## Status (2026-11-30, v1)
 - Script approved with hook C and the suspense pass. Built with placeholder timings (3.7 words/s, 83.4 s) and a
   Windows scratch voice. Waiting on the Charon take (VOICE_SCRIPT.md).
@@ -65,6 +79,9 @@ is shown in the hook, revisited at 46 s, and only then explained.
   under the probe looking up at the dish.
 - A vertical frame is narrow: a 4 m probe at 5 m fills two thirds of the width. "Far out" needs 10-12 m.
 - Photos flying from a desk near the camera pass right by the lens; start them low and far.
+- A camera move that lerps its look point between two subjects (the TV, then the couch) passes through the empty
+  wall between them; hold on the first and glide to the second with a second key instead.
+- Widening an orbit for motion can pull a foreground prop (the tripod) into the lens path; check a still mid-orbit.
 - Soft effect cards (dust, glows) close to the lens fill the frame with a faint square: skip any within ~3 m.
 - `final_*.sh` made by sed from another short: replace the folder name before the short name, or the preview path
   breaks (svalbard-seed-vault became voyager-seed-vault).
@@ -73,3 +90,5 @@ is shown in the hook, revisited at 46 s, and only then explained.
 - Build start: 5-hour window 12 %, weekly 39 % (2026-11-30).
 - Scratch cut done (five new sets, a new score and effects, four still rounds, three full renders):
   5-hour window 12 % -> 34 %, weekly 39 % -> 42 %.
+- Final with the real voice and the censored couple (two still rounds, two full renders): 5-hour window 34 % -> 47 %,
+  weekly 42 % -> 44 %.
