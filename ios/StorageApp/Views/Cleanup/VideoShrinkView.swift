@@ -102,7 +102,7 @@ struct VideosView: View {
                 // Cancel is there while copies are being made; nothing in Photos has changed yet.
                 WorkingOverlay(
                     message: batch.done < batch.total
-                        ? "Making smaller copies… \(batch.done + 1) of \(batch.total)"
+                        ? "Making smaller copies… \(batch.done + 1) of \(batch.total)\(Self.timeLeft(model.videoBatchSecondsLeft))"
                         : "Swapping in your smaller videos…",
                     cancelTitle: batch.done < batch.total ? "Cancel" : nil,
                     onCancel: { model.cancelVideoBatch() }
@@ -113,12 +113,20 @@ struct VideosView: View {
         .confirmationDialog("Shrink \(approved.count == 1 ? "1 video" : "\(approved.count) videos")?", isPresented: $confirming, titleVisibility: .visible) {
             Button(Self.buttonTitle(approved.count)) { Task { await shrink(approved) } }
         } message: {
-            Text("SimpleShrink makes a smaller copy of each one first and only swaps the ones that come out clearly smaller. Copies keep their date, location and favorite. The originals go to Recently Deleted, where you can recover them for 30 days. If there isn't room for every copy, it does as many as fit. Keep the app open while it works.")
+            Text("SimpleShrink makes a smaller copy of each one first and only swaps the ones that come out clearly smaller. Copies keep their date, location and favorite. The originals go to Recently Deleted, where you can recover them for 30 days. If there isn't room for every copy, it does as many as fit. Each video is re-made frame by frame, so a long list can take a while: keep the app open while it works, or pick a few in Select.")
         }
         .task(id: videos.map(\.id)) {
             chosen.formIntersection(videos.map(\.id))
             await runCheck()
         }
+    }
+
+    /// "\nAbout 12 minutes left", once the first copy shows how fast this phone is.
+    static func timeLeft(_ seconds: TimeInterval?) -> String {
+        guard let seconds, seconds.isFinite, seconds > 0 else { return "" }
+        let minutes = Int((seconds / 60).rounded())
+        if minutes < 1 { return "\nLess than a minute left" }
+        return minutes == 1 ? "\nAbout 1 minute left" : "\nAbout \(minutes) minutes left"
     }
 
     private static func buttonTitle(_ count: Int) -> String {
@@ -250,6 +258,8 @@ struct VideosView: View {
                  : "One tap: copies first, then one swap. Originals go to Recently Deleted.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)

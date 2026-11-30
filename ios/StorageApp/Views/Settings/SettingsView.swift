@@ -196,7 +196,7 @@ private struct ProSection: View {
             return "You have Lifetime, and a subscription that still renews. Cancel it in Manage Subscription so you aren't charged again. Pro stays on either way."
         }
 if purchases.activePlan == .lifetime {
-            return "You have Lifetime: one payment, nothing renews."
+            return "You have Lifetime: one payment, nothing renews. Every Pro tool is unlocked for good, including future ones: video shrink and trim, Live Photos to stills, screenshot re-save, bulk duplicates and junk, and one-tap Photo Cleanup."
         }
         return "Subscriptions renew automatically until cancelled. Cancel anytime in Manage Subscription; Pro stays on until the end of the period you paid for. Lifetime is one payment and never renews."
     }

@@ -160,6 +160,8 @@ struct PhotoCleanupView: View {
             Text("Everything goes to Recently Deleted first.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)

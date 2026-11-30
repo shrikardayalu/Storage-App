@@ -66,6 +66,17 @@ struct LibraryView: View {
                     }
                     .padding(.vertical, 4)
                     .accessibilityElement(children: .combine)
+                    // Testers weren't sure what this tab is for, so it says so.
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Everything on your iPhone, biggest first. Tap an item to see it. To delete things by hand, tap Select. Nothing changes until you review and confirm.")
+                            .font(.footnote)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if !model.isSelecting {
+                            Button("Use a guided cleanup on Home instead") { model.selectedTab = .home }
+                                .font(.footnote.weight(.semibold))
+                        }
+                    }
+                    .padding(.vertical, 2)
                 }
 
                 Section {

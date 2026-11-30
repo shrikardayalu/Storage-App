@@ -245,6 +245,8 @@ struct FilesCleanupView: View {
             Text("Deleted for good. Kept copies stay.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)

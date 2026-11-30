@@ -402,12 +402,13 @@ struct LifetimeOfferView: View {
                     .font(.display(32))
                     .multilineTextAlignment(.center)
                     .boiling()
-                Text(isOneTimeOffer
-                     ? "Every Pro feature, every future update, no renewals. You can also find Lifetime in Settings."
-                     : "Every Pro feature, every future update, no renewals.")
+                // A tester bought Lifetime and wasn't sure what it gets, so it's spelled out.
+                Text("The same Pro as a subscription, without renewals: shrink and trim videos, Live Photos to stills, re-save screenshots, clear duplicates and junk in bulk, and one-tap Photo Cleanup. Future updates included."
+                     + (isOneTimeOffer ? " You can also find Lifetime in Settings." : ""))
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             VStack(spacing: 4) {

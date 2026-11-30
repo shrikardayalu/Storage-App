@@ -443,6 +443,8 @@ struct JunkReviewView: View {
                        : "Only what's in \(section.title.lowercased()) right now. Your other ticks stay for when you switch back.")))
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)

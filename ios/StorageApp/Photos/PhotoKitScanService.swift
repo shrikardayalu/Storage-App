@@ -335,8 +335,14 @@ enum PhotoLibrary {
         allAssets().count
     }
 
+    /// One asset by ID. Looking up by ID can miss an item the scan found (a
+    /// TestFlight tester saw Swipe to clean cards with no picture), so it falls
+    /// back to the same lookup the scan and the safety check use.
     static func asset(_ id: String) -> PHAsset? {
-        PHAsset.fetchAssets(withLocalIdentifiers: [id], options: options()).firstObject
+        if let found = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: options()).firstObject {
+            return found
+        }
+        return assets(withIDs: [id]).first
     }
 
     /// The assets with these IDs that are in the library right now. IDs that

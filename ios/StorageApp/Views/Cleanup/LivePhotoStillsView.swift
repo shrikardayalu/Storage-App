@@ -87,7 +87,7 @@ struct LivePhotoStillsView: View {
                 Task { await convert(Set(approved.map(\.id))) }
             }
         } message: {
-            Text("Each photo becomes a still that stays in your library, with its date, location, favorite and albums. Only the old Live versions (photo plus video) go to Recently Deleted. You can recover them there for 30 days.")
+            Text("SimpleShrink saves a still copy of each photo first, with its date, location, favorite and albums. When iOS then asks to delete, it's only the old Live versions (photo plus video): your stills are already in your library. The Live versions wait in Recently Deleted for 30 days.")
         }
         .mediaPreview($preview)
         // Looks at each photo once, to tell which ones are worth keeping Live.
@@ -157,9 +157,10 @@ struct LivePhotoStillsView: View {
                 SafetyLine(done: true, text: "Favorite", progress: progress, start: 0.69)
                 SafetyLine(done: true, text: "Its albums", progress: progress, start: 0.76)
             }
-            Text("Your stills stay in your library. Only the old Live versions go to Recently Deleted, so you'll see them there. SimpleShrink checks each still afterwards and shows you the result.")
+            Text("The still copies are made before anything is deleted. So when iOS asks to delete photos, it's only the old Live versions; you'll see them in Recently Deleted. SimpleShrink checks each still afterwards and shows you the result.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -267,6 +268,8 @@ struct LivePhotoStillsView: View {
                  : "Stills stay in your library. Old Live versions go to Recently Deleted.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)

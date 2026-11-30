@@ -231,6 +231,8 @@ struct SwipeCleanView: View {
             Text("Nothing is deleted until you tap this. Undo any swipe first.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)

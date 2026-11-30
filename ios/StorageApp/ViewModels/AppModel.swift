@@ -1086,6 +1086,9 @@ final class AppModel {
 
     /// Where "shrink all at once" is: how many copies are made out of how many.
     private(set) var videoBatchProgress: (done: Int, total: Int)?
+    /// About how long the rest of "shrink all at once" will take, from how fast
+    /// the copies so far went. Nil until the first copy is made.
+    private(set) var videoBatchSecondsLeft: TimeInterval?
 
     /// "Shrink all at once": makes a smaller full-length copy of each approved
     /// video at its quality, one at a time, then swaps every copy that came out
@@ -1104,6 +1107,7 @@ final class AppModel {
         let result = await task.value
         videoBatchTask = nil
         videoBatchProgress = nil
+        videoBatchSecondsLeft = nil
         return result
     }
 
@@ -1128,9 +1132,19 @@ final class AppModel {
             let budget = self.deviceStorage.map { max($0.availableBytes, $0.availableForImportantUsageBytes) / 2 }
             var planned: Int64 = 0
             var waiting = 0
+            // Copying takes about as long per second of video each time, so the
+            // time left is worked out from the seconds of video still to go.
+            let started = Date()
+            let totalLength = videos.reduce(0) { $0 + max($1.duration ?? 0, 1) }
+            var doneLength: TimeInterval = 0
             do {
                 for (index, item) in videos.enumerated() {
                     self.videoBatchProgress = (index, videos.count)
+                    if doneLength > 0 {
+                        let rate = Date().timeIntervalSince(started) / doneLength
+                        self.videoBatchSecondsLeft = rate * (totalLength - doneLength)
+                    }
+                    defer { doneLength += max(item.duration ?? 0, 1) }
                     try Task.checkCancellation()
                     let edit = VideoEdit(quality: qualities[item.id] ?? .sameQuality, trim: .full(item.duration ?? 0))
                     if let budget, !prepared.isEmpty, planned + VideoShrink.estimatedBytes(for: item, edit: edit) > budget {

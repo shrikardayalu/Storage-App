@@ -202,6 +202,8 @@ struct BurstPicksView: View {
             Text(check == nil ? (error == nil ? "Checking your library…" : "Fix the problem above to continue.") : "Your picks stay. The other shots go to Recently Deleted.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)

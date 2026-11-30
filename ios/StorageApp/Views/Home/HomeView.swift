@@ -66,6 +66,19 @@ struct HomeView: View {
                 .minimumScaleFactor(0.8)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
+            // Testers had trouble finding the upgrade, so it sits at the top of Home too.
+            if purchases.requiresPro {
+                Button { showingPaywall = true } label: {
+                    Label("Get Pro", systemImage: "sparkles")
+                        .font(.subheadline.weight(.bold))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .background(Theme.mintSoft, in: Capsule())
+                        .overlay(Capsule().strokeBorder(Theme.accent, lineWidth: 1.5))
+                }
+                .buttonStyle(.plain)
+                .fixedSize()
+            }
         }
         .padding(.top, 12)
     }
