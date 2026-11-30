@@ -35,7 +35,7 @@ Go to **Settings → General → iPhone Storage**. Give it a few seconds to calc
 - **Recommendations**, such as offloading unused apps or reviewing large attachments.
 - A list of apps sorted by size, from largest to smallest.
 
-Tap any app to see how much is the app itself (**App Size**) versus what it has stored (**Documents & Data**). That split tells you whether deleting the app would help or whether it's the content inside it.
+Tap any app to see how much is the app itself (**App Size**) versus what it has stored (**Documents & Data**). That split tells you whether deleting the app would help or whether it's the content inside it. If nothing on the list looks big enough to explain a full phone, see [where the space hides when your iPhone looks empty](/guides/iphone-storage-full-but-nothing-on-phone).
 
 ## Step 2: Start with the biggest files: videos
 

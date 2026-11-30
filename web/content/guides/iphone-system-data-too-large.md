@@ -84,4 +84,4 @@ If System Data stays huge for weeks, a full backup and restore rebuilds it from 
 
 ## Focus on the space you control
 
-System Data is usually not the biggest thing on your iPhone. For most people, **photos and videos** are. If you're trying to free up space, that's where the gigabytes are. Start with our guide to [what to delete when iPhone storage is full](/guides/iphone-storage-full).
+System Data is usually not the biggest thing on your iPhone. For most people, **photos and videos** are. If you're trying to free up space, that's where the gigabytes are, sometimes in places that are easy to miss, like Recently Deleted and Messages attachments ([iPhone storage full but nothing on it?](/guides/iphone-storage-full-but-nothing-on-phone)). Start with our guide to [what to delete when iPhone storage is full](/guides/iphone-storage-full).
