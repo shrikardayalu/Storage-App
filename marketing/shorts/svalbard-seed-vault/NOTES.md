@@ -35,6 +35,17 @@ over it: forty copies of the same sunset, then the picker and results screens fo
 - **BNK** (x 1200): ochre plaster room, tiled floor, shelves of seed jars, a desk and two empty chairs, one window.
 - **FLD** (x -800): ploughed rows, low hills, 286 shoots that grow in a wave.
 
+## Status (2026-11-29, v2)
+- New callback joke (user's ask): "Your phone backs up everything too. Even that blurry photo of the inside of your
+  pocket. Twice." The phone now shows a grid of blurry pocket shots, and the two identical ones light up on "Twice".
+  Placeholder length 74.5 s.
+- Opening rebuilt: the entrance is now a proper wedge (vertical front, the art leaning back, a roof running into the
+  mountain, snow on the roof and drifted against the sides), with double steel doors, hinges, handles, a plate, a
+  lamp, vehicle tracks and marker posts. The art is finer, mostly steel-white prisms. The camera comes in at three
+  quarters, so the side shows. Snow drifts down, and the seep is a real sheet of water: it creeps from under the door
+  on "sprang" and runs toward the lens, with drip ripples on it.
+- Scratch cut: `svalbard-v2-scratch-voice.mp4` (Windows voice). Checks: motion median 2.1, still frames 3.1 %, -15.1 LUFS, peak -1.0 dBFS, no silences, no black, white or frozen frames. Waiting on the Charon take.
+
 ## Status (2026-11-29, v1)
 - Script approved with hook A and the new standard plug. Built with placeholder timings (3.7 words/s, 72.9 s) and a
   Windows scratch voice.

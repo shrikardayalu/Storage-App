@@ -25,6 +25,13 @@ plug is a small thank-you at the end.
   free today, link in bio." The older "SimpleShrink cleans up gigabytes in minutes. Link in bio." was too quick a
   mention: it never said what gets freed (phone storage) or what to do (try it free). Retention doesn't dip much on a
   plug this short, so use the full line. Only the callback line before it changes per video.
+- **Bridge, don't jump (user feedback, 2026-11-29).** The plug has to grow out of the story, not follow it. Before the
+  plug there are two beats: (1) the story's own idea restated as a rule (its object, its lesson or its irony), then
+  (2) that same rule turned on the viewer's phone with a small, funny, relatable joke. Only then the plug line. Example
+  (Svalbard): "The world's backup keeps one copy of each, only what can't be replaced. / Your phone backs up
+  everything too. Even that blurry photo of the inside of your pocket. Twice. / SimpleShrink cleans up gigabytes of
+  your phone storage in minutes. Try it free today, link in bio." A bare statement ("Forty copies of the same
+  sunset.") is too flat; the joke should get a smile. Show the joke on the phone screen too.
 - Give up detail before you give up naturalness. Leave out features, prices, "Pro" and
   any list. Say one benefit (phone storage freed), the name, "try it free today" and "link in bio".
 - It must never feel like the story was a trick. No "but first", no "this video is

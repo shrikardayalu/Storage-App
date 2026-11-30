@@ -34,7 +34,7 @@ Status: **approved 2026-11-29 with hook A** and the new standard plug.
   [Norwegian government](https://www.regjeringen.no/en/aktuelt/genbanken-i-aleppo-fylt-opp-med-nytt-uttak-av-fro-fra-svalbard-globale-frohvelv/id2569774/))
 - Longyearbyen's polar bear warning sign at the edge of town is real and famous.
 - "One copy of each, only what can't be replaced" is the vault's job (safety duplicates of gene bank seeds), told as
-  the story's moral. "Forty copies of the same sunset" is an everyday line, not a statistic.
+  the story's moral. "The blurry photo of the inside of your pocket" is an everyday joke, not a statistic.
 - App line: "cleans up gigabytes of your phone storage in minutes" is the backed claim in `docs/PRICING.md`; "try it free" is true (the free scan and free cleanup by hand).
 
 ## Script (with hook A)
@@ -57,10 +57,10 @@ In twenty fifteen, war cut scientists off from their seed bank in Aleppo, Syria.
 So they asked the ice for their copies.
 Thirty-eight thousand seeds came out of the mountain and grew again in Lebanon and Morocco.
 <short pause> The world's backup keeps one copy of each, only what can't be replaced.
-Your phone backs up everything. Forty copies of the same sunset.
+Your phone backs up everything too. Even that blurry photo of the inside of your pocket. <short pause> Twice.
 SimpleShrink cleans up gigabytes of your phone storage in minutes. Try it free today, link in bio.
 ```
-About 256 words, roughly 69 s at 3.7 words/s. Two tags. Note: "thirty-eight thousand seeds" is really 38,073
+About 262 words, roughly 71 s at 3.7 words/s. Three tags. Note: "thirty-eight thousand seeds" is really 38,073
 *samples* (each many seeds); say "samples" if you want it exact, at the cost of a stiffer word.
 
 ## Hook options (2026-11-29, pick one)
@@ -125,7 +125,7 @@ question the ending answers.
   shelves (nothing violent on screen).
 - "So they asked the ice...": back in the vault, boxes carried out to a small plane on the snow.
 - "Thirty-eight thousand seeds came out...": a field with farmers sowing; green shoots sprout in a wave across it.
-- Callback and plug: one seed box on a shelf dissolves into a phone's photo grid full of the same sunset, then the
+- Callback and plug: one seed box on a shelf dissolves into a phone's photo grid of blurry pocket shots (two identical ones light up on "Twice"), then the
   real picker and results screens on a phone, with the SimpleShrink icon clear of it. End.
 
 ## Caption (draft)

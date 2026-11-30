@@ -32,7 +32,7 @@ In twenty fifteen, war cut scientists off from their seed bank in Aleppo, Syria.
 So they asked the ice for their copies.
 Thirty-eight thousand seeds came out of the mountain and grew again in Lebanon and Morocco.
 <short pause> The world's backup keeps one copy of each, only what can't be replaced.
-Your phone backs up everything. Forty copies of the same sunset.
+Your phone backs up everything too. Even that blurry photo of the inside of your pocket. <short pause> Twice.
 SimpleShrink cleans up gigabytes of your phone storage in minutes. Try it free today, link in bio.
 ```
 
