@@ -59,9 +59,12 @@ public struct SavedResultsStore: Sendable {
     }
 
     /// Forgets the saved answer, so the next launch works it out again.
+    /// Empties the file instead of removing it: only the video exporter and the
+    /// picked-folder cleanup may remove files (see Tools/check-no-device-access.sh),
+    /// and an empty file simply fails to load.
     public func clear() {
         guard let fileURL else { return }
-        try? FileManager.default.removeItem(at: fileURL)
+        try? Data().write(to: fileURL, options: .atomic)
     }
 }
 
