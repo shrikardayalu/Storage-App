@@ -348,7 +348,8 @@ final class AppModelTests: XCTestCase {
         await first.findJunk()
         let expected = try XCTUnwrap(first.junkReport)
         // Saved off the main thread; give it a moment.
-        for _ in 0..<50 where results.load(for: library.items, build: AppModel.buildStamp) == nil {
+        let libraryItems = await library.items
+        for _ in 0..<50 where results.load(for: libraryItems, build: AppModel.buildStamp) == nil {
             try await Task.sleep(for: .milliseconds(20))
         }
 
