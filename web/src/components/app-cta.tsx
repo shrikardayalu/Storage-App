@@ -1,10 +1,8 @@
-import { WaitlistForm } from "@/components/waitlist-form";
 import { appStoreLink } from "@/lib/site";
 
 /**
- * The one conversion action, wherever it appears. Before launch it's the
- * waitlist; once NEXT_PUBLIC_APP_STORE_URL is set, every CTA on the site
- * becomes an App Store link tagged with `campaign` for install attribution.
+ * The one conversion action, wherever it appears: an App Store link tagged
+ * with `campaign` for install attribution.
  */
 export function AppCta({
   campaign,
@@ -16,8 +14,6 @@ export function AppCta({
   label?: string;
 }) {
   const href = appStoreLink(campaign);
-
-  if (!href) return <WaitlistForm source={campaign} tone={tone} buttonLabel={label} />;
 
   return (
     <div>

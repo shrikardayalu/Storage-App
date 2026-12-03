@@ -276,7 +276,7 @@ function Article({ article }: { article: CompareArticle }) {
               <Illustration name="ill-phone-sparkle" size={56} />
               <p className="mt-3 font-display text-lg leading-tight font-bold">{article.cta.title}</p>
               <a href="#get-app" className="btn-ink mt-4 w-full px-4 py-2.5 text-sm">
-                {siteConfig.appStoreUrl ? "Get the app" : "Get early access"}
+                Get the app
               </a>
             </div>
           </div>

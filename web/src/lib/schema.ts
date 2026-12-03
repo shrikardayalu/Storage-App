@@ -46,12 +46,8 @@ export function appSchema() {
     operatingSystem: "iOS 17 or later",
     applicationCategory: "UtilitiesApplication",
     publisher: { "@id": ORG_ID },
-    ...(siteConfig.appStoreUrl
-      ? {
-          downloadUrl: siteConfig.appStoreUrl,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        }
-      : {}),
+    downloadUrl: siteConfig.appStoreUrl,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
 }
 

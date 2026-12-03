@@ -16,7 +16,9 @@ export const siteConfig = {
   tagline: "Free up iPhone storage without deleting your memories",
   description:
     "An iPhone app that frees up storage without deleting your memories: it shrinks 4K videos, trims long recordings, keeps Live Photos as stills, and re-saves bloated screenshots.",
-  appStoreUrl: process.env.NEXT_PUBLIC_APP_STORE_URL || "",
+  /** The live App Store listing (approved 2026-12-03). */
+  appStoreId: "6835211985",
+  appStoreUrl: process.env.NEXT_PUBLIC_APP_STORE_URL || "https://apps.apple.com/us/app/simpleshrink-storage-cleaner/id6835211985",
   /** App Store Connect provider token, used to attribute installs to pages. */
   appStoreProviderToken: process.env.NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN || "",
   locale: "en_US",
@@ -26,7 +28,7 @@ export const siteConfig = {
    */
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "hello.simpleshrink@gmail.com",
   /** Date /privacy and /terms last changed. Update it with any change to either page. */
-  legalUpdated: "2026-11-16",
+  legalUpdated: "2026-12-03",
 };
 
 export function absoluteUrl(path = "/") {
@@ -39,7 +41,6 @@ export function absoluteUrl(path = "/") {
  * limited to 40 characters.
  */
 export function appStoreLink(campaign: string) {
-  if (!siteConfig.appStoreUrl) return "";
   const url = new URL(siteConfig.appStoreUrl);
   if (siteConfig.appStoreProviderToken) {
     url.searchParams.set("pt", siteConfig.appStoreProviderToken);

@@ -43,7 +43,7 @@ export function SiteHeader() {
         <ThemeToggle className="ml-auto md:ml-0" />
 
         <a href="#get-app" className="btn-ink px-4 py-2 text-sm whitespace-nowrap">
-          {siteConfig.appStoreUrl ? "Get the app" : "Get early access"}
+          Get the app
         </a>
       </nav>
     </header>

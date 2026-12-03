@@ -217,7 +217,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                     ))}
                   </ul>
                   <a href="#get-app" className="btn-ink mt-5 w-full px-4 py-2.5 text-sm">
-                    {siteConfig.appStoreUrl ? "Get the app" : "Get early access"}
+                    Get the app
                   </a>
                 </div>
               </div>

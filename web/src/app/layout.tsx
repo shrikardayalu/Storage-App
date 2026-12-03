@@ -38,6 +38,8 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   formatDetection: { telephone: false },
+  // Safari on iPhone shows its "Open / Get" banner for the app.
+  itunes: { appId: siteConfig.appStoreId },
 };
 
 export const viewport: Viewport = {

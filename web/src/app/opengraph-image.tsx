@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function Image() {
   return new ImageResponse(
     <OgCard
-      eyebrow={`for iPhone · ${siteConfig.appStoreUrl ? "free on the App Store" : "launching soon"}`}
+      eyebrow={"for iPhone · free on the App Store"}
       title="Storage almost full."
       highlight="Again?"
       note="shrink it, don't delete it"

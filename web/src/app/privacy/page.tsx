@@ -39,7 +39,7 @@ export default function PrivacyPage() {
               <strong>The short version:</strong> the {name} app analyses your photos, videos and files on your
               iPhone and never uploads them. There&apos;s no account, no ads and no tracking. If you choose to share
               how you found us during onboarding, we send that answer to TelemetryDeck for anonymous channel totals.
-              You can skip the question. The website collects your email address only if you join the waitlist.
+              You can skip the question. The website doesn&apos;t ask for your email address.
             </p>
 
             <h2>The {name} app</h2>
@@ -110,10 +110,11 @@ export default function PrivacyPage() {
             </p>
 
             <h2>This website</h2>
-            <h3>Waitlist</h3>
+            <h3>Launch waitlist</h3>
             <p>
-              If you join the waitlist, we store your email address and the page you signed up from. We use it only to
-              tell you when {name} launches. We don&apos;t sell or share it, and you can ask us to delete it at any time.
+              Before launch, the website had a waitlist. If you joined it, we hold your email address and the page you
+              signed up from. We used it only to tell you when {name} launched. We don&apos;t sell or share it, and you
+              can ask us to delete it at any time. The website no longer collects email addresses.
             </p>
             <h3>Hosting</h3>
             <p>
@@ -125,15 +126,15 @@ export default function PrivacyPage() {
 
             <h2>Children</h2>
             <p>
-              The app collects no personal information from anyone, including children. The waitlist is not meant for
-              children under 13, and we&apos;ll delete any address we learn came from one.
+              The app collects no personal information from anyone, including children. If we learn a waitlist address
+              came from a child under 13, we&apos;ll delete it.
             </p>
 
             <h2>Your rights</h2>
             <p>
               Depending on where you live (for example under the GDPR in the EU and UK, or the CCPA in California), you
               may have the right to see, correct or delete personal information we hold about you, or to object to how
-              we use it. The only personal information we hold is a waitlist email address, if you gave us one. We
+              we use it. The only personal information we hold is a waitlist email address, if you gave us one before launch. We
               don&apos;t sell or share personal information. To make a request, contact us below.
             </p>
 

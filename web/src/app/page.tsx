@@ -60,8 +60,8 @@ const faq = [
     a: `No, and no App Store app can: iOS keeps every app sandboxed. Be wary of any app that says otherwise. Our guide on [shrinking iPhone System Data](${guideHref("iphone-system-data-too-large")}) covers what actually works.`,
   },
   {
-    q: "When does it launch?",
-    a: "Soon. Join the waitlist and we'll send exactly one email on launch day.",
+    q: "Where can I get it?",
+    a: "On the App Store, free to download. It needs iOS 17 or later.",
   },
 ];
 
@@ -153,7 +153,7 @@ export default function Home() {
             <div className="hero-copy min-w-0">
               <p className="hero-eyebrow eyebrow flex items-center gap-2">
                 <Sparks className="size-6 text-mint-deep" />
-                for iPhone · {siteConfig.appStoreUrl ? "free on the App Store" : "launching soon"}
+                for iPhone · free on the App Store
               </p>
               <h1 id="hero-heading" className="hero-title mt-5 font-display leading-[0.93] font-extrabold">
                 <span className="hero-title-line">Storage <span className="whitespace-nowrap">almost full.</span></span>
@@ -322,7 +322,7 @@ export default function Home() {
               </div>
               <div className="mt-6 flex items-center justify-between">
                 <a href="#get-app" className="btn-ink bg-on-band px-5 py-2.5 text-sm text-band">
-                  {siteConfig.appStoreUrl ? "Get the app" : "Get early access"}
+                  Get the app
                 </a>
                 <Illustration name="ill-trash" size={64} className="rounded-2xl bg-mint-soft p-1.5" />
               </div>
@@ -473,9 +473,7 @@ export default function Home() {
                   Make room for the next thousand photos.
                 </h2>
                 <p className="mt-5 text-lg text-ink-soft">
-                  {siteConfig.appStoreUrl
-                    ? "Free to download. Find your first few gigabytes without deleting a thing."
-                    : "Get one email on launch day, and be first in line."}
+                  Free to download. Find your first few gigabytes without deleting a thing.
                 </p>
                 <div className="mt-8">
                   <AppCta campaign="home-footer" />
