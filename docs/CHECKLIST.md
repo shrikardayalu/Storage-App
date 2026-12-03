@@ -2,7 +2,7 @@
 
 The one place that says what is done and what is left. Every other doc explains how something works; none of them keeps its own to-do list. When something here changes, change it here.
 
-Last checked: **2026-11-21** (TestFlight approved for external testers; build 46 waiting on App Store review).
+Last checked: **2026-12-03** in App Store Connect. **The app has not been submitted.** Version 1.0 is still "Prepare for Submission", its history has no submission, and the draft submission holds only the four purchases ("Unable to Submit for Review: add an app version"). Build 59 (`57f8006`, with the tester fixes) is uploaded but not attached; build 46 still is.
 
 ## Before you can press "Add for Review"
 
@@ -26,12 +26,13 @@ These block submission. In order:
   - [ ] Try Limited Photos access, an iCloud-only video, and large text on a small iPhone. Not tested yet; you have no iCloud library, so the iCloud-only video is left to the TestFlight friends.
   - Settings → Apple ID → Subscriptions shows SimpleShrink with no icon. That's expected for sandbox purchases before release: the icon comes from the live App Store listing.
   - [ ] Onboarding's "How did you hear about us?": Skip sends nothing; an answer shows up in TelemetryDeck (`docs/ACQUISITION_REPORTING.md`).
-- [x] **7. Press Add for Review** (submitted 2026-11-20; waiting on App Review) on the version page, add it to the existing draft submission (which already holds the purchases), then Submit for Review.
+- [ ] **7. Attach the newest build, then Add for Review.** Not done: the 2026-11-20 tick was wrong (see the note at the top). On the version page, under Build, swap build 46 for the newest build (59 or later, once a build with the 2026-12-03 tour changes is up). Press **Add for Review**, add the version to the existing draft submission (which already holds the purchases), then **Submit for Review** in that draft.
 
 ## Worth doing first, but not blocking
 
 - [ ] **EU trader status.** Business → Agreements shows "Complete Compliance Requirements" for the Digital Services Act. Until you declare trader or non-trader, the app isn't offered in the 27 EU countries; everywhere else it is. It can be done after launch, and the EU storefronts open once Apple accepts it.
 - [x] **TestFlight for friends.** External testing passed Beta App Review (2026-11-21) and the build is going out to testers. Ask them to try Limited Photos access, an iCloud-only video and large text (step 6), and collect what they report.
+  - [ ] Build 59 is in TestFlight for the internal Team only. Add it to "SimpleShrink First Testers" so the testers check their own fixes.
   - [ ] First tester report (2026-11-30): Limited and full access fine, large text fine (692-photo library, no iCloud videos). Fixed in code, not yet on a phone or in a TestFlight build: Swipe to clean cards stuck on a spinner (quick thumbnail first, Skip after 5 s), squished captions under the action buttons at large text, Library tab unclear, Live Photos wording, Pro hard to find, Lifetime unexplained, and a time-left estimate for video shrinking (about 1 min per video). Check these on the next build.
 
 - [ ] **Release timing.** The version is set to release automatically after approval. Switch to "Manually release" if you want to choose the launch day (and email the waitlist the same day).

@@ -464,9 +464,22 @@ final class AppModel {
     /// limited access it sees only the photos the person picked.
     /// Read-only: nothing in Photos changes.
     func scanLibrary() async {
-        guard !isScanning else { return }
+        // A scan already running may have read the library before a change
+        // this caller just made. Ask it to read once more when it's done,
+        // instead of leaving deleted photos on screen until the next launch.
+        guard !isScanning else { scanAgain = true; return }
         isScanning = true
         defer { isScanning = false }
+        repeat {
+            scanAgain = false
+            await scanOnce()
+        } while scanAgain
+    }
+
+    /// Set when a scan is asked for while one is running.
+    private var scanAgain = false
+
+    private func scanOnce() async {
         photoAccess = await photoScanner.access()
         if photoAccess == .notDetermined {
             photoAccess = await photoScanner.requestAccess()

@@ -73,6 +73,9 @@ enum FeatureTour: String, CaseIterable {
     }
 }
 
+
+// MARK: - Anchors
+
 private struct TourAnchors: PreferenceKey {
     static var defaultValue: [String: Anchor<CGRect>] = [:]
     static func reduce(value: inout [String: Anchor<CGRect>], nextValue: () -> [String: Anchor<CGRect>]) {
@@ -90,6 +93,9 @@ extension View {
     }
 }
 
+// MARK: - Tour
+
+/// Runs a screen's tour the first time it opens, and again from its question mark.
 private struct FeatureTourModifier: ViewModifier {
     let tour: FeatureTour
     let enabled: Bool
@@ -111,35 +117,14 @@ private struct FeatureTourModifier: ViewModifier {
                 .overlayPreferenceValue(TourAnchors.self) { anchors in
                     GeometryReader { geometry in
                         if let step {
-                            let instruction = tour.steps[step]
-                            let bounds = anchors[instruction.target].map { geometry[$0] }
-                            let visible = bounds.flatMap { rect -> CGRect? in
-                                let clipped = rect.intersection(CGRect(origin: .zero, size: geometry.size))
-                                guard !clipped.isNull, clipped.height >= 20 else { return nil }
-                                return CGRect(x: clipped.minX, y: clipped.minY, width: clipped.width, height: min(clipped.height, 180))
-                            }
-                            ZStack {
-                                Path { path in
-                                    path.addRect(CGRect(origin: .zero, size: geometry.size))
-                                    if let visible { path.addRoundedRect(in: visible.insetBy(dx: -4, dy: -4), cornerSize: CGSize(width: 16, height: 16)) }
-                                }
-                                .fill(.black.opacity(0.58), style: FillStyle(eoFill: true))
-                                .contentShape(Rectangle())
-                                .onTapGesture {} // Spotlight taps must never trigger a cleanup.
-                                if let visible {
-                                    RoundedRectangle(cornerRadius: 16)
-                                        .stroke(Theme.accent, lineWidth: 3)
-                                        .frame(width: visible.width + 8, height: visible.height + 8)
-                                        .position(x: visible.midX, y: visible.midY)
-                                        .allowsHitTesting(false)
-                                }
-                                VStack {
-                                    if (visible?.midY ?? 0) < geometry.size.height / 2 { Spacer(minLength: 16) }
-                                    tooltip(instruction, index: step, height: min(340, geometry.size.height * 0.58))
-                                    if (visible?.midY ?? 0) >= geometry.size.height / 2 { Spacer(minLength: 16) }
-                                }
-                                .padding(16)
-                            }
+                            let target = anchors[tour.steps[step].target]
+                                .flatMap { Self.spotlight(geometry[$0], in: geometry.size) }
+                            TourOverlay(
+                                tour: tour, index: step, target: target,
+                                size: geometry.size,
+                                focused: $focused, go: go, finish: finish
+                            )
+                            .transition(.opacity)
                         }
                     }
                 }
@@ -153,22 +138,41 @@ private struct FeatureTourModifier: ViewModifier {
                 }
                 .task(id: enabled) {
                     guard enabled, !seen, ScreenshotRoute.current == nil else { return }
-                    do { try await Task.sleep(for: .milliseconds(tour == .home ? 1600 : 500)) } catch { return }
+                    // Home's first tour follows onboarding, while Home is still drawing
+                    // itself in: starting before that ends lit up cards that were
+                    // still sliding into place, and the spotlight jumped after them.
+                    let wait = tour == .home ? DrawIn.duration + 0.4 : 0.6
+                    do { try await Task.sleep(for: .seconds(wait)) } catch { return }
                     guard !Task.isCancelled else { return }
-                    step = 0
+                    go(0)
                 }
                 .onChange(of: enabled) { _, active in if !active { step = nil } }
                 .onChange(of: step) { _, index in
                     guard let index else { return }
-                    if reduceMotion { scroll.scrollTo("tour.\(tour.steps[index].target)", anchor: .center) }
-                    else { withAnimation(.easeInOut(duration: 0.25)) { scroll.scrollTo("tour.\(tour.steps[index].target)", anchor: .center) } }
+                    // Only as far as it takes to bring the target into view. Centering
+                    // every target scrolled the page on every step, even when the
+                    // target was already on screen, and the spotlight chased it.
+                    let id = "tour.\(tour.steps[index].target)"
+                    if reduceMotion { scroll.scrollTo(id) }
+                    else { withAnimation(.smooth(duration: 0.45)) { scroll.scrollTo(id) } }
                     focused = true
                 }
         }
     }
 
+    /// The part of a target to light up: what's on screen of it, and at most
+    /// part of the screen's height, so the tip always has room beside it.
+    private static func spotlight(_ rect: CGRect, in size: CGSize) -> CGRect? {
+        let clipped = rect.intersection(CGRect(origin: .zero, size: size))
+        guard !clipped.isNull, clipped.height >= 20 else { return nil }
+        let height = min(clipped.height, max(180, size.height * 0.4))
+        // Whole points, so a scroll of a fraction of a point doesn't restart the spotlight's move.
+        return CGRect(x: clipped.minX, y: clipped.minY, width: clipped.width, height: height)
+            .insetBy(dx: -6, dy: -6).integral
+    }
+
     private var help: some View {
-        Button { step = 0 } label: {
+        Button { go(0) } label: {
             Image(systemName: "questionmark.circle")
                 .font(.title3)
                 .frame(minWidth: 44, minHeight: 44)
@@ -177,32 +181,301 @@ private struct FeatureTourModifier: ViewModifier {
         .disabled(!enabled)
     }
 
-    private func tooltip(_ instruction: TourStep, index: Int, height: CGFloat) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("\(index + 1) of \(tour.steps.count)").font(.caption).foregroundStyle(.secondary)
-                Text(instruction.title).font(.headline).accessibilityAddTraits(.isHeader).accessibilityFocused($focused)
-                Text(instruction.message).font(.subheadline).fixedSize(horizontal: false, vertical: true)
-                HStack {
-                    Button("Skip tour") { finish() }.frame(minHeight: 44)
-                    Spacer()
-                    if index > 0 { Button("Back") { step = index - 1 }.frame(minHeight: 44) }
-                    Button(index == tour.steps.count - 1 ? "Got it" : "Next") {
-                        if index == tour.steps.count - 1 { finish() } else { step = index + 1 }
-                    }
-                    .buttonStyle(.borderedProminent).tint(Theme.accent)
-                }
-                .font(.subheadline.weight(.semibold))
-            }
-            .padding(18)
+    private func go(_ index: Int) {
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.45, dampingFraction: 0.88)) {
+            step = index
         }
-        .frame(height: height)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20))
-        .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(Theme.accent, lineWidth: 1.5))
+    }
+
+    private func finish() {
+        seen = true
+        withAnimation(.easeOut(duration: 0.25)) { step = nil }
+    }
+}
+
+// MARK: - Overlay
+
+/// The dimmed page with a hole over the target, a hand-drawn ink ring around
+/// it, an arrow from the tip, and the tip itself. When the step changes the
+/// hole glides to the next target and the ring is drawn again around it; while
+/// the page scrolls the hole follows on a spring instead of jumping.
+private struct TourOverlay: View {
+    let tour: FeatureTour
+    let index: Int
+    /// The area to light up, or nil when the target isn't on screen.
+    let target: CGRect?
+    let size: CGSize
+    let focused: AccessibilityFocusState<Bool>.Binding
+    let go: (Int) -> Void
+    let finish: () -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Where the hole is drawn. Follows `target` on a spring.
+    @State private var hole: CGRect = .zero
+    /// How far the ring and arrow are drawn for this step, 0 to 1.
+    @State private var ink: CGFloat = 0
+    @State private var tipAtBottom = true
+    @State private var tipHeight: CGFloat = 0
+
+    /// Space between the tip and the screen edge.
+    private static let margin: CGFloat = 16
+
+    private var glide: Animation? {
+        reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.86)
+    }
+
+    var body: some View {
+        let instruction = tour.steps[index]
+        ZStack {
+            SpotlightShape(hole: hole)
+                .fill(.black.opacity(0.55), style: FillStyle(eoFill: true))
+                .contentShape(Rectangle())
+                .onTapGesture {} // Spotlight taps must never trigger a cleanup.
+                .accessibilityHidden(true)
+
+            BoilPoseReader { pose in
+                TourInk(hole: hole, tipEdge: tipEdge, tipAtBottom: tipAtBottom, progress: ink,
+                        pose: pose, seed: UInt64(index) &* 13 &+ UInt64(tour.rawValue.count))
+                    .stroke(Theme.mint, style: StrokeStyle(lineWidth: 2.6, lineCap: .round, lineJoin: .round))
+                    .shadow(color: .black.opacity(0.35), radius: 0, x: -1, y: 1.5)
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+
+            tip(instruction)
+                .background {
+                    GeometryReader { proxy in
+                        Color.clear.preference(key: TipHeight.self, value: proxy.size.height)
+                    }
+                }
+                .onPreferenceChange(TipHeight.self) { height in
+                    if tipHeight == 0 || reduceMotion { tipHeight = height }
+                    else { withAnimation(glide) { tipHeight = height } }
+                }
+                .padding(Self.margin)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: tipAtBottom ? .bottom : .top)
+        }
+        .onAppear {
+            hole = target ?? CGRect(x: size.width / 2, y: size.height / 2, width: 0, height: 0)
+            tipAtBottom = Self.prefersBottom(for: target, in: size, current: nil)
+            redraw()
+        }
+        .onChange(of: target) { _, new in
+            withAnimation(glide) {
+                // A target that scrolled away closes the hole where it was.
+                hole = new ?? CGRect(x: hole.midX, y: hole.midY, width: 0, height: 0)
+                // Mid-step the tip only swaps sides when the target has clearly
+                // moved, so a little scrolling can't make it flip back and forth.
+                tipAtBottom = Self.prefersBottom(for: new, in: size, current: tipAtBottom)
+            }
+        }
+        .onChange(of: index) { _, _ in
+            withAnimation(glide) { tipAtBottom = Self.prefersBottom(for: target, in: size, current: nil) }
+            redraw()
+        }
+    }
+
+    /// The y of the tip's edge that faces the target, for the arrow to start from.
+    private var tipEdge: CGFloat {
+        tipAtBottom ? size.height - Self.margin - tipHeight : Self.margin + tipHeight
+    }
+
+    /// Whether the tip goes at the bottom: on the side of the target with more room.
+    /// With `current` set, it stays put unless the other side has clearly more.
+    private static func prefersBottom(for target: CGRect?, in size: CGSize, current: Bool?) -> Bool {
+        guard let target else { return current ?? true }
+        let above = target.minY
+        let below = size.height - target.maxY
+        guard let current else { return below >= above }
+        let margin = size.height * 0.15
+        return current ? below + margin >= above : below > above + margin
+    }
+
+    /// Draws the ring (and arrow) again from nothing, like a pen going round the target.
+    private func redraw() {
+        guard !reduceMotion else { ink = 1; return }
+        var reset = Transaction()
+        reset.disablesAnimations = true
+        withTransaction(reset) { ink = 0 }
+        DispatchQueue.main.async {
+            withAnimation(.easeInOut(duration: 0.75)) { ink = 1 }
+        }
+    }
+
+    // MARK: The tip
+
+    private func tip(_ instruction: TourStep) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center) {
+                Text("tip \(index + 1) of \(tour.steps.count)")
+                    .font(.hand(17, relativeTo: .footnote))
+                    .foregroundStyle(Theme.accent)
+                Spacer(minLength: 8)
+                StepDots(count: tour.steps.count, current: index)
+            }
+            ViewThatFits(in: .vertical) {
+                words(instruction)
+                ScrollView { words(instruction) }
+            }
+            .frame(maxHeight: size.height * 0.42)
+            HStack(spacing: 10) {
+                Button("Skip tour") { finish() }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(minHeight: 44)
+                Spacer(minLength: 4)
+                if index > 0 {
+                    Button("Back") { go(index - 1) }
+                        .buttonStyle(TourButtonStyle(filled: false))
+                }
+                Button(index == tour.steps.count - 1 ? "Got it" : "Next") {
+                    if index == tour.steps.count - 1 { finish() } else { go(index + 1) }
+                }
+                .buttonStyle(TourButtonStyle(filled: true))
+            }
+        }
+        .sticker(padding: 18)
+        .inksIn(duration: 0.55, seed: 21)
+        .frame(maxWidth: 520)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
         .accessibilityAction(.escape) { finish() }
     }
 
-    private func finish() { seen = true; step = nil }
+    /// The title and message. Each step's words cross-fade in over the last
+    /// step's, in the same place, so the card doesn't jump while they change.
+    private func words(_ instruction: TourStep) -> some View {
+        ZStack(alignment: .topLeading) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(instruction.title)
+                    .font(.display(22, relativeTo: .title3))
+                    .boiling()
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityFocused(focused)
+                Text(instruction.message)
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .id(index)
+            .transition(.asymmetric(
+                insertion: .opacity.combined(with: .offset(y: 6)),
+                removal: .opacity
+            ).motionSafe)
+        }
+    }
+}
+
+private struct TipHeight: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+/// Inked dots for the steps, the current one filled in mint.
+private struct StepDots: View {
+    let count: Int
+    let current: Int
+
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(0..<count, id: \.self) { index in
+                Circle()
+                    .fill(index == current ? Theme.mint : Color.clear)
+                    .overlay(Circle().strokeBorder(Theme.ink, lineWidth: 1.4))
+                    .frame(width: index == current ? 11 : 8, height: index == current ? 11 : 8)
+            }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.7).motionSafe, value: current)
+        .accessibilityHidden(true)
+    }
+}
+
+/// A small sticker button: mint and inked for the main action, paper for Back.
+private struct TourButtonStyle: ButtonStyle {
+    let filled: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = Capsule()
+        let pressed = configuration.isPressed
+        return configuration.label
+            .font(.subheadline.weight(.bold))
+            .foregroundStyle(filled ? Color(hex: 0x1A1A17) : Theme.ink)
+            .padding(.horizontal, 18)
+            .frame(minHeight: 44)
+            .background(shape.fill(filled ? Theme.mint : Theme.surface))
+            .overlay(shape.strokeBorder(filled ? Color(hex: 0x1A1A17) : Theme.ink, lineWidth: 1.6))
+            .background(shape.fill(Theme.ink).offset(x: pressed ? 0 : -2, y: pressed ? 0 : 3))
+            .offset(x: pressed ? -2 : 0, y: pressed ? 3 : 0)
+            .animation(.snappy(duration: 0.12).motionSafe, value: pressed)
+    }
+}
+
+// MARK: - Shapes
+
+/// The whole page with a rounded hole cut out. The hole animates, so moving
+/// it between targets is a glide rather than a jump.
+private struct SpotlightShape: Shape {
+    var hole: CGRect
+
+    var animatableData: AnimatablePair<AnimatablePair<CGFloat, CGFloat>, AnimatablePair<CGFloat, CGFloat>> {
+        get { .init(.init(hole.origin.x, hole.origin.y), .init(hole.size.width, hole.size.height)) }
+        set {
+            hole = CGRect(x: newValue.first.first, y: newValue.first.second,
+                          width: max(0, newValue.second.first), height: max(0, newValue.second.second))
+        }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path(rect)
+        guard hole.width > 1, hole.height > 1 else { return path }
+        let radius = min(18, hole.width / 2, hole.height / 2)
+        path.addRoundedRect(in: hole, cornerSize: CGSize(width: radius, height: radius), style: .continuous)
+        return path
+    }
+}
+
+/// A wobbly ink ring around the hole, drawn round once per step, and a curved
+/// arrow from the tip to it. Everything it's placed by animates, so the ink
+/// rides along with the hole and the tip as they move.
+private struct TourInk: Shape {
+    var hole: CGRect
+    var tipEdge: CGFloat
+    let tipAtBottom: Bool
+    var progress: CGFloat
+    let pose: Int
+    let seed: UInt64
+
+    var animatableData: AnimatablePair<AnimatablePair<AnimatablePair<CGFloat, CGFloat>, AnimatablePair<CGFloat, CGFloat>>,
+                                       AnimatablePair<CGFloat, CGFloat>> {
+        get {
+            .init(.init(.init(hole.origin.x, hole.origin.y), .init(hole.size.width, hole.size.height)),
+                  .init(tipEdge, progress))
+        }
+        set {
+            let frame = newValue.first
+            hole = CGRect(x: frame.first.first, y: frame.first.second,
+                          width: max(0, frame.second.first), height: max(0, frame.second.second))
+            tipEdge = newValue.second.first
+            progress = newValue.second.second
+        }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        guard hole.width > 24, hole.height > 24, progress > 0 else { return Path() }
+        var path = Path()
+        // The ring first, then the arrow once the pen has nearly gone round.
+        let ring = Sketch.box(hole.insetBy(dx: -3, dy: -3), radius: 18, wobble: 1.5, seed: seed &+ 3)
+        path.addPath(ring.trimmedPath(from: 0, to: sketchStep(progress, start: 0, length: 0.7)))
+
+        let gap = tipAtBottom ? tipEdge - hole.maxY : hole.minY - tipEdge
+        if gap > 56 {
+            let x = min(max(hole.midX + (hole.midX < rect.midX ? 34 : -34), 40), rect.width - 40)
+            let start = CGPoint(x: x, y: tipAtBottom ? tipEdge - 10 : tipEdge + 10)
+            let end = CGPoint(x: hole.midX + (x - hole.midX) * 0.35, y: tipAtBottom ? hole.maxY + 10 : hole.minY - 10)
+            let bend: CGFloat = (tipAtBottom == (x > hole.midX)) ? 18 : -18
+            let arrow = Sketch.arrow(from: start, to: end, bend: bend, seed: seed &+ 7)
+            path.addPath(arrow.trimmedPath(from: 0, to: sketchStep(progress, start: 0.55, length: 0.45)))
+        }
+        return Sketch.boil(path, pose: pose, amount: 0.7)
+    }
 }
