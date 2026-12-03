@@ -2,19 +2,20 @@
 
 The one place that says what is done and what is left. Every other doc explains how something works; none of them keeps its own to-do list. When something here changes, change it here.
 
-Last checked: **2026-12-03** in App Store Connect. **The app has not been submitted.** Version 1.0 is still "Prepare for Submission", its history has no submission, and the draft submission holds only the four purchases ("Unable to Submit for Review: add an app version"). Build 59 (`57f8006`, with the tester fixes) is uploaded but not attached; build 46 still is.
+Last checked: **2026-12-03**. **Submitted for App Review on 2026-12-03** with build 61 (`0931c37`) and the four purchases in one submission. Now waiting on Apple. (An earlier tick here said it was submitted on 2026-11-20; it wasn't: only the purchases were in the draft.)
 
-## Before you can press "Add for Review"
+## Getting to "Submit for Review" (done)
 
 These block submission. In order:
 
 - [x] **1. Upload a build.**
   - [x] `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` and `APPLE_TEAM_ID` are GitHub secrets (2026-11-19). The workflow rebuilds the key file from however it was pasted.
-  - [x] The TestFlight build uses Xcode 26 (`macos-26` runner) since 2026-11-20: App Store Connect rejects uploads built with an older SDK. From April 2027 it will want Xcode 27.
+  - [x] The TestFlight build uses Xcode 26 (`macos-26` runner) since 2026-11-20: App Store Connect rejects uploads built with an older SDK. From April 2027 it will want Xcode 27: every upload now gets an ITMS-90725 email saying so. That's a warning, not a rejection, until then.
   - [ ] The simulator app tests still run on Xcode 16 (`macos-15`). On Xcode 26, StoreKit Testing fails to start (`SKInternalErrorDomain` 3) and the purchase tests hang. Get them passing on `macos-26` before GitHub drops Xcode 16 or Apple wants Xcode 27.
   - [x] **Admin key in place** (2026-11-20). The key needs the **Admin** role: with App Manager the archive works but export fails with "Cloud signing permission error", since only Admin may create the cloud-managed distribution certificate. Revoke the first (App Manager) key once a build is up.
   - [x] First build uploaded to App Store Connect (2026-11-20, run 44746667593). New builds: GitHub → Actions → iOS → **Run workflow**.
-  - [x] Build 46 (1.0) attached to the version (2026-11-20).
+  - [x] Build 61 (1.0.0, `0931c37`) attached to the version (2026-12-03), replacing build 46.
+  - Note: when a run fails after exactly 15 minutes with the first job "cancelled", GitHub found no free `macos-26` Mac. Nothing is wrong with the code; run the workflow again.
 - [x] **2. Screenshots** (seen 2026-11-19): six screenshots and one app preview under "iPhone with Dynamic Island (medium display)". Age rating re-answered for Apple's new Shared Location and Dating questions (No to both, still 4+). The China notices on the version page don't apply, since China mainland is excluded.
 - [x] **3. Price and availability** (2026-11-19): Free, 174 countries and regions, everything except China mainland.
 - [x] **4. Purchases** (2026-11-20): Weekly ($4.99), Annual ($24.99), Lifetime ($34.99) and the "Pro" group (English name "SimpleShrink Pro") are filled in and sit in the app's **draft submission** as Ready to Submit. There's no purchases section on the version page any more; each item's own "Add for Review" puts it in the draft. The draft goes to Apple only together with the app version (step 7).
@@ -26,14 +27,20 @@ These block submission. In order:
   - [ ] Try Limited Photos access, an iCloud-only video, and large text on a small iPhone. Not tested yet; you have no iCloud library, so the iCloud-only video is left to the TestFlight friends.
   - Settings → Apple ID → Subscriptions shows SimpleShrink with no icon. That's expected for sandbox purchases before release: the icon comes from the live App Store listing.
   - [ ] Onboarding's "How did you hear about us?": Skip sends nothing; an answer shows up in TelemetryDeck (`docs/ACQUISITION_REPORTING.md`).
-- [ ] **7. Attach the newest build, then Add for Review.** Not done: the 2026-11-20 tick was wrong (see the note at the top). On the version page, under Build, swap build 46 for the newest build (59 or later, once a build with the 2026-12-03 tour changes is up). Press **Add for Review**, add the version to the existing draft submission (which already holds the purchases), then **Submit for Review** in that draft.
+- [x] **7. Submit for Review** (2026-12-03): build 61 attached, version added to the draft with the purchases, submitted.
+
+## While App Review looks at it
+
+- [ ] Wait for Apple's answer (usually 1-3 days). Watch the email and App Store Connect → App Review.
+- [ ] If it's rejected: read the message in App Review, fix, upload a new build (GitHub → Actions → iOS → Run workflow), attach it and resubmit. Answer questions in the same App Review thread.
+- [ ] Once approved, do the **Launch day** list below.
 
 ## Worth doing first, but not blocking
 
 - [ ] **EU trader status.** Business → Agreements shows "Complete Compliance Requirements" for the Digital Services Act. Until you declare trader or non-trader, the app isn't offered in the 27 EU countries; everywhere else it is. It can be done after launch, and the EU storefronts open once Apple accepts it.
 - [x] **TestFlight for friends.** External testing passed Beta App Review (2026-11-21) and the build is going out to testers. Ask them to try Limited Photos access, an iCloud-only video and large text (step 6), and collect what they report.
-  - [ ] Build 59 is in TestFlight for the internal Team only. Add it to "SimpleShrink First Testers" so the testers check their own fixes.
-  - [ ] First tester report (2026-11-30): Limited and full access fine, large text fine (692-photo library, no iCloud videos). Fixed in code, not yet on a phone or in a TestFlight build: Swipe to clean cards stuck on a spinner (quick thumbnail first, Skip after 5 s), squished captions under the action buttons at large text, Library tab unclear, Live Photos wording, Pro hard to find, Lifetime unexplained, and a time-left estimate for video shrinking (about 1 min per video). Check these on the next build.
+  - [ ] Build 61 (the submitted build) is in TestFlight; add it to "SimpleShrink First Testers" so the testers check their own fixes.
+  - [ ] First tester report (2026-11-30): Limited and full access fine, large text fine (692-photo library, no iCloud videos). Fixed in build 61 (in TestFlight and the submitted build), not yet checked by the testers: Swipe to clean cards stuck on a spinner (quick thumbnail first, Skip after 5 s), squished captions under the action buttons at large text, Library tab unclear, Live Photos wording, Pro hard to find, Lifetime unexplained, and a time-left estimate for video shrinking (about 1 min per video). Ask the testers to check these on build 61.
 
 - [ ] **Release timing.** The version is set to release automatically after approval. Switch to "Manually release" if you want to choose the launch day (and email the waitlist the same day).
 - [ ] **Have someone qualified read `/privacy` and `/terms`.** They match the code but aren't legal advice. They name no legal entity and no governing law, on purpose.
