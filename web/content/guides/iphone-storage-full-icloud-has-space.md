@@ -69,7 +69,7 @@ Two things to know before you rely on it:
 
 This is where most forum threads end up. The phone still keeps a version of every photo and video, and those versions take room, so a large library still weighs something even when optimized. Photos is also only one entry in the list.
 
-Open **Settings → General → iPhone Storage** and look at what's actually at the top. Apple's [storage page](https://support.apple.com/en-us/108429) lists the categories you'll see, such as Apps, Photos, Messages, and **iCloud Drive**, which counts files from iCloud Drive that you've downloaded to the phone. From there:
+Open **Settings → General → iPhone Storage** and look at what's actually at the top. Apple's [storage page](https://support.apple.com/en-us/108429) lists the categories you'll see, such as Apps, Photos, Messages, and **iCloud Drive**, which counts files from iCloud Drive that you've downloaded to the phone (here's [how to clear iCloud Drive downloads without deleting the files](/guides/icloud-drive-taking-up-space-iphone)). From there:
 
 - **Apps:** tap one and choose **Offload App** to remove the app but keep its documents and data, or **Delete App** to remove both.
 - **Messages:** if it's near the top, the photos and videos in your conversations are worth reviewing.

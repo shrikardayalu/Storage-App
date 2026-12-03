@@ -71,7 +71,7 @@ To check it: open **Photos → Collections**, tap **Hidden** (under **Utilities*
 
 ## 4. Files downloaded from iCloud Drive, and app data
 
-Files you open from iCloud Drive get downloaded to the phone and take room there. To free that space without deleting the files from iCloud, Apple's [Files app article](https://support.apple.com/en-us/104953) describes **Remove Download**: open **Files → iCloud Drive**, select the files, tap **More**, then **Remove Download**.
+Files you open from iCloud Drive get downloaded to the phone and take room there. To free that space without deleting the files from iCloud, Apple's [Files app article](https://support.apple.com/en-us/104953) describes **Remove Download**: open **Files → iCloud Drive**, select the files, tap **More**, then **Remove Download**. More on [why iCloud Drive takes up space on your iPhone](/guides/icloud-drive-taking-up-space-iphone) and how it differs from deleting.
 
 Apps hold their own downloads too: offline playlists, podcasts, saved videos, game data. In **iPhone Storage**, tap an app to see your options. Apple describes two:
 
