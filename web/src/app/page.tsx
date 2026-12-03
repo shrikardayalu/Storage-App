@@ -16,7 +16,7 @@ import { competitors } from "@/lib/comparisons";
 import { getAllGuides, guideHref, markdownToHtml } from "@/lib/guides";
 import { formatPrice, plans } from "@/lib/pricing";
 import { appSchema, faqSchema, graph } from "@/lib/schema";
-import { siteConfig } from "@/lib/site";
+import { appStoreLink, siteConfig } from "@/lib/site";
 
 const name = siteConfig.name;
 
@@ -321,7 +321,7 @@ export default function Home() {
                 </p>
               </div>
               <div className="mt-6 flex items-center justify-between">
-                <a href="#get-app" className="btn-ink bg-on-band px-5 py-2.5 text-sm text-band">
+                <a href={appStoreLink("home-band")} className="btn-ink bg-on-band px-5 py-2.5 text-sm text-band">
                   Get the app
                 </a>
                 <Illustration name="ill-trash" size={64} className="rounded-2xl bg-mint-soft p-1.5" />

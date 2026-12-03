@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * Phone-only bar that slides up once a reader is a third of the way into a
  * guide, where many readers stop, and hides near the page's own end CTA.
  */
-export function StickyCta({ label }: { label: string }) {
+export function StickyCta({ label, href }: { label: string; href: string }) {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -33,7 +33,7 @@ export function StickyCta({ label }: { label: string }) {
     >
       <div className="flex items-center gap-3 rounded-full border-2 border-ink bg-surface p-1.5 pl-5 shadow-[4px_5px_0_var(--ink)]">
         <p className="flex-1 text-sm leading-tight font-semibold">{label}</p>
-        <a href="#get-app" className="btn-ink px-4 py-2.5 text-sm">
+        <a href={href} className="btn-ink px-4 py-2.5 text-sm">
           Get it
         </a>
         <button

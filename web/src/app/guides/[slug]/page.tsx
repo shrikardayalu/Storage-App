@@ -13,7 +13,7 @@ import { SiteHeader } from "@/components/site-header";
 import { StickyCta } from "@/components/sticky-cta";
 import { getAllGuides, getGuide, getRelatedGuides, type GuideMeta } from "@/lib/guides";
 import { articleSchema, breadcrumbSchema, faqSchema, graph } from "@/lib/schema";
-import { siteConfig } from "@/lib/site";
+import { appStoreLink, siteConfig } from "@/lib/site";
 import { getTopic } from "@/lib/topics";
 
 // Every guide is prerendered from generateStaticParams, so the whole article is
@@ -216,7 +216,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                       </li>
                     ))}
                   </ul>
-                  <a href="#get-app" className="btn-ink mt-5 w-full px-4 py-2.5 text-sm">
+                  <a href={appStoreLink(`${cta.campaign}-side`)} className="btn-ink mt-5 w-full px-4 py-2.5 text-sm">
                     Get the app
                   </a>
                 </div>
@@ -264,7 +264,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
       </main>
 
       <SiteFooter />
-      <StickyCta label={cta.title} />
+      <StickyCta label={cta.title} href={appStoreLink(`${cta.campaign}-sticky`)} />
       <JsonLd
         data={graph(
           articleSchema(guide),

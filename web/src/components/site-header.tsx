@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { siteConfig } from "@/lib/site";
+import { appStoreLink, siteConfig } from "@/lib/site";
 
 const nav = [
   { href: "/#how-it-works", label: "How it works" },
@@ -42,7 +42,7 @@ export function SiteHeader() {
 
         <ThemeToggle className="ml-auto md:ml-0" />
 
-        <a href="#get-app" className="btn-ink px-4 py-2 text-sm whitespace-nowrap">
+        <a href={appStoreLink("header")} data-cta="header" className="btn-ink px-4 py-2 text-sm whitespace-nowrap">
           Get the app
         </a>
       </nav>

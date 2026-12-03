@@ -16,7 +16,7 @@ import { StickyCta } from "@/components/sticky-cta";
 import { getCompareArticle, type CompareArticle } from "@/lib/compare-articles";
 import { competitors, getCompetitor, type Competitor } from "@/lib/comparisons";
 import { breadcrumbSchema, compareSchema, faqSchema, graph } from "@/lib/schema";
-import { siteConfig } from "@/lib/site";
+import { appStoreLink, siteConfig } from "@/lib/site";
 
 export const instant = false;
 
@@ -120,7 +120,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[slug]
       <SiteFooter />
       {article && (
         <>
-          <StickyCta label={article.cta.title} />
+          <StickyCta label={article.cta.title} href={appStoreLink(`vs-${slug}-sticky`.slice(0, 40))} />
           <JsonLd
             data={graph(
               compareSchema(article),
@@ -275,7 +275,7 @@ function Article({ article }: { article: CompareArticle }) {
             <div className="sticker p-5">
               <Illustration name="ill-phone-sparkle" size={56} />
               <p className="mt-3 font-display text-lg leading-tight font-bold">{article.cta.title}</p>
-              <a href="#get-app" className="btn-ink mt-4 w-full px-4 py-2.5 text-sm">
+              <a href={appStoreLink(`${campaign}-side`)} className="btn-ink mt-4 w-full px-4 py-2.5 text-sm">
                 Get the app
               </a>
             </div>
