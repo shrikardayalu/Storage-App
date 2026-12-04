@@ -45,7 +45,8 @@ These block submission. In order:
 - [ ] **Release timing.** The version is set to release automatically after approval. Switch to "Manually release" if you want to choose the launch day (and email the waitlist the same day).
 - [ ] **Have someone qualified read `/privacy` and `/terms`.** They match the code but aren't legal advice. They name no legal entity and no governing law, on purpose.
 - [ ] **Update Next.js.** The site runs 16.4.2; a moderate advisory (GHSA-mfr8-8qww-v76h) is fixed in later versions. The site doesn't use the affected feature combination in any obvious way, but update anyway.
-- [ ] **Other App Store localizations.** Only English (U.S.) is filled in. The other 13 names, subtitles and keyword fields are in `marketing/aso/metadata.md` and widen what the US store searches.
+- [x] **Other App Store localizations** (2026-12-04). All 13 are on version 1.0.1 in App Store Connect: name, subtitle, keywords, description, promotional text and URLs, checked after reload. They go live with the next build, which needs version 1.0.1 (already set in `project.yml`).
+  - [ ] Write "What's New in This Version" for 1.0.1 before submitting (every localization needs it).
 - [x] **Header and search results assets** uploaded (2026-11-20): `marketing/aso/creative/out/header.png` (3840 x 1646) and `search.png` (3840 x 2560), rendered by `node marketing/aso/creative/render.mjs` (add `--guides` to see Apple's safe areas). Checked in App Store Connect's Device Preview on iPhone and iPad. They show on iOS 27 and later.
 
 ## Launch day

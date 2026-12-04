@@ -52,10 +52,17 @@ The rules it checks come from how App Store search reads a listing:
   (`STOREFRONTS`), copied from
   [Apple's list](https://developer.apple.com/help/app-store-connect/reference/app-store-localizations/).
 - **Name beats subtitle beats keywords** for ranking weight, so each
-  localization puts its most wanted phrase in the name.
+  localization would put its most wanted phrase in the name; Apple blocks
+  that here (see below), so the subtitle carries it instead.
 
-Two things to know about this setup:
+Things to know about this setup:
 
+- **Apple blocks names that copy another app's.** In December 2026 App Store Connect rejected
+  "SimpleShrink: Video Compressor", "…: Free Up Space", "…: Gallery Cleaner" and similar
+  names as "already being used", so every localization keeps "SimpleShrink: Storage Cleaner"
+  (zh-Hans has "SimpleShrink: Camera Roll Tidy") and carries its theme in the subtitle and
+  keywords. In App Store Connect, add one localization per page load, save, then reload;
+  adding a second one before reloading fails without saying so.
 - The app is English-only, so every localization is written in English. A
   shopper in the US whose iPhone is set to Spanish sees the Spanish (Mexico)
   listing, in English. The same listings are what Mexico, France, Brazil and
