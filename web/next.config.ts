@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // No upgrade nudges: they rewrite AGENTS.md and tell agents to upgrade in
+    // separate Git worktrees, which this project doesn't use (main only).
+    agentUpgrade: false,
+  },
   // The old address keeps working but hands everything to the real domain,
   // so search engines only ever index one copy of each page.
   async redirects() {
