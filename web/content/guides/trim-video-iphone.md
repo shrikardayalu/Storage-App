@@ -66,7 +66,7 @@ If you use iCloud Photos, deleting the original removes it from all your devices
 
 ## Which videos are worth trimming?
 
-Long ones. Open **Photos**, tap **Collections**, scroll down to **Media Types**, and tap **Videos** to see them all in one place. The ones that pay off most are long recordings where you only care about a short moment: a concert, a kid's school show, a screen recording, a video you started too early.
+Long ones. Open **Photos**, tap **Collections**, scroll down to **Media Types**, and tap **Videos** to see them all in one place (or see [how to spot your biggest videos](/guides/find-largest-videos-iphone), since Photos can't sort by size). The ones that pay off most are long recordings where you only care about a short moment: a concert, a kid's school show, a screen recording, a video you started too early.
 
 Trimming helps less when the whole video matters. Then the size comes from how it was recorded, not how long it runs, and the fix is a smaller copy at a lower resolution. Here's [how to compress videos on iPhone](/guides/compress-videos-iphone) with the built-in Shortcuts app.
 

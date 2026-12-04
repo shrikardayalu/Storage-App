@@ -47,7 +47,7 @@ To find them in the Photos app:
 2. Tap **Videos**. You'll see every video in your library.
 3. Delete the ones you don't need: duplicates of the same moment, accidental recordings, long clips you only needed a few seconds of.
 
-The Photos app doesn't sort videos by file size, so this step involves some guessing. Long videos and anything shot in 4K or slo-mo are the usual suspects.
+The Photos app doesn't sort videos by file size, so this step involves some guessing. Long videos and anything shot in 4K or slo-mo are the usual suspects. Here's [how to find the largest videos on your iPhone](/guides/find-largest-videos-iphone) by filtering and checking file sizes.
 
 <!-- cta -->
 
