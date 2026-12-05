@@ -81,7 +81,7 @@ Our full walkthrough for [what to delete first when iPhone storage is full](/gui
 
 ## Why deleting photos to "save them in iCloud" backfires
 
-A common move is to delete photos from the phone, assuming iCloud keeps a copy. With iCloud Photos on, it doesn't. Apple says photos and videos you delete on one device are deleted everywhere you use iCloud Photos, including in iCloud. Apple also notes that iCloud Photos isn't duplicated in your iCloud Backup, and recommends keeping a separate backup copy of your library.
+A common move is to delete photos from the phone, assuming iCloud keeps a copy. With iCloud Photos on, it doesn't (more on [whether deleting photos from iPhone deletes them from iCloud](/guides/does-deleting-photos-from-iphone-delete-from-icloud)). Apple says photos and videos you delete on one device are deleted everywhere you use iCloud Photos, including in iCloud. Apple also notes that iCloud Photos isn't duplicated in your iCloud Backup, and recommends keeping a separate backup copy of your library.
 
 So with iCloud Photos, there are only two ways to make the library take less room: delete what you truly don't want, or make what you keep **smaller**. Shrinking a large video, or [keeping a Live Photo as a still](/guides/live-photos-storage-iphone), cuts what the phone stores, and once the smaller version replaces the original in your synced library, the space in iCloud drops too. See [how to compress videos on iPhone](/guides/compress-videos-iphone) for the built-in ways to do that.
 

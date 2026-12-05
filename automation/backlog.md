@@ -33,7 +33,7 @@ When Search Console has data, real queries beat anything on this list.
 | draft | delete burst photos iphone | `delete-burst-photos-iphone` (draft: post-Done prompt and Bursts collection need a device check) | Best-shot picker (free) |
 | open | how to find blurry photos on iphone | No built-in filter; manual ways and limits | Swipe to clean |
 | open | why are iphone screenshots so large | PNG vs HEIC for screenshots, what re-saving does | Screenshot re-save (Pro) |
-| open | how to delete photos from iphone but not icloud | The honest answer and its traps | Shrinking instead of deleting |
+| dropped | how to delete photos from iphone but not icloud | Same intent as `does-deleting-photos-from-iphone-delete-from-icloud` (2026-12-05): a section there | Shrinking instead of deleting |
 | open | how to see photo file size on iphone | Info panel, sorting by size isn't built in | Largest-first list |
 | open | delete screen recordings iphone | Find them, trim them, why they're huge | Trim and shrink |
 
@@ -68,7 +68,8 @@ When Search Console has data, real queries beat anything on this list.
 | published | iphone storage full but icloud has space | `iphone-storage-full-icloud-has-space` | Shrinking helps both |
 | open | icloud backup not enough storage | What fills a backup, turning off apps in Backups, Photos in Backup when iCloud Photos is off (Apple 108922) | Smaller library, smaller backup |
 | open | optimize iphone storage explained | What it keeps on the phone, when it fails to help | Shrinking shrinks the iCloud copy too |
-| open | does deleting photos from iphone delete from icloud | Sync is not backup | Shrink instead of delete |
+| published | does deleting photos from iphone delete from icloud | `does-deleting-photos-from-iphone-delete-from-icloud` | Shrink instead of delete |
+| open | turn off icloud photos what happens | Needs an Apple source for the turn-off options (none found 2026-12-05 on 104967, 108782 or the iCloud user guide) | Back up, then shrink instead of delete |
 | open | how to back up iphone photos before deleting | Mac, PC, external drive, a second cloud | Safety before cleanup |
 | published | icloud storage full what to delete | `icloud-storage-full-what-to-delete` | Smaller library, smaller bill |
 | published | why is icloud drive taking up space on my iphone | `icloud-drive-taking-up-space-iphone` | Photos is often the real weight; shrink videos |
@@ -85,6 +86,7 @@ When Search Console has data, real queries beat anything on this list.
 | open | share video with icloud link iphone | Copy iCloud Link: steps, how long the link lasts (not on Apple's sharing pages checked 2026-11-20; find a source) | Video shrink |
 | open | airdrop not working iphone | Range, Wi-Fi/Bluetooth, Everyone for 10 Minutes, over-the-internet fallback | Sending big videos |
 | open | how to email a large video from iphone | Mail Drop and its limits | Video shrink |
+| open | how to send long videos on iphone | Search Console 2026-12-05: "send a long video from iphone to iphone", "send long videos on iphone", "share long videos iphone" (about 25 impressions, positions 22-50) land on video-too-large-to-send-iphone; try a heading/title for "long" there before a new page | Video shrink |
 | open | compress video for whatsapp / discord iphone | Per-app size limits and the simplest route under each | Video shrink |
 | open | transfer photos from iphone to external hard drive | USB-C drive via Files, step by step | Then clear the phone safely |
 | open | transfer photos from iphone to pc | Cable import, iCloud for Windows, format gotchas | Links to the format guide |
