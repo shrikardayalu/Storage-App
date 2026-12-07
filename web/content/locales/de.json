@@ -1,0 +1,22 @@
+{
+  "skip": "Zum Inhalt springen",
+  "language": "Sprache",
+  "download": "Im App Store laden",
+  "note": "Kostenloser Download. Die App ist auf Englisch und erfordert iOS 17 oder neuer.",
+  "title": "Speicherplatz auf dem iPhone freigeben und Erinnerungen behalten",
+  "description": "Mit SimpleShrink kannst du 4K-Videos komprimieren, lange Aufnahmen kürzen und Live Photos als Standbilder speichern.",
+  "videoTitle": "Kleinere Videodateien",
+  "video": "Mit Pro wählst du die Qualität und siehst vor dem Bestätigen, wie viel Platz du voraussichtlich sparst. Brauchst du nur einen Ausschnitt, kannst du die Aufnahme kürzen.",
+  "photoTitle": "Mehr Platz in der Fotomediathek",
+  "photo": "Wenn dir bei einem Live Photo das Standbild genügt, speichere es ohne die Bewegung. Mit Pro kannst du auch die Dateigröße von Bildschirmfotos reduzieren.",
+  "privacyTitle": "Du entscheidest",
+  "privacy": "Die Analyse deiner Mediathek ist kostenlos und läuft auf deinem iPhone. Vergleiche die kleinere Kopie mit dem Original, bevor du das Album „Zuletzt gelöscht“ leerst.",
+  "guideTitle": "iPhone-Video zu groß zum Versenden? So klappt es",
+  "guideDescription": "Passt eine Aufnahme nicht in eine Nachricht, kannst du sie per AirDrop oder Mail Drop vollständig versenden. Für einen kurzen Ausschnitt reicht eine gekürzte Kopie.",
+  "airDrop": "Aktiviere auf beiden Apple-Geräten in der Nähe WLAN und Bluetooth. Öffne das Video in Fotos, tippe auf Teilen und dann auf AirDrop. Wähle das Zielgerät aus und lass den Empfang bestätigen.",
+  "mailDrop": "Für größere Entfernungen teilst du das Video aus Fotos über Mail. Überschreitet es das Limit deines E-Mail-Anbieters, wähle Mail Drop, wenn Mail es anbietet. Pro Nachricht sind bis zu 5 GB möglich. Der Downloadlink gilt 30 Tage.",
+  "trimTitle": "Einen Ausschnitt verschicken",
+  "trim": "Öffne das Video in Fotos und tippe auf Bearbeiten. Ziehe die Enden der Zeitleiste an die gewünschten Stellen und speichere das Ergebnis als neuen Clip. So bleibt die vollständige Aufnahme erhalten.",
+  "copyTitle": "Eine kleinere Kopie erstellen",
+  "copy": "Mit der App Kurzbefehle kannst du das ganze Video in 1080p codieren und die Kopie in Fotos sichern. Prüfe die Qualität vor dem Versenden und behalte das Original für spätere Bearbeitungen."
+}

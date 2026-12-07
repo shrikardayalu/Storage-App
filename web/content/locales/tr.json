@@ -1,0 +1,22 @@
+{
+  "skip": "İçeriğe geç",
+  "language": "Dil",
+  "download": "App Store’dan indir",
+  "note": "Ücretsiz indirilir. Uygulama İngilizcedir ve iOS 17 veya sonraki bir sürümü gerektirir.",
+  "title": "Anılarınızı koruyarak iPhone’da yer açın",
+  "description": "SimpleShrink ile 4K videoları sıkıştırabilir, uzun kayıtları kırpabilir ve Live Photo’ları hareketsiz fotoğraf olarak saklayabilirsiniz.",
+  "videoTitle": "Videoları küçültün",
+  "video": "Pro ile kaliteyi seçin ve onaylamadan önce tahminen ne kadar yer açılacağını görün. Yalnızca bir sahneyi saklamak istiyorsanız kaydın kalanını kırpabilirsiniz.",
+  "photoTitle": "Fotoğraf arşivinde yer açın",
+  "photo": "Bir Live Photo’nun hareketli kısmına ihtiyacınız yoksa yalnızca fotoğrafı saklayın. Pro ile ekran görüntülerinin dosya boyutunu da küçültebilirsiniz.",
+  "privacyTitle": "Karar sizin",
+  "privacy": "Arşivi taramak ücretsizdir ve tarama iPhone’unuzda yapılır. Son Silinenler albümünü boşaltmadan önce kopyayı aslıyla karşılaştırın.",
+  "guideTitle": "iPhone’da mesaja sığmayan bir video nasıl gönderilir?",
+  "guideDescription": "Video mesaja sığmıyorsa tamamını AirDrop veya Mail Drop ile gönderebilirsiniz. Tek bir sahneyi paylaşmak için daha kısa bir kopya oluşturun.",
+  "airDrop": "Yakındaki bir Apple aygıtına göndermek için her iki aygıtta da Wi-Fi ve Bluetooth’u açın. Fotoğraflar’da videoyu açıp paylaş düğmesine dokunun. AirDrop’u ve ardından alıcıyı seçin. Alıcının aktarımı kabul etmesi gerekir.",
+  "mailDrop": "Uzaktaki birine göndermek için videoyu Fotoğraflar’dan Mail ile paylaşın. Dosya e-posta sınırını aşarsa Mail’in sunduğu Mail Drop seçeneğini kullanın. İleti başına sınır 5 GB’tır ve indirme bağlantısı 30 gün geçerlidir.",
+  "trimTitle": "Yalnızca bir bölümü gönderin",
+  "trim": "Videoyu Fotoğraflar’da açıp düzenleme ekranına geçin. Zaman çizelgesinin uçlarını sürükleyin ve sonucu yeni bir klip olarak kaydedin. Böylece klibi gönderirken kaydın tamamını saklarsınız.",
+  "copyTitle": "Daha küçük bir kopya oluşturun",
+  "copy": "Kestirmeler uygulamasında videoyu 1080p olarak kodlayıp kopyasını Fotoğraflar’a kaydedin. Göndermeden önce kalitesini kontrol edin. Sonradan düzenlemek istiyorsanız asıl kaydı saklayın."
+}

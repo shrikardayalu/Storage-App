@@ -1,0 +1,22 @@
+{
+  "skip": "Pular para o conteúdo",
+  "language": "Idioma",
+  "download": "Baixar na App Store",
+  "note": "Download gratuito. O app está em inglês e requer iOS 17 ou posterior.",
+  "title": "Libere espaço no iPhone sem perder suas lembranças",
+  "description": "Com o SimpleShrink, você pode comprimir vídeos em 4K, cortar gravações longas e salvar Live Photos como fotos estáticas.",
+  "videoTitle": "Diminua o tamanho dos vídeos",
+  "video": "Com o Pro, escolha a qualidade e confira a estimativa de espaço que vai liberar antes de confirmar. Se só um trecho importa, corte o restante da gravação.",
+  "photoTitle": "Economize espaço nas fotos",
+  "photo": "Guarde a imagem estática de uma Live Photo quando não precisar do movimento. O Pro também permite reduzir o tamanho das capturas de tela.",
+  "privacyTitle": "Você escolhe o que mudar",
+  "privacy": "A análise da fototeca é gratuita e acontece no seu iPhone. Compare a cópia com o original antes de esvaziar o álbum Apagados.",
+  "guideTitle": "Como enviar um vídeo muito grande pelo iPhone",
+  "guideDescription": "Se o vídeo não cabe em uma mensagem, envie a gravação inteira com o AirDrop ou o Mail Drop. Se quiser mostrar só um trecho, salve uma cópia mais curta.",
+  "airDrop": "Para enviar a um aparelho Apple por perto, ative o Wi-Fi e o Bluetooth nos dois dispositivos. Abra o vídeo no app Fotos, toque em Compartilhar e escolha AirDrop. Selecione o destinatário e peça que aceite.",
+  "mailDrop": "Para enviar de longe, compartilhe o vídeo do Fotos pelo Mail. Se ele ultrapassar o limite do seu e-mail, escolha o Mail Drop quando a opção aparecer. O limite é de 5 GB por mensagem e o link fica disponível por 30 dias.",
+  "trimTitle": "Envie apenas o trecho desejado",
+  "trim": "Abra o vídeo no Fotos e toque em Editar. Arraste as pontas da linha do tempo e salve o resultado como um novo clipe. Envie esse clipe para manter a gravação original intacta.",
+  "copyTitle": "Crie uma cópia menor",
+  "copy": "No app Atalhos, codifique o vídeo em 1080p e salve a cópia no Fotos. Confira a qualidade antes de enviar e mantenha o original se quiser editar o vídeo depois."
+}

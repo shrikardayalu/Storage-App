@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: PageProps<"/compare/[slug]">)
       title: article.seoTitle,
       description: article.description,
       url: `/compare/${slug}`,
+      images: [`/compare/${slug}/opengraph-image`],
       publishedTime: article.published,
       modifiedTime: article.updated,
     },

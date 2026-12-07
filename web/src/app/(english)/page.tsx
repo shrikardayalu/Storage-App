@@ -11,6 +11,8 @@ import { Illustration, InkArrow, Scribble, Sparks, Strike, type IllustrationName
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { LanguageMenu } from "@/components/language-menu";
+import { languageAlternates } from "@/lib/locales";
 import { SpaceReceipt } from "@/components/space-receipt";
 import { competitors } from "@/lib/comparisons";
 import { getAllGuides, guideHref, markdownToHtml } from "@/lib/guides";
@@ -29,8 +31,8 @@ export const metadata: Metadata = {
   // The root layout's title template does not apply to this page, so the brand is included here.
   title: { absolute: homeDocumentTitle },
   description: homeDescription,
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: name, title: homeDocumentTitle, description: homeDescription, url: "/" },
+  alternates: { canonical: "/", languages: languageAlternates("/") },
+  openGraph: { type: "website", siteName: name, title: homeDocumentTitle, description: homeDescription, url: "/", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: homeDocumentTitle, description: homeDescription },
 };
 
@@ -143,6 +145,9 @@ export default function Home() {
       <SiteHeader />
 
       <main id="main" className="flex-1 overflow-x-clip">
+        <div className="mx-auto flex max-w-6xl justify-end px-5 pt-3 sm:px-8">
+          <LanguageMenu language="en" path="/" label="Language" />
+        </div>
         {/* ── Hero ─────────────────────────────────────────────── */}
         <section className="home-hero relative" aria-labelledby="hero-heading">
           <div

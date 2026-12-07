@@ -18,7 +18,7 @@ export const siteConfig = {
     "An iPhone app that frees up storage without deleting your memories: it shrinks 4K videos, trims long recordings, keeps Live Photos as stills, and re-saves bloated screenshots.",
   /** The live App Store listing (approved 2026-12-03). */
   appStoreId: "6835211985",
-  appStoreUrl: process.env.NEXT_PUBLIC_APP_STORE_URL || "https://apps.apple.com/us/app/simpleshrink-storage-cleaner/id6835211985",
+  appStoreUrl: process.env.NEXT_PUBLIC_APP_STORE_URL || "https://apps.apple.com/app/simpleshrink-storage-cleaner/id6835211985",
   /** App Store Connect provider token, used to attribute installs to pages. */
   appStoreProviderToken: process.env.NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN || "",
   locale: "en_US",

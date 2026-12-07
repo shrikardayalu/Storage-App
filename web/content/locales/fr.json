@@ -1,0 +1,22 @@
+{
+  "skip": "Aller au contenu",
+  "language": "Langue",
+  "download": "Télécharger dans l’App Store",
+  "note": "Téléchargement gratuit. L’app est en anglais et nécessite iOS 17 ou une version ultérieure.",
+  "title": "Libérez de l’espace sur votre iPhone en gardant vos souvenirs",
+  "description": "SimpleShrink permet de compresser des vidéos 4K, de raccourcir de longs enregistrements et de conserver vos Live Photos sous forme d’images fixes.",
+  "videoTitle": "Des vidéos moins volumineuses",
+  "video": "Avec Pro, choisissez la qualité et consultez le gain de place estimé avant de confirmer. Si seul un passage vous intéresse, vous pouvez aussi raccourcir la vidéo.",
+  "photoTitle": "Une photothèque plus légère",
+  "photo": "Gardez la photo fixe d’une Live Photo lorsque le mouvement vous importe peu. Pro peut également réduire la taille de vos captures d’écran.",
+  "privacyTitle": "Vous gardez la main",
+  "privacy": "L’analyse de votre photothèque est gratuite et s’effectue sur votre iPhone. Comparez la copie à l’original avant de vider l’album des suppressions récentes.",
+  "guideTitle": "Comment envoyer une vidéo trop volumineuse sur iPhone",
+  "guideDescription": "Une vidéo dépasse la taille autorisée dans un message ? Envoyez-la en entier avec AirDrop ou Mail Drop, ou partagez uniquement le passage qui vous intéresse.",
+  "airDrop": "Pour un appareil Apple à proximité, activez le Wi-Fi et le Bluetooth sur les deux appareils. Dans Photos, ouvrez la vidéo, touchez le bouton de partage, puis AirDrop. Choisissez le destinataire et demandez-lui d’accepter.",
+  "mailDrop": "Pour un envoi à distance, partagez la vidéo depuis Photos avec Mail. Si elle dépasse la limite de votre messagerie, choisissez Mail Drop lorsque Mail vous le propose. La limite est de 5 Go par message et le lien reste valable 30 jours.",
+  "trimTitle": "Partager un extrait",
+  "trim": "Dans Photos, ouvrez la vidéo et passez en mode modification. Faites glisser les extrémités de la chronologie, puis enregistrez l’extrait comme nouveau plan. Vous pourrez l’envoyer tout en conservant l’original.",
+  "copyTitle": "Réduire la taille du fichier",
+  "copy": "Dans Raccourcis, encodez la vidéo en 1080p et enregistrez la copie dans Photos. Vérifiez la qualité avant de l’envoyer. Gardez l’original si vous comptez le retravailler."
+}

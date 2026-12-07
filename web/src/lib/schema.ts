@@ -4,6 +4,7 @@
 import type { CompareArticle } from "@/lib/compare-articles";
 import type { FaqItem, GuideMeta } from "@/lib/guides";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import { languages } from "@/lib/locales";
 
 const ORG_ID = absoluteUrl("/#organization");
 const SITE_ID = absoluteUrl("/#website");
@@ -32,7 +33,7 @@ export function websiteSchema() {
     name: siteConfig.name,
     url: absoluteUrl("/"),
     publisher: { "@id": ORG_ID },
-    inLanguage: "en",
+    inLanguage: Object.keys(languages),
   };
 }
 

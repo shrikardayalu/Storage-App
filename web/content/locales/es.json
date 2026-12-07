@@ -1,0 +1,22 @@
+{
+  "skip": "Saltar al contenido",
+  "language": "Idioma",
+  "download": "Descargar en el App Store",
+  "note": "Descarga gratuita. La app está en inglés y requiere iOS 17 o posterior.",
+  "title": "Libera espacio en tu iPhone sin perder tus recuerdos",
+  "description": "Con SimpleShrink puedes comprimir vídeos 4K, recortar grabaciones largas y guardar tus Live Photos como fotos fijas. Tú decides qué conservar.",
+  "videoTitle": "Reduce el tamaño de tus vídeos",
+  "video": "Con Pro puedes elegir la calidad y ver cuánto espacio ahorrarías antes de confirmar. Si solo te interesa una parte de la grabación, recorta el resto.",
+  "photoTitle": "Aligera tu fototeca",
+  "photo": "Guarda una imagen fija de una Live Photo si ya no necesitas el movimiento. Pro también permite reducir el tamaño de las capturas de pantalla.",
+  "privacyTitle": "Tú controlas los cambios",
+  "privacy": "Analizar la fototeca es gratis. Tus fotos y vídeos se procesan en el iPhone. Antes de vaciar el álbum de eliminados, compara la copia con el original.",
+  "guideTitle": "Cómo enviar un vídeo demasiado grande desde el iPhone",
+  "guideDescription": "Si un vídeo no cabe en un mensaje, puedes enviarlo entero por AirDrop o Mail Drop. Si solo necesitas compartir una parte, crea una copia más corta.",
+  "airDrop": "Para enviarlo a un dispositivo Apple cercano, activa el wifi y el Bluetooth en ambos dispositivos. Abre el vídeo en Fotos, toca Compartir, elige AirDrop y selecciona al destinatario. Pídele que acepte la transferencia.",
+  "mailDrop": "Para enviarlo a distancia, comparte el vídeo desde Fotos con Mail. Si supera el límite de tu correo, elige Mail Drop cuando se ofrezca. Admite hasta 5 GB por mensaje y el enlace de descarga caduca a los 30 días.",
+  "trimTitle": "Recorta el fragmento que quieres compartir",
+  "trim": "Abre el vídeo en Fotos y toca Editar. Arrastra los extremos de la línea de tiempo, guarda el resultado como un clip nuevo y envía ese clip. Así conservas la grabación completa.",
+  "copyTitle": "Envía una copia más pequeña",
+  "copy": "Para mantener toda la duración, usa Atajos para codificar el vídeo a 1080p y guardar la copia en Fotos. Comprueba la calidad antes de enviarla y conserva el original si lo vas a editar más adelante."
+}

@@ -1,0 +1,22 @@
+{
+  "skip": "Przejdź do treści",
+  "language": "Język",
+  "download": "Pobierz z App Store",
+  "note": "Pobranie jest bezpłatne. Aplikacja jest w języku angielskim i wymaga iOS 17 lub nowszego.",
+  "title": "Zwolnij miejsce na iPhonie i zachowaj swoje wspomnienia",
+  "description": "SimpleShrink pozwala kompresować filmy 4K, skracać długie nagrania i zapisywać Live Photos jako zwykłe zdjęcia.",
+  "videoTitle": "Zmniejsz rozmiar filmów",
+  "video": "W wersji Pro wybierasz jakość i widzisz przewidywaną oszczędność miejsca przed zatwierdzeniem zmian. Jeśli zależy Ci na jednej scenie, możesz przyciąć nagranie.",
+  "photoTitle": "Odzyskaj miejsce w bibliotece zdjęć",
+  "photo": "Jeśli ruch na zdjęciu Live Photo nie jest Ci potrzebny, zapisz samą fotografię. Wersja Pro pozwala też zmniejszać rozmiar zrzutów ekranu.",
+  "privacyTitle": "Ty decydujesz o zmianach",
+  "privacy": "Analiza biblioteki jest bezpłatna i odbywa się na iPhonie. Porównaj kopię z oryginałem przed opróżnieniem albumu Ostatnio usunięte.",
+  "guideTitle": "Jak wysłać z iPhone’a film za duży na wiadomość",
+  "guideDescription": "Jeśli film nie mieści się w wiadomości, prześlij go w całości przez AirDrop lub Mail Drop. Gdy chcesz pokazać tylko jedną scenę, zapisz krótszą kopię.",
+  "airDrop": "Aby przesłać film na pobliskie urządzenie Apple, włącz Wi-Fi i Bluetooth na obu urządzeniach. Otwórz film w aplikacji Zdjęcia, stuknij ikonę udostępniania, wybierz AirDrop i wskaż odbiorcę. Poproś o zaakceptowanie transferu.",
+  "mailDrop": "Aby wysłać film na odległość, udostępnij go ze Zdjęć przez aplikację Mail. Jeśli załącznik przekracza limit poczty, wybierz Mail Drop, gdy pojawi się ta opcja. Limit wynosi 5 GB na wiadomość, a link działa przez 30 dni.",
+  "trimTitle": "Wyślij fragment nagrania",
+  "trim": "Otwórz film w aplikacji Zdjęcia i wybierz edycję. Przeciągnij końce osi czasu i zapisz wynik jako nowy klip. Wyślij go, zachowując pełne nagranie.",
+  "copyTitle": "Utwórz mniejszą kopię",
+  "copy": "W aplikacji Skróty zakoduj film w rozdzielczości 1080p i zapisz kopię w Zdjęciach. Sprawdź jej jakość przed wysłaniem. Zachowaj oryginał, jeśli planujesz późniejszy montaż."
+}

@@ -1,0 +1,22 @@
+{
+  "skip": "Langsung ke konten",
+  "language": "Bahasa",
+  "download": "Unduh di App Store",
+  "note": "Gratis diunduh. Aplikasi berbahasa Inggris dan memerlukan iOS 17 atau lebih baru.",
+  "title": "Kosongkan ruang di iPhone tanpa kehilangan kenangan",
+  "description": "Dengan SimpleShrink, Anda bisa mengompres video 4K, memangkas rekaman panjang, dan menyimpan Live Photos sebagai foto diam.",
+  "videoTitle": "Perkecil ukuran video",
+  "video": "Dengan Pro, pilih kualitas dan lihat perkiraan ruang yang bisa dihemat sebelum menyetujui perubahan. Jika hanya ingin menyimpan satu adegan, pangkas bagian lainnya.",
+  "photoTitle": "Hemat ruang di perpustakaan foto",
+  "photo": "Simpan gambar diam dari Live Photo jika Anda tidak memerlukan gerakannya. Pro juga dapat memperkecil ukuran tangkapan layar.",
+  "privacyTitle": "Anda menentukan perubahannya",
+  "privacy": "Pemindaian perpustakaan gratis dan dilakukan di iPhone Anda. Bandingkan salinan dengan file asli sebelum mengosongkan album Baru Dihapus.",
+  "guideTitle": "Cara mengirim video yang terlalu besar dari iPhone",
+  "guideDescription": "Jika ukuran video melebihi batas pesan, kirim rekaman utuh lewat AirDrop atau Mail Drop. Jika hanya ingin berbagi satu adegan, buat klip yang lebih pendek.",
+  "airDrop": "Untuk mengirim ke perangkat Apple di sekitar, nyalakan Wi-Fi dan Bluetooth pada kedua perangkat. Buka video di Foto, ketuk tombol bagikan, pilih AirDrop lalu pilih penerima. Minta penerima untuk menyetujui transfer.",
+  "mailDrop": "Untuk mengirim jarak jauh, bagikan video dari Foto melalui Mail. Jika ukuran lampiran melebihi batas email Anda, pilih Mail Drop saat ditawarkan. Batasnya 5 GB per pesan dan tautan unduhan berlaku selama 30 hari.",
+  "trimTitle": "Kirim cuplikannya saja",
+  "trim": "Buka video di Foto dan pilih Edit. Geser kedua ujung garis waktu, lalu simpan hasilnya sebagai klip baru. Anda dapat mengirim klip ini sambil menyimpan rekaman lengkapnya.",
+  "copyTitle": "Buat salinan berukuran lebih kecil",
+  "copy": "Gunakan aplikasi Pintasan untuk mengodekan video pada resolusi 1080p dan menyimpan salinannya di Foto. Periksa kualitasnya sebelum mengirim dan simpan file asli jika ingin menyuntingnya nanti."
+}

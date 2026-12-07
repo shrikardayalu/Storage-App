@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description:
     "Plain-English guides to freeing up iPhone storage: what fills your phone, how to clear photos, screenshots, and videos safely, and which fixes actually work.",
   alternates: { canonical: "/guides" },
+  openGraph: { type: "website", siteName: siteConfig.name, url: "/guides", images: ["/guides/opengraph-image"] },
 };
 
 export default function GuidesPage() {

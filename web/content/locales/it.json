@@ -1,0 +1,22 @@
+{
+  "skip": "Vai al contenuto",
+  "language": "Lingua",
+  "download": "Scarica dall’App Store",
+  "note": "Download gratuito. L’app è in inglese e richiede iOS 17 o versioni successive.",
+  "title": "Libera spazio su iPhone senza perdere i tuoi ricordi",
+  "description": "Con SimpleShrink puoi comprimere i video in 4K, accorciare le registrazioni più lunghe e conservare le Live Photo come immagini fisse.",
+  "videoTitle": "Riduci le dimensioni dei video",
+  "video": "Con Pro scegli la qualità e vedi quanto spazio potresti recuperare prima di confermare. Se ti interessa solo una scena, puoi tagliare il resto.",
+  "photoTitle": "Alleggerisci la libreria di Foto",
+  "photo": "Se di una Live Photo ti interessa solo lo scatto, salvalo come immagine fissa. Pro permette anche di ridurre lo spazio occupato dagli screenshot.",
+  "privacyTitle": "Decidi tu cosa cambia",
+  "privacy": "L’analisi della libreria è gratuita e avviene sul tuo iPhone. Confronta la copia con l’originale prima di svuotare l’album degli elementi eliminati di recente.",
+  "guideTitle": "Come inviare un video troppo grande da iPhone",
+  "guideDescription": "Se un video è troppo pesante per un messaggio, puoi inviarlo per intero con AirDrop o Mail Drop, oppure condividere soltanto la scena che ti interessa.",
+  "airDrop": "Per inviare il video a un dispositivo Apple vicino, attiva Wi-Fi e Bluetooth su entrambi. Apri il video in Foto, tocca il pulsante di condivisione, scegli AirDrop e seleziona il destinatario, che dovrà accettare.",
+  "mailDrop": "Per inviarlo a distanza, condividi il video da Foto tramite Mail. Se supera il limite della tua casella di posta, scegli Mail Drop quando viene proposto. Puoi inviare fino a 5 GB per messaggio e il link è valido per 30 giorni.",
+  "trimTitle": "Invia solo un estratto",
+  "trim": "Apri il video in Foto e tocca Modifica. Trascina le estremità della sequenza per scegliere il punto iniziale e quello finale. Salva il risultato come nuovo clip e invialo, conservando il video originale.",
+  "copyTitle": "Crea una copia più leggera",
+  "copy": "Con Comandi Rapidi puoi codificare il video a 1080p e salvare la copia in Foto. Controlla la qualità prima di inviarla e conserva l’originale se prevedi di montarlo in seguito."
+}

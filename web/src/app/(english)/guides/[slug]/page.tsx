@@ -10,6 +10,8 @@ import { JsonLd } from "@/components/json-ld";
 import { ReadingProgress } from "@/components/reading-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { LanguageMenu } from "@/components/language-menu";
+import { guidePath, languageAlternates } from "@/lib/locales";
 import { StickyCta } from "@/components/sticky-cta";
 import { getAllGuides, getGuide, getRelatedGuides, type GuideMeta } from "@/lib/guides";
 import { articleSchema, breadcrumbSchema, faqSchema, graph } from "@/lib/schema";
@@ -45,7 +47,10 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
   return {
     title: { absolute: title },
     description: guide.description,
-    alternates: { canonical: `/guides/${guide.slug}` },
+    alternates: {
+      canonical: `/guides/${guide.slug}`,
+      languages: `/guides/${guide.slug}` === guidePath ? languageAlternates(guidePath) : undefined,
+    },
     openGraph: {
       type: "article",
       siteName: siteConfig.name,
@@ -53,6 +58,7 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
       title,
       description: guide.description,
       url: `/guides/${guide.slug}`,
+      images: [`/guides/${guide.slug}/opengraph-image`],
       publishedTime: guide.published,
       modifiedTime: guide.updated,
     },
@@ -100,6 +106,11 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
       <SiteHeader />
 
       <main id="main" className="flex-1 overflow-x-clip">
+        {`/guides/${guide.slug}` === guidePath && (
+          <div className="mx-auto flex max-w-6xl justify-end px-5 pt-3 sm:px-8">
+            <LanguageMenu language="en" path={guidePath} label="Language" />
+          </div>
+        )}
         <article>
           {/* ── Header ─────────────────────────────────────────── */}
           <header className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-14">

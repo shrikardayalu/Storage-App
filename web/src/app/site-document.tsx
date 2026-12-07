@@ -14,7 +14,7 @@ const hand = Gochi_Hand({ variable: "--font-gochi", subsets: ["latin"], weight: 
 // Runs before first paint: applies a saved theme, defaulting to light even if storage is blocked.
 const THEME_SCRIPT = `document.documentElement.classList.add('js');var t='light';try{var s=localStorage.getItem('theme');if(s==='light'||s==='dark')t=s}catch(e){}document.documentElement.dataset.theme=t`;
 
-export const metadata: Metadata = {
+export const siteMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: `${siteConfig.storeName} for iPhone`,
@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: siteConfig.name,
     locale: siteConfig.locale,
+    images: ["/opengraph-image"],
   },
   twitter: { card: "summary_large_image" },
   robots: {
@@ -46,10 +47,17 @@ export const viewport: Viewport = {
   themeColor: "#F4F1EA",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export function SiteDocument({
+  children, language = "en", skipLabel = "Skip to content",
+}: {
+  children: React.ReactNode;
+  language?: string;
+  skipLabel?: string;
+}) {
   return (
     <html
-      lang="en"
+      lang={language}
+      dir={language === "ar" ? "rtl" : "ltr"}
       data-theme="light"
       data-scroll-behavior="smooth"
       className={`${display.variable} ${body.variable} ${hand.variable} h-full antialiased`}
@@ -64,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="#main"
           className="sr-only z-50 rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
-          Skip to content
+          {skipLabel}
         </a>
         {children}
         <Analytics />

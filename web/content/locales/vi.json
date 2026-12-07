@@ -1,0 +1,22 @@
+{
+  "skip": "Chuyển đến nội dung",
+  "language": "Ngôn ngữ",
+  "download": "Tải trên App Store",
+  "note": "Tải về miễn phí. Ứng dụng dùng tiếng Anh và yêu cầu iOS 17 trở lên.",
+  "title": "Giải phóng dung lượng iPhone mà vẫn giữ được kỷ niệm",
+  "description": "SimpleShrink giúp bạn nén video 4K, cắt ngắn các bản ghi dài và lưu Live Photos dưới dạng ảnh tĩnh.",
+  "videoTitle": "Giảm kích thước video",
+  "video": "Với bản Pro, bạn có thể chọn chất lượng và xem ước tính dung lượng tiết kiệm được trước khi xác nhận. Nếu chỉ muốn giữ một cảnh, hãy cắt bỏ phần còn lại.",
+  "photoTitle": "Tiết kiệm dung lượng thư viện ảnh",
+  "photo": "Nếu không cần phần chuyển động của Live Photo, bạn có thể giữ lại ảnh tĩnh. Bản Pro còn giúp giảm kích thước ảnh chụp màn hình.",
+  "privacyTitle": "Bạn quyết định mọi thay đổi",
+  "privacy": "Việc quét thư viện là miễn phí và diễn ra trên iPhone của bạn. Hãy so sánh bản sao với bản gốc trước khi dọn sạch album Đã xóa gần đây.",
+  "guideTitle": "Cách gửi video quá lớn từ iPhone",
+  "guideDescription": "Nếu video quá lớn để gửi qua tin nhắn, hãy gửi toàn bộ bằng AirDrop hoặc Mail Drop. Nếu chỉ muốn chia sẻ một cảnh, bạn có thể tạo một đoạn ngắn hơn.",
+  "airDrop": "Để gửi đến thiết bị Apple ở gần, hãy bật Wi-Fi và Bluetooth trên cả hai thiết bị. Mở video trong Ảnh, chạm nút chia sẻ, chọn AirDrop rồi chọn người nhận. Yêu cầu họ chấp nhận tệp.",
+  "mailDrop": "Để gửi từ xa, hãy chia sẻ video từ Ảnh qua Mail. Nếu tệp vượt giới hạn của dịch vụ email, hãy chọn Mail Drop khi được đề xuất. Mỗi thư gửi được tối đa 5 GB và liên kết tải về có hiệu lực trong 30 ngày.",
+  "trimTitle": "Chỉ gửi đoạn cần chia sẻ",
+  "trim": "Mở video trong Ảnh và chọn sửa. Kéo hai đầu của dòng thời gian rồi lưu kết quả dưới dạng clip mới. Bạn có thể gửi clip này mà vẫn giữ nguyên toàn bộ bản ghi.",
+  "copyTitle": "Tạo bản sao nhỏ hơn",
+  "copy": "Dùng ứng dụng Phím tắt để mã hóa video ở độ phân giải 1080p rồi lưu bản sao vào Ảnh. Kiểm tra chất lượng trước khi gửi và giữ bản gốc nếu bạn định chỉnh sửa sau này."
+}

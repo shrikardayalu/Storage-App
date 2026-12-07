@@ -8,10 +8,12 @@ export function AppCta({
   campaign,
   tone = "light",
   label,
+  note = "Free to start. Requires iOS 17 or later.",
 }: {
   campaign: string;
   tone?: "light" | "dark";
   label?: string;
+  note?: string;
 }) {
   const href = appStoreLink(campaign);
 
@@ -28,7 +30,7 @@ export function AppCta({
         {label ?? "Download free on the App Store"}
       </a>
       <p className={`mt-2.5 pl-1 text-sm ${tone === "dark" ? "text-on-band/70" : "text-ink-faint"}`}>
-        Free to start. Requires iOS 17 or later.
+        {note}
       </p>
     </div>
   );

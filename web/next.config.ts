@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
+    globalNotFound: true,
     // No upgrade nudges: they rewrite AGENTS.md and tell agents to upgrade in
     // separate Git worktrees, which this project doesn't use (main only).
     agentUpgrade: false,
