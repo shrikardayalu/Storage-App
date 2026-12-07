@@ -34,7 +34,8 @@ When Search Console has data, real queries beat anything on this list.
 | open | how to find blurry photos on iphone | No built-in filter; manual ways and limits | Swipe to clean |
 | open | why are iphone screenshots so large | PNG vs HEIC for screenshots, what re-saving does | Screenshot re-save (Pro) |
 | dropped | how to delete photos from iphone but not icloud | Same intent as `does-deleting-photos-from-iphone-delete-from-icloud` (2026-12-05): a section there | Shrinking instead of deleting |
-| open | how to see photo file size on iphone | Info panel, sorting by size isn't built in | Largest-first list |
+| published | how to see photo file size on iphone | `photo-file-size-iphone` | Scan shows where the space went |
+| open | is cleanup app safe for iphone | Search Console 2026-12-07: 4 impressions at position 80, landing elsewhere; check whether `are iphone cleaner apps safe` (compare) owns it before writing | Honest fit |
 | open | delete screen recordings iphone | Find them, trim them, why they're huge | Trim and shrink |
 
 ## Core: videos

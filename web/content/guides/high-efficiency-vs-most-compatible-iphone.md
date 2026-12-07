@@ -75,7 +75,7 @@ Sizes vary with the scene, so the honest test is your own camera:
 
 1. Take a photo with **High Efficiency** selected.
 2. Switch to **Most Compatible** and take the same photo again.
-3. Open each one in **Photos** and swipe up (or tap the **ⓘ** button). The info panel shows the format and the file size.
+3. Open each one in **Photos** and swipe up (or tap the **ⓘ** button). The info panel shows the format and the file size (more on [checking photo file sizes on iPhone](/guides/photo-file-size-iphone)).
 4. Switch back to whichever setting you want to keep.
 
 ## The format is only part of your storage

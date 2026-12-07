@@ -16,7 +16,7 @@ ctaBody: "{app} finds your Live Photos and keeps the still frames, so you get th
 quickAnswer: "Yes. A Live Photo saves a still image **plus a short video** of the moments around it, so it takes noticeably more space than a regular photo. Turning **Live** off in Edit doesn't free that space, because the edit can be undone. To actually save space, select the photos, tap **Duplicate**, choose **Duplicate as Still Photo**, then delete the originals and empty **Recently Deleted**."
 faq:
   - q: "How much bigger is a Live Photo than a normal photo?"
-    a: "It varies with the scene and your iPhone, but the video portion usually makes a Live Photo substantially larger than the same shot as a still. Check a few with the info (ⓘ) button in Photos to see real sizes on your phone."
+    a: "It varies with the scene and your iPhone, but the video portion usually makes a Live Photo substantially larger than the same shot as a still. Check a few with the info (ⓘ) button in Photos to see real sizes on your phone ([how to see a photo's file size](/guides/photo-file-size-iphone))."
   - q: "Does turning off Live in the Photos editor save space?"
     a: "No. Edits in Photos are non-destructive, so the video is kept in case you turn Live back on. You need to save a still copy and delete the original to free the space."
   - q: "Will I lose Loop, Bounce, and Long Exposure?"
