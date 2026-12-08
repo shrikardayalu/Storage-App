@@ -56,6 +56,18 @@
 - Known small things for v2: some shots hold still for a beat (still frames 4.2 % vs the 3 % target); the cabinet
   shelves are empty until each kept tweet lands on its word.
 
+- **v2 final (Charon):** `loc-v2-final.mp4` (1080p preview, not in git; 2K at `shorts-studio/out/loc/final.mp4`).
+  - Voice fitting: the raw take was 90.6 s (~2.7 words/s). Align on the raw take, `tighten.py` (cut 35 gaps, 11.2 s;
+    beats kept before "On purpose." and "From twenty nineteen.") to 79.4 s. The user found the opening slow, so lines
+    1-3 are sped up 1.38x and the rest 1.2x (pitch kept, `atempo`), to 64.5 s. Untouched take `voice/voice_raw.wav`,
+    tightened before the speed-up `voice/voice_tight.wav`.
+  - Polish pass: shot 3 opened on an empty desk with the lamp in the way (now it pushes in on the case from the
+    start); the card mounds shimmered (bigger, softer cards, less tiling); the librarian in the cabinet shot was cut
+    by the right edge (moved in front of the cabinet, camera widened); the aisle lamp pools were switched off in the
+    topple shot. Flicker check on 4 consecutive frames per shot: what's left is moving outlines and the floor grid.
+  - Checks: 1440x2560, 64.7 s, -14.1 LUFS, peak -1.1 dBFS, no silences, no black, white or frozen frames; motion median
+    3.1, still frames 3.0 %. The three "hard cuts" (211, 857, 1394) are whips.
+
 ## From voice to finished video
 1. Record Charon from `VOICE_SCRIPT.md` and save it as `C:\Users\shrik\shorts-studio\loc\voice\voice_raw.wav`.
 2. Run `python loc/align.py` first (Whisper word times aligned to `script.txt`), then `python loc/tighten.py`
