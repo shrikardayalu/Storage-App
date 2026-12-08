@@ -154,9 +154,53 @@ they do that?" and stay for the answer.
   ("Most of them were easy. Some weren't.", "But the hardest one was the simplest."). Small payoffs (gags, odd facts)
   can land along the way, as long as the big one waits.
 - **Check every draft:** where does the hook's question get answered? If it's before the last third, move it.
-- **Length: 60-70 s, about 230-270 words at ~3.7 words/s.** Longer is fine if it earns it; don't go much under 60 s.
+- **Length: 55-65 s, about 200-240 words at ~3.7 words/s (changed 2026-12-08).** Every stalled short ran 75-93 s and
+  kept only 48-69 % of it. Cut any line that doesn't push the hook's question forward before adding anything.
+
+## What the numbers say (YouTube Studio, 2026-12-08, first 9 story shorts)
+Every short got a test batch of about 1.3k views (Instagram ~1.5k, TikTok a few hundred). Only the two that cleared
+**both** gates below were pushed further. Check both gates on every new short at 48 h, and log them in its NOTES.md.
+
+| Short | Views | Stayed to watch | Avg % viewed | Still watching at 0:30 |
+|---|---|---|---|---|
+| NASA / Voyager (83 s) | 11.5k | **88.5 %** | **79 %** | 82 % |
+| Squirrel (70 s) | 5.9k | **77.2 %** | **88 %** | |
+| Alexandria (83 s) | 1.4k | 78.6 % | 54 % | 59 % |
+| Vatican (82 s) | 1.3k | 68.4 % | 69 % | |
+| Winchester (93 s) | 1.3k | 72.7 % | 55 % | |
+| Collyer (76 s) | 1.4k | 72.5 % | 48 % | |
+| Svalbard (76 s) | 1.4k | 69.8 % | 61 % | |
+| Rome / Testaccio (75 s) | 1.3k | 64.9 % | ~53 % | |
+| Vivian Maier (77 s) | 1.3k | 62.7 % | 56 % | |
+
+- **Gate 1, the hook: Stayed to watch ≥ 80 %.** The stalled shorts sat at 63-73 %.
+- **Gate 2, the body: average % viewed ≥ 75 %.** Alexandria passed the hook (79 %) and still stalled, because it lost
+  about 20 % of its viewers between 0:03 and 0:08, on its date-and-place setup line ("The Library of Alexandria. Egypt,
+  around three hundred BC."). NASA's curve stayed flat after the hook.
+- The two winners were the only ones with shares.
 
 ## The hook (first line and first frames)
+**Data first (2026-12-08):** the two hooks that broke out were "NASA sent aliens a picture of humans with no clothes
+on. Well. Almost." and "A squirrel will dig a hole, pretend to drop a nut in, and walk off with the nut still in its
+mouth." Both share four things the stalled hooks lacked:
+- **A subject everyone already knows.** NASA, a squirrel. Not an obscure name the viewer has to learn first (Monte
+  Testaccio, the Collyer brothers, Vivian Maier, the Svalbard vault all stalled). If the subject is obscure, open on
+  the familiar thing it touches (Rome, the Pope, Twitter, *you*), not on its name.
+- **A taboo, cheeky or absurd act, pictured in one second.** Nudity sent to aliens; an animal faking. Not an abstract
+  claim ("didn't actually happen", "you're not allowed to browse").
+- **The boldest true reading, then a half-retraction.** Say the most shocking version that can be defended word for
+  word, and if it needs a qualifier, put it in the next beat as a wink ("Well. Almost."). That qualifier is the open
+  loop. The user approved this on 2026-12-08: lean toward engaging over the full nuance, but never invent a fact. Every
+  hook must survive "is that literally true?" once the retraction is heard, and the full truth arrives in the video.
+- **Aimed at the viewer where possible.** "Your", "you" and things they did themselves raise the stakes and the shares.
+
+**Line two escalates and never sets up.** No date, place or name card in the first ~8 s. The background (who, where,
+when) waits until a second hit has landed, then comes in one short line.
+
+Earlier research (2026-11-27), still valid:
+Most viewers who leave do it in the first ~3 seconds, so the hook decides whether anything else gets seen. Researched
+2026-11-27 on the top story shorts in this style (2D cartoon cards in 3D sets) and on short-form retention write-ups.
+What the best ones share:
 Most viewers who leave do it in the first ~3 seconds, so the hook decides whether anything else gets seen. Researched
 2026-11-27 on the top story shorts in this style (2D cartoon cards in 3D sets) and on short-form retention write-ups.
 What the best ones share:
@@ -214,6 +258,15 @@ same way in `SCRIPT.md`:
   folders, notes and the final mp4. The Remotion project and renders stay outside the repo.
 - Never commit the reference frames, sheets or reports from the base skill. They are
   private study material, and this repo is public. Never name the reference channel.
-- Post caption: one line plus hashtags. On TikTok, tell the user to switch on the
+- Post caption: one line plus hashtags, **under 100 characters in total, hashtags and emoji included** (YouTube
+  Shorts cuts titles at 100; user rule, 2026-12-06). Count it before you deliver it, and count an emoji as 2. Keep
+  2-4 hashtags; cut hashtags before the hook line gets vague. On TikTok, tell the user to switch on the
   "Your brand" content disclosure.
+- Add every short's caption to the captions Google Doc,
+  https://docs.google.com/document/d/1MZnu2U2A8JrJ6oZyXzWQpgIkOaU3bylET-dDZ_mzIEY/edit (user request,
+  2026-12-06), at the end, in its format: one line `<Short name>: <caption>`, a blank line between entries. If the
+  user already left a `<Short name>: ` line for it, fill that one in. This needs the Google Docs connector on.
+- **Every time a final render is delivered** (any version, scratch or real voice), put the post caption in the
+  closing message as a ready-to-copy code block. Also record it in the short's `SCRIPT.md`/`NOTES.md`, and add the
+  TikTok "Your brand" reminder. Update the caption if the cut changed what the video shows.
 - Don't post anything. The user uploads the videos.
