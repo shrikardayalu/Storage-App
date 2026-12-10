@@ -80,7 +80,7 @@ Apps hold their own downloads too: offline playlists, podcasts, saved videos, ga
 | **Offload App** | The app | Its documents and data |
 | **Delete App** | The app and its data | Nothing |
 
-Offloading helps when the app itself is big. When its data is the big part, clear that inside the app instead.
+Offloading helps when the app itself is big. When its data is the big part, clear that inside the app instead. More on [offloading vs deleting an app](/guides/offload-vs-delete-app-iphone), including how to get one back.
 
 ## 5. System files you can't delete directly
 

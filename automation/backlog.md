@@ -18,7 +18,7 @@ When Search Console has data, real queries beat anything on this list.
 | open | how to free up space on iphone without deleting anything | Shrink, offload, optimize: every option that keeps your stuff | The app's whole premise |
 | published | iphone storage full but nothing on phone | `iphone-storage-full-but-nothing-on-phone` | Scan shows where it went |
 | published | how to empty recently deleted on iphone | `empty-recently-deleted-iphone` | Originals go there after shrinking |
-| open | offload unused apps iphone | What offloading keeps and removes, when it's worth it | Free guide in the app |
+| published | offload unused apps iphone | `offload-vs-delete-app-iphone` (targets "offload app vs delete app iphone", 2026-12-09) | Free guide in the app |
 | open | clear whatsapp storage iphone | Manage Storage screen, large files, auto-download | Free guide in the app |
 | open | how to recover recently deleted photos iphone | Recover vs. permanent delete, iCloud Photos, after 30 days | Safe cleanup before shrinking |
 | open | why is my iphone storage full after deleting everything | Search results are forums and vendor pages; check whether it is a distinct intent from `iphone-storage-full-but-nothing-on-phone` before writing, else add it as a section there | Scan shows where it went |
@@ -59,7 +59,7 @@ When Search Console has data, real queries beat anything on this list.
 | open | best iphone video settings to save storage | 1080p/30 for everyday, when 4K is worth it | Shrinking what's already shot |
 | open | proraw file size iphone | When ProRAW is worth 25 MB+ a photo | Large-file review |
 | open | what is hdr video iphone storage | HDR, Dolby Vision, and file size | Video shrink |
-| open | turn off live photos permanently | Preserve Settings, and what to do with old ones | Live Photos to stills |
+| dropped | turn off live photos permanently | Already answered in `live-photos-storage-iphone` (Preserve Settings step and FAQ), 2026-12-09; improve that page instead | Live Photos to stills |
 | open | iphone 48mp photos file size | 12 vs 24 vs 48 MP defaults and sizes | Large-file review |
 
 ## Adjacent: iCloud and backup
