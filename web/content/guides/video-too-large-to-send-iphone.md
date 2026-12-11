@@ -79,7 +79,7 @@ To send a video this way:
 3. Enter the recipient in **To**, and add a subject or message if you like.
 4. Tap **Send**. If the video is over your email provider's limit, Mail asks whether to use Mail Drop. Follow the prompt.
 
-Two things can still get in the way. A message over 5 GB can't go through Mail Drop at all, so you'd need to send a shorter or smaller version. And the recipient's email app may have a lower message size limit of its own. Uploading a large video also takes time on a slow connection, so start it on Wi-Fi if you can.
+Two things can still get in the way. A message over 5 GB can't go through Mail Drop at all, so you'd need to send a shorter or smaller version. And the recipient's email app may have a lower message size limit of its own. Uploading a large video also takes time on a slow connection, so start it on Wi-Fi if you can. If you use the Gmail app instead, or Mail Drop won't go through, see [how to email a large video from iPhone](/guides/email-large-video-iphone).
 
 ## Trim it to the part that matters
 

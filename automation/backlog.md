@@ -86,7 +86,8 @@ When Search Console has data, real queries beat anything on this list.
 | dropped | imessage video length limit | Folded into `video-too-large-to-send-iphone` on 2026-11-30: Apple publishes no number, so it's a section there, not a page | Video shrink |
 | open | share video with icloud link iphone | Copy iCloud Link: steps, how long the link lasts (not on Apple's sharing pages checked 2026-11-20; find a source) | Video shrink |
 | open | airdrop not working iphone | Range, Wi-Fi/Bluetooth, Everyone for 10 Minutes, over-the-internet fallback | Sending big videos |
-| open | how to email a large video from iphone | Mail Drop and its limits | Video shrink |
+| published | how to email a large video from iphone | `email-large-video-iphone` | Video shrink |
+| open | send large video outlook iphone | Outlook app attachment limits and OneDrive links; needs a Microsoft source | Video shrink |
 | open | how to send long videos on iphone | Search Console 2026-12-05: "send a long video from iphone to iphone", "send long videos on iphone", "share long videos iphone" (about 25 impressions, positions 22-50) land on video-too-large-to-send-iphone; try a heading/title for "long" there before a new page | Video shrink |
 | open | compress video for whatsapp / discord iphone | Per-app size limits and the simplest route under each | Video shrink |
 | open | transfer photos from iphone to external hard drive | USB-C drive via Files, step by step | Then clear the phone safely |
