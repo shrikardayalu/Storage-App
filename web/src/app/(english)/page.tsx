@@ -8,7 +8,7 @@ import { FaqList } from "@/components/faq-list";
 import { GuideCard } from "@/components/guide-card";
 import { HeroSketch } from "@/components/hero-sketch";
 import { HowItWorks } from "@/components/how-it-works";
-import { Illustration, InkArrow, Strike, type IllustrationName } from "@/components/ink";
+import { Illustration, InkArrow, Scribble, Strike, type IllustrationName } from "@/components/ink";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -139,7 +139,10 @@ export default function Home() {
           <div className="hero-layout mx-auto grid max-w-6xl items-center px-5 sm:px-8">
             <div className="hero-copy">
               <h1 id="hero-heading" className="hero-title font-display font-extrabold">
-                <span className="block">Storage full?</span> <span className="block">Keep it all.</span>
+                <span className="block">Storage full?</span> <span className="relative inline-block text-mint-deep">
+                  Keep it all.
+                  <Scribble className="hero-underline absolute left-0 w-full text-mint" delay={700} />
+                </span>
               </h1>
               <p className="hero-description text-ink-soft">
                 {name} frees up iPhone storage by making your photos and videos smaller, not by deleting them.
@@ -151,7 +154,7 @@ export default function Home() {
         </section>
 
         {/* ── The problem ──────────────────────────────────────── */}
-        <section className="mx-auto grid max-w-6xl items-center gap-16 px-5 py-28 sm:px-8 lg:grid-cols-2">
+        <section className="mx-auto grid max-w-6xl items-center gap-16 px-5 pt-16 pb-28 sm:px-8 lg:grid-cols-2">
           <div data-reveal>
             <p className="eyebrow">the problem</p>
             <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1] font-extrabold">

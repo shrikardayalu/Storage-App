@@ -210,8 +210,8 @@ export function HeroSketch({ className = "" }: { className?: string }) {
   return (
     <div ref={ref} className={`hero-sketch ${className}`} data-waiting={cel < 0 ? "" : undefined}>
       <svg
-        viewBox="0 46 440 440"
-        className="block h-auto w-full"
+        viewBox="64 46 312 440"
+        className="block h-auto w-full overflow-visible"
         role="img"
         aria-label="Drawing of an iPhone overflowing with photos and videos. Each one shrinks until they all fit, and the storage bar drops from full to mostly free."
       >

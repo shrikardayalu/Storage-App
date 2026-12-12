@@ -544,8 +544,8 @@ body::before {
 /* Hero: one centered axis on phones (headline, line, button, drawing), and
    the same order side by side on wide screens. */
 .hero-layout {
-  row-gap: 1.75rem;
-  padding-block: 2.25rem 3.5rem;
+  row-gap: 2rem;
+  padding-block: 2rem 2.5rem;
 }
 .hero-copy {
   display: flex;
@@ -554,32 +554,44 @@ body::before {
   text-align: center;
 }
 .hero-title {
-  font-size: clamp(2.6rem, 13.4vw, 5rem);
-  line-height: 0.98;
+  font-size: clamp(2.6rem, 14.6vw, 6.75rem);
+  line-height: 1.06;
+}
+.hero-underline {
+  z-index: -1;
+  bottom: -0.17em;
+  height: 0.2em;
 }
 .hero-description {
-  max-width: 30rem;
-  margin-block: 1.1rem 1.5rem;
-  font-size: 1.0625rem;
+  max-width: 34rem;
+  margin-block: 1.75rem 1.5rem;
+  font-size: 1.125rem;
   line-height: 1.5;
   text-wrap: balance;
 }
-.hero-sketch { max-width: 360px; }
+/* The button wears the same off-register mint print as the phone. */
+.hero-copy .btn-ink { box-shadow: 4px 5px 0 var(--mint); }
+.hero-copy .btn-ink:hover { box-shadow: 6px 7px 0 var(--mint); }
+.hero-copy .btn-ink:active { box-shadow: 0 0 0 var(--mint); }
+.hero-copy .btn-ink + p { margin-top: 1rem; }
+.hero-sketch { max-width: 290px; }
 @media (min-width: 640px) {
-  .hero-layout { row-gap: 2.5rem; padding-block: 4rem 5rem; }
-  .hero-description { margin-block: 1.5rem 2rem; font-size: 1.25rem; }
-  .hero-sketch { max-width: 440px; }
+  .hero-layout { row-gap: 3rem; padding-block: 3.5rem 4rem; }
+  .hero-description { margin-block: 2.5rem 2rem; font-size: 1.375rem; }
+  .hero-copy .btn-ink { padding: 1.1rem 2rem; font-size: 1.125rem; }
+  .hero-sketch { max-width: 380px; }
 }
 @media (min-width: 1024px) {
   .hero-layout {
-    grid-template-columns: 1.1fr 1fr;
-    column-gap: 3rem;
-    padding-block: 3.5rem 5rem;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    padding-block: 2.5rem 2rem;
   }
   .hero-copy { align-items: flex-start; text-align: left; }
-  .hero-title { font-size: clamp(4.5rem, 7.2vw, 5.75rem); }
+  .hero-title { font-size: clamp(5.5rem, 9vw, 6.75rem); }
   .hero-description { text-wrap: pretty; }
-  .hero-sketch { max-width: min(520px, calc(100svh - 10rem)); }
+  /* Tall enough to fill the first screen, never taller than it. */
+  .hero-sketch { max-width: min(430px, calc((100svh - 8rem) * 0.709)); }
 }
 
 /* Hide the finished drawing until its clock starts, so it never flashes before
