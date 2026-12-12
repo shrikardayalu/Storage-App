@@ -208,14 +208,6 @@ body::before {
     mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) 0 0 / 100% 22px;
   }
 
-  /* Torn receipt: rounded top, zigzag bottom edge. */
-  .receipt {
-    border-radius: 18px 18px 0 0;
-    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 26px 100%;
-    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 26px 100%;
-    container-type: inline-size;
-  }
-
   .eyebrow {
     font-family: var(--font-hand);
     font-size: 1.35rem;
@@ -549,66 +541,53 @@ body::before {
   text-transform: uppercase;
 }
 
-/* Narrow receipts (small phones): drop the struck-through "before" size so item
-   names fit, and keep the totals on one line. Unlayered so it beats text-5xl. */
-@container (width < 260px) {
-  .receipt-from { display: none; }
-  .receipt-total { font-size: 2.35rem; }
-}
-
-/* Mobile has its own reading order; desktop keeps the two-column composition. */
+/* Hero: one centered axis on phones (headline, line, button, drawing), and
+   the same order side by side on wide screens. */
 .hero-layout {
-  grid-template-areas: "copy" "receipt" "assurances";
-  row-gap: 2.5rem;
-  padding-block: 2.5rem 3.5rem;
+  row-gap: 1.75rem;
+  padding-block: 2.25rem 3.5rem;
 }
-.hero-copy { grid-area: copy; }
-.hero-title { font-size: clamp(2.75rem, 10.5vw, 4.75rem); }
-.hero-title-line { display: inline; }
-.hero-description { margin-top: 1.75rem; }
-.hero-cta { margin-top: 1.5rem; }
-.hero-receipt {
-  grid-area: receipt;
-  max-width: 350px;
-  width: calc(100% - 1rem);
-  margin-top: 1.25rem;
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
-.hero-assurances {
-  grid-area: assurances;
-  justify-content: center;
-  gap: 0.65rem 1.5rem;
-  padding-top: 0.75rem;
-  font-size: 0.8125rem;
+.hero-title {
+  font-size: clamp(2.6rem, 13.4vw, 5rem);
+  line-height: 0.98;
 }
-@media (width < 640px) {
-  .hero-eyebrow { font-size: 1.125rem; }
-  .hero-description { font-size: 1.0625rem; line-height: 1.6; }
-  .hero-compress { width: 64px; height: 64px; top: -2.25rem; left: -0.5rem; }
-  .hero-receipt .receipt { padding-inline: 1rem; }
-  /* One column with the ticks in a straight line, the block centered under the receipt. */
-  .hero-assurances {
-    flex-direction: column;
-    align-items: flex-start;
-    width: fit-content;
-    max-width: 100%;
-    margin-inline: auto;
-  }
+.hero-description {
+  max-width: 30rem;
+  margin-block: 1.1rem 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: balance;
 }
+.hero-sketch { max-width: 360px; }
 @media (min-width: 640px) {
-  .hero-layout { padding-block: 3.5rem 5rem; row-gap: 3.5rem; }
-  .hero-receipt { max-width: 400px; }
+  .hero-layout { row-gap: 2.5rem; padding-block: 4rem 5rem; }
+  .hero-description { margin-block: 1.5rem 2rem; font-size: 1.25rem; }
+  .hero-sketch { max-width: 440px; }
 }
 @media (min-width: 1024px) {
   .hero-layout {
-    grid-template-areas: "copy receipt" "assurances receipt";
-    row-gap: 2.5rem;
-    padding-block: 5rem 8rem;
+    grid-template-columns: 1.1fr 1fr;
+    column-gap: 3rem;
+    padding-block: 3.5rem 5rem;
   }
-  .hero-title { font-size: clamp(2.9rem, 7vw, 5.8rem); }
-  .hero-description { margin-top: 2rem; }
-  .hero-cta { margin-top: 2.25rem; }
-  .hero-receipt { width: 100%; margin-top: 0; }
-  .hero-assurances { justify-content: flex-start; padding-top: 0; font-size: 0.875rem; }
+  .hero-copy { align-items: flex-start; text-align: left; }
+  .hero-title { font-size: clamp(4.5rem, 7.2vw, 5.75rem); }
+  .hero-description { text-wrap: pretty; }
+  .hero-sketch { max-width: min(520px, calc(100svh - 10rem)); }
+}
+
+/* Hide the finished drawing until its clock starts, so it never flashes before
+   being drawn. If the clock never starts, the finished drawing appears anyway. */
+.js .hero-sketch[data-waiting] { animation: hero-waiting 3s step-end; }
+@keyframes hero-waiting {
+  from { visibility: hidden; }
+  to { visibility: visible; }
 }
 
 /* Web Animations reveals do not mutate server-rendered attributes. */
@@ -662,15 +641,6 @@ body::before {
   transform-origin: left;
   animation: fill-bar 1.6s var(--ease-out-soft) both;
   animation-delay: var(--bar-delay, 0.4s);
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: marquee 38s linear infinite;
 }
 
 /* Scroll-linked parallax where supported (no JS). */

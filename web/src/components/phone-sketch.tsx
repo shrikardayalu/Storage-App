@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useId, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./phone-sketch.css";
 
 // Web counterparts of iOS DrawIn, InkIn, BoilClock, and SketchProgressBar.
@@ -8,7 +8,69 @@ import "./phone-sketch.css";
 const SketchContext = createContext({ progress: 1, frame: 0, pose: 0 });
 export const clamp = (value: number) => Math.min(1, Math.max(0, value));
 export const between = (value: number, start: number, end: number) => clamp((value - start) / (end - start));
-const penEase = (t: number) => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+export const penEase = (t: number) => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+
+/**
+ * The 12fps cel clock. It runs only while its element is on screen and starts
+ * over when the element comes back. With `lastCel` it plays once and stops.
+ * `cel` is -1 until it starts: a finished drawing for SSR, no-JS, and reduced motion.
+ */
+export function useCelClock<T extends Element>({ active = true, paused = false, lastCel = Infinity }: {
+  active?: boolean;
+  paused?: boolean;
+  lastCel?: number;
+}) {
+  const ref = useRef<T>(null);
+  const elapsed = useRef(0);
+  const [cel, setCel] = useState(-1);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let frame = 0;
+    let previous = 0;
+
+    function tick(now: number) {
+      if (previous) elapsed.current += Math.min(now - previous, 100);
+      previous = now;
+      // Match iOS CelClock: 12 drawings/sec, with line boil held for two cels.
+      // RAF only schedules the clock; React updates when a new drawing is due.
+      const next = Math.min(Math.floor(elapsed.current * 12 / 1000), lastCel);
+      setCel(next);
+      if (next < lastCel) frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      cancelAnimationFrame(frame);
+      previous = 0;
+      if (motion.matches) {
+        frame = requestAnimationFrame(() => setCel(-1));
+      } else if (visible && active && !paused && !document.hidden) {
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    if (!active) elapsed.current = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) elapsed.current = 0;
+      sync();
+    }, { threshold: 0.25 });
+    observer.observe(element);
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [active, paused, lastCel]);
+
+  return { ref, cel };
+}
 
 export function SketchScene({ progress, frame, children }: { progress: number; frame: number; children: ReactNode }) {
   return (
@@ -27,8 +89,13 @@ function point(x: number, y: number, pose: number, amount = 0.65) {
   ].map(value => Math.round(value * 100) / 100);
 }
 
+/** Line boil for any path written with absolute x y pairs (M, L, Q, C). */
+export function wobble(d: string, pose: number) {
+  return d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => point(Number(x), Number(y), pose).join(" "));
+}
+
 /** One continuous, gently uneven pen stroke, including the rounded corners. */
-function box(width: number, height: number, radius: number, seed: number, pose: number) {
+export function sketchBox(width: number, height: number, radius: number, seed: number, pose: number) {
   const r = Math.min(radius, height / 2 - 2);
   const points: number[][] = [];
   const corners = [[r + 2, r + 2, 180], [width - r - 2, r + 2, 270], [width - r - 2, height - r - 2, 0], [r + 2, height - r - 2, 90]];
@@ -72,7 +139,7 @@ export function SketchCard({ children, start = 0.12, length = 0.31, height = 54,
   const local = between(progress, start, start + length);
   const trace = penEase(between(local, 0, 0.7));
   const wash = penEase(between(local, 0.45, 1));
-  const path = box(224, height, radius, seed, pose);
+  const path = sketchBox(224, height, radius, seed, pose);
   const id = useId();
   return (
     <div className={`phone-sketch-card ${className}`} style={style}>
@@ -105,7 +172,7 @@ export function SketchWrite({ children, className = "", start = 0, length = 0.16
 export function SketchProgress({ value, className = "" }: { value: number; className?: string }) {
   const { frame, pose } = useContext(SketchContext);
   const id = useId();
-  const path = box(224, 17, 5, 5, pose);
+  const path = sketchBox(224, 17, 5, 5, pose);
   const width = 224 * clamp(value);
   return (
     <svg className={`phone-sketch-progress ${className}`} viewBox="0 0 226 22" preserveAspectRatio="none" aria-hidden="true">

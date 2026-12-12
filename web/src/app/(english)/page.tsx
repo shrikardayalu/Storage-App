@@ -6,14 +6,13 @@ import { CompareCard } from "@/components/compare-card";
 import { TodoBanner } from "@/components/todo-banner";
 import { FaqList } from "@/components/faq-list";
 import { GuideCard } from "@/components/guide-card";
+import { HeroSketch } from "@/components/hero-sketch";
 import { HowItWorks } from "@/components/how-it-works";
-import { Illustration, InkArrow, Scribble, Sparks, Strike, type IllustrationName } from "@/components/ink";
+import { Illustration, InkArrow, Strike, type IllustrationName } from "@/components/ink";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { LanguageMenu } from "@/components/language-menu";
 import { languageAlternates } from "@/lib/locales";
-import { SpaceReceipt } from "@/components/space-receipt";
 import { competitors } from "@/lib/comparisons";
 import { getAllGuides, guideHref, markdownToHtml } from "@/lib/guides";
 import { formatPrice, plans } from "@/lib/pricing";
@@ -65,16 +64,6 @@ const faq = [
     q: "Where can I get it?",
     a: "On the App Store, free to download. It needs iOS 17 or later.",
   },
-];
-
-const marquee = [
-  "4K video of a two-minute toast",
-  "9-minute screen recordings",
-  "2,000 PNG screenshots",
-  "Live Photos of your lunch",
-  "burst shots, all 40 of them",
-  "slo-mo of a dog",
-  "the same meme, saved six times",
 ];
 
 type Method = {
@@ -145,94 +134,21 @@ export default function Home() {
       <SiteHeader />
 
       <main id="main" className="flex-1 overflow-x-clip">
-        <div className="mx-auto flex max-w-6xl justify-end px-5 pt-3 sm:px-8">
-          <LanguageMenu language="en" path="/" label="Language" />
-        </div>
         {/* ── Hero ─────────────────────────────────────────────── */}
-        <section className="home-hero relative" aria-labelledby="hero-heading">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-10 right-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,var(--mint-soft)_0,transparent_65%)] opacity-80 blur-2xl"
-          />
-          <div className="hero-layout relative mx-auto grid max-w-6xl items-center gap-x-16 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="hero-copy min-w-0">
-              <p className="hero-eyebrow eyebrow flex items-center gap-2">
-                <Sparks className="size-6 text-mint-deep" />
-                for iPhone · free on the App Store
-              </p>
-              <h1 id="hero-heading" className="hero-title mt-5 font-display leading-[0.93] font-extrabold">
-                <span className="hero-title-line">Storage <span className="whitespace-nowrap">almost full.</span></span>
-                <br />
-                <span className="relative inline-block">
-                  Again?
-                  <Scribble className="absolute -bottom-3 left-0 h-4 w-full text-mint" />
-                </span>
+        <section className="home-hero" aria-labelledby="hero-heading">
+          <div className="hero-layout mx-auto grid max-w-6xl items-center px-5 sm:px-8">
+            <div className="hero-copy">
+              <h1 id="hero-heading" className="hero-title font-display font-extrabold">
+                <span className="block">Storage full?</span> <span className="block">Keep it all.</span>
               </h1>
-              <p className="hero-description mt-8 max-w-xl text-lg leading-relaxed text-pretty text-ink-soft sm:text-xl">
-                {name} frees up iPhone storage without deleting your photos or videos.{" "}
-                <span className="font-semibold text-ink">
-                  Shrink videos, trim long recordings, and turn Live Photos into stills.
-                </span>
+              <p className="hero-description text-ink-soft">
+                {name} frees up iPhone storage by making your photos and videos smaller, not by deleting them.
               </p>
-              <div className="hero-cta mt-9">
-                <AppCta campaign="home-hero" />
-              </div>
+              <AppCta campaign="home-hero" />
             </div>
-
-            <ul className="hero-assurances flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-ink-soft">
-              {["Nothing changes until you confirm", "Originals kept for 30 days", "Works on your iPhone"].map(
-                (item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="grid size-5 shrink-0 place-items-center rounded-full bg-mint text-[11px] font-bold text-ink"
-                    >
-                      ✓
-                    </span>
-                    {item}
-                  </li>
-                ),
-              )}
-            </ul>
-
-            <div className="hero-receipt relative mx-auto w-full max-w-[400px] lg:mr-0" data-reveal>
-              <div className="parallax" style={{ "--depth": 14 } as CSSProperties}>
-                <div className="rotate-[1.5deg]">
-                  <SpaceReceipt />
-                </div>
-              </div>
-              <Illustration
-                name="ill-compress"
-                size={96}
-                priority
-                className="hero-compress bob absolute -top-12 -left-6 sm:-left-16"
-                style={{ "--r": "-10deg" } as CSSProperties}
-              />
-              <Illustration
-                name="ill-piggy"
-                size={88}
-                priority
-                className="bob absolute -bottom-10 -left-4 hidden sm:-left-20 sm:block"
-                style={{ "--r": "8deg", "--bob-delay": "-3s" } as CSSProperties}
-              />
-              <p className="font-hand absolute -top-12 right-2 hidden rotate-[5deg] text-2xl sm:block">
-                watch it shrink ↓
-              </p>
-            </div>
+            <HeroSketch className="mx-auto w-full" />
           </div>
         </section>
-
-        {/* ── Marquee ──────────────────────────────────────────── */}
-        <div className="-rotate-1 border-y-2 border-ink bg-band py-4 text-on-band" aria-hidden="true">
-          <div className="marquee flex w-max gap-10 whitespace-nowrap">
-            {[...marquee, ...marquee].map((item, i) => (
-              <span key={i} className="font-hand flex items-center gap-10 text-2xl">
-                {item}
-                <span className="text-mint">✦</span>
-              </span>
-            ))}
-          </div>
-        </div>
 
         {/* ── The problem ──────────────────────────────────────── */}
         <section className="mx-auto grid max-w-6xl items-center gap-16 px-5 py-28 sm:px-8 lg:grid-cols-2">
@@ -495,7 +411,7 @@ export default function Home() {
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter languagePath="/" />
       <JsonLd data={graph(appSchema(), faqSchema(faq))} />
     </>
   );

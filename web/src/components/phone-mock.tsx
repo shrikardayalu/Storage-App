@@ -1,62 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { Illustration } from "@/components/ink";
-import { between, clamp, SketchCard, SketchCheck, SketchProgress, SketchScene, SketchTap, SketchWrite } from "@/components/phone-sketch";
+import { between, clamp, SketchCard, SketchCheck, SketchProgress, SketchScene, SketchTap, SketchWrite, useCelClock } from "@/components/phone-sketch";
 
 export type PhoneScreen = "scan" | "review" | "compress" | "reclaim";
 
-/** Run visible, active demos only; hold the result before replaying the story. */
+/** Hold the finished screen for a moment before replaying the story. */
 function useDemoProgress(active: boolean, paused: boolean) {
-  const ref = useRef<HTMLDivElement>(null);
-  const elapsed = useRef(0);
-  // A finished screen also serves SSR, no-JS, and reduced motion.
-  const [cel, setCel] = useState(-1);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    let frame = 0;
-    let previous = 0;
-
-    function tick(now: number) {
-      if (previous) elapsed.current += Math.min(now - previous, 100);
-      previous = now;
-      // Match iOS CelClock: 12 drawings/sec, with line boil held for two cels.
-      // RAF only schedules the clock; React updates when a new drawing is due.
-      setCel(Math.floor(elapsed.current * 12 / 1000));
-      frame = requestAnimationFrame(tick);
-    }
-
-    function sync() {
-      cancelAnimationFrame(frame);
-      previous = 0;
-      if (motion.matches) {
-        frame = requestAnimationFrame(() => setCel(-1));
-      } else if (visible && active && !paused && !document.hidden) {
-        frame = requestAnimationFrame(tick);
-      }
-    }
-
-    if (!active) elapsed.current = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (!visible) elapsed.current = 0;
-      sync();
-    }, { threshold: 0.25 });
-    observer.observe(element);
-    motion.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      motion.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, [active, paused]);
-
+  const { ref, cel } = useCelClock<HTMLDivElement>({ active, paused });
   return { ref, progress: cel < 0 ? 1 : clamp((cel % 108) / 78), frame: Math.max(cel, 0) };
 }
 

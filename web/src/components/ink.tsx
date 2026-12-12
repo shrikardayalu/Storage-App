@@ -102,17 +102,6 @@ export function InkArrow({ className, style }: { className?: string; style?: CSS
   );
 }
 
-/** Small sparkle ticks, like the ones around the icons. */
-export function Sparks({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" className={className}>
-      <g stroke="currentColor" strokeWidth="3" strokeLinecap="round">
-        <path d="M20 3v9M4 14l7 5M36 14l-7 5" />
-      </g>
-    </svg>
-  );
-}
-
 /** Hand-drawn strike-through for crossed-out claims. */
 export function Strike({ className }: { className?: string }) {
   return (

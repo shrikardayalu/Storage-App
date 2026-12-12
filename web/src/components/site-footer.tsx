@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Illustration } from "@/components/ink";
+import { LanguageMenu } from "@/components/language-menu";
 import { getAllGuides } from "@/lib/guides";
+import type { TranslatedPath } from "@/lib/locales";
 import { siteConfig } from "@/lib/site";
 import { topics } from "@/lib/topics";
 
@@ -8,7 +10,7 @@ const PER_TOPIC = 5;
 
 // Sitewide links to every topic's guides: each page passes a little authority
 // to the library, and crawlers reach any guide in two hops from anywhere.
-export function SiteFooter() {
+export function SiteFooter({ languagePath }: { languagePath?: TranslatedPath }) {
   const guides = getAllGuides();
   const year = new Date(guides[0]?.updated ?? "2026-01-01").getFullYear();
 
@@ -20,6 +22,11 @@ export function SiteFooter() {
             <p className="font-display text-2xl font-bold">{siteConfig.name}</p>
             <p className="mt-3 max-w-xs text-on-band/65">{siteConfig.description}</p>
             <p className="font-hand mt-6 text-xl text-mint">made for people with full phones ♥</p>
+            {languagePath && (
+              <div className="mt-8">
+                <LanguageMenu language="en" path={languagePath} label="Language" alignStart />
+              </div>
+            )}
           </div>
 
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
