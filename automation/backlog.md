@@ -68,7 +68,7 @@ When Search Console has data, real queries beat anything on this list.
 | --- | --- | --- | --- |
 | published | iphone storage full but icloud has space | `iphone-storage-full-icloud-has-space` | Shrinking helps both |
 | open | icloud backup not enough storage | What fills a backup, turning off apps in Backups, Photos in Backup when iCloud Photos is off (Apple 108922) | Smaller library, smaller backup |
-| open | optimize iphone storage explained | What it keeps on the phone, when it fails to help | Shrinking shrinks the iCloud copy too |
+| published | optimize iphone storage vs download and keep originals | `optimize-iphone-storage-vs-keep-originals` (from the row "optimize iphone storage explained") | Shrinking shrinks the iCloud copy too |
 | published | does deleting photos from iphone delete from icloud | `does-deleting-photos-from-iphone-delete-from-icloud` | Shrink instead of delete |
 | open | turn off icloud photos what happens | Needs an Apple source for the turn-off options (none found 2026-12-05 on 104967, 108782 or the iCloud user guide) | Back up, then shrink instead of delete |
 | open | how to back up iphone photos before deleting | Mac, PC, external drive, a second cloud | Safety before cleanup |

@@ -60,7 +60,7 @@ One more thing: while photos sit in Recently Deleted, the space isn't back yet. 
 
 ## How to free up iPhone space and keep your photos in iCloud
 
-If the goal is room on the phone, not fewer photos, Apple's answer is **Optimize Storage**. Your iPhone keeps space-saving versions of your photos and videos, and iCloud Photos keeps the originals in full resolution. Nothing is deleted.
+If the goal is room on the phone, not fewer photos, Apple's answer is **Optimize Storage**. Your iPhone keeps space-saving versions of your photos and videos, and iCloud Photos keeps the originals in full resolution. Nothing is deleted. If you're unsure it's right for you, see [whether to optimize or keep originals on your iPhone](/guides/optimize-iphone-storage-vs-keep-originals).
 
 1. Open **Settings**, tap **[your name]**, then **iCloud**.
 2. Under **Saved to iCloud**, tap **Photos**.

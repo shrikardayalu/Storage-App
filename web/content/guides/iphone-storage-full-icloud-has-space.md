@@ -50,7 +50,7 @@ Those consequences for a full iCloud come from Apple's [Manage your iCloud stora
 
 iCloud only takes load off your phone for Photos, and only if you ask it to. Apple's [Set up and use iCloud Photos](https://support.apple.com/en-us/108782) says photos and videos in iCloud Photos use **both** your iCloud storage and your device storage. What changes is how much of each.
 
-With **Optimize Storage** on, your iPhone keeps space-saving versions of your photos and videos, and iCloud keeps the full-resolution originals. When the phone needs more room, iCloud Photos optimizes the library, starting with the photos and videos you open least. You can still download an original whenever you open it.
+With **Optimize Storage** on, your iPhone keeps space-saving versions of your photos and videos, and iCloud keeps the full-resolution originals. When the phone needs more room, iCloud Photos optimizes the library, starting with the photos and videos you open least. You can still download an original when you need it. (Here's how [Optimize Storage compares with Download and Keep Originals](/guides/optimize-iphone-storage-vs-keep-originals).)
 
 To turn it on:
 
