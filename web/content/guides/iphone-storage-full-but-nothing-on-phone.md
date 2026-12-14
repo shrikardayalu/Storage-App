@@ -59,7 +59,7 @@ Apple's guide to [deleting messages and attachments](https://support.apple.com/g
 2. Tap **Photos** (you can filter to videos).
 3. Tap **Edit**, then **Select**, choose the attachments, and tap **Delete**.
 
-To stop it piling up again, go to **Settings → Apps → Messages → Keep Messages** and choose to keep messages for 30 days or a year instead of forever. With Messages in iCloud on, Apple says deletions apply on all your devices.
+To stop it piling up again, go to **Settings → Apps → Messages → Keep Messages** and choose to keep messages for 30 days or a year instead of forever. With Messages in iCloud on, Apple says deletions apply on all your devices. Before you change that setting, read [what to save and what to clear when Messages is using too much storage](/guides/messages-taking-up-storage-iphone).
 
 <!-- cta -->
 

@@ -22,7 +22,7 @@ When Search Console has data, real queries beat anything on this list.
 | open | clear whatsapp storage iphone | Manage Storage screen, large files, auto-download | Free guide in the app |
 | open | how to recover recently deleted photos iphone | Recover vs. permanent delete, iCloud Photos, after 30 days | Safe cleanup before shrinking |
 | open | why is my iphone storage full after deleting everything | Search results are forums and vendor pages; check whether it is a distinct intent from `iphone-storage-full-but-nothing-on-phone` before writing, else add it as a section there | Scan shows where it went |
-| open | messages taking up storage iphone | Review large attachments, keep messages setting | Free guide in the app |
+| published | why is messages taking up so much storage on iphone | `messages-taking-up-storage-iphone` (from the row "messages taking up storage iphone", 2026-12-14) | Photos and videos are usually next on the list |
 | open | how much storage do i need on iphone | 128 vs 256 vs 512 by how you shoot | Shrinking as the cheaper alternative |
 | open | buy more iphone storage (can you add storage to an iphone) | You can't add internal storage; iCloud vs external vs shrinking | Shrinking is the one that's free |
 
