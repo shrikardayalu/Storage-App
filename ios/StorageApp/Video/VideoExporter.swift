@@ -41,7 +41,7 @@ enum VideoExporter {
 
     private static func transcode(_ asset: AVAsset, edit: VideoEdit, to url: URL) async throws {
         guard let video = try await asset.loadTracks(withMediaType: .video).first else {
-            throw PhotoChangeError.exportFailed("the video has no picture track.")
+            throw PhotoChangeError.exportFailed(L("the video has no picture track."))
         }
         let audio = try await asset.loadTracks(withMediaType: .audio)
         let duration = try await asset.load(.duration).seconds
@@ -78,7 +78,7 @@ enum VideoExporter {
                 : kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange,
         ])
         videoOut.alwaysCopiesSampleData = false
-        guard reader.canAdd(videoOut) else { throw PhotoChangeError.exportFailed("the video's picture couldn't be read.") }
+        guard reader.canAdd(videoOut) else { throw PhotoChangeError.exportFailed(L("the video's picture couldn't be read.")) }
         reader.add(videoOut)
 
         let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
@@ -107,7 +107,7 @@ enum VideoExporter {
         let videoIn = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
         videoIn.transform = transform
         videoIn.expectsMediaDataInRealTime = false
-        guard writer.canAdd(videoIn) else { throw PhotoChangeError.exportFailed("this phone can't encode HEVC at that size.") }
+        guard writer.canAdd(videoIn) else { throw PhotoChangeError.exportFailed(L("this phone can't encode HEVC at that size.")) }
         writer.add(videoIn)
 
         // Sound is copied as is, not re-encoded. Tracks the .mov can't hold
@@ -125,15 +125,15 @@ enum VideoExporter {
             }
         }
         if !audio.isEmpty, pairs.count == 1 {
-            throw PhotoChangeError.exportFailed("the video's sound couldn't be copied.")
+            throw PhotoChangeError.exportFailed(L("the video's sound couldn't be copied."))
         }
 
         guard reader.startReading() else {
-            throw PhotoChangeError.exportFailed(reader.error?.localizedDescription ?? "the video couldn't be read.")
+            throw PhotoChangeError.exportFailed(reader.error?.localizedDescription ?? L("the video couldn't be read."))
         }
         guard writer.startWriting() else {
             reader.cancelReading()
-            throw PhotoChangeError.exportFailed(writer.error?.localizedDescription ?? "the copy couldn't be written.")
+            throw PhotoChangeError.exportFailed(writer.error?.localizedDescription ?? L("the copy couldn't be written."))
         }
         // The copy's timeline starts where the trim starts.
         writer.startSession(atSourceTime: reader.timeRange.start)
@@ -158,11 +158,11 @@ enum VideoExporter {
         if reader.status == .failed || writer.status == .failed {
             reader.cancelReading()
             writer.cancelWriting()
-            throw PhotoChangeError.exportFailed((writer.error ?? reader.error)?.localizedDescription ?? "the export stopped.")
+            throw PhotoChangeError.exportFailed((writer.error ?? reader.error)?.localizedDescription ?? L("the export stopped."))
         }
         await writer.finishWriting()
         guard writer.status == .completed else {
-            throw PhotoChangeError.exportFailed(writer.error?.localizedDescription ?? "the copy couldn't be finished.")
+            throw PhotoChangeError.exportFailed(writer.error?.localizedDescription ?? L("the copy couldn't be finished."))
         }
     }
 

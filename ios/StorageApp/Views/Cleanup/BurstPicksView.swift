@@ -73,8 +73,8 @@ struct BurstPicksView: View {
                     .sticker(radius: 26, padding: 8)
                     .rotationEffect(.degrees(0.6))
                 Text(scope == .all
-                     ? "Every burst is included. Tap the shot you want to keep in each one, or switch to Select at the top to choose which bursts. Press and hold a shot to swipe through the burst."
-                     : "Tick the bursts to clean and tap the shot to keep in each. Press and hold a shot to swipe through the burst.")
+                     ? L("Every burst is included. Tap the shot you want to keep in each one, or switch to Select at the top to choose which bursts. Press and hold a shot to swipe through the burst.")
+                     : L("Tick the bursts to clean and tap the shot to keep in each. Press and hold a shot to swipe through the burst."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -92,24 +92,24 @@ struct BurstPicksView: View {
         .background(PaperBackground())
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .scopePicker($scope, label: "Which bursts to clean", isShown: !bursts.isEmpty, isDisabled: model.isChanging)
+        .scopePicker($scope, label: L("Which bursts to clean"), isShown: !bursts.isEmpty, isDisabled: model.isChanging)
         .safeAreaInset(edge: .bottom) { actionBar(totals).tourTarget("action") }
         .drawing($progress, duration: 3)
         .mediaPreview($preview)
         .overlay {
-            if model.isChanging { WorkingOverlay(message: "Keeping your picks…") }
+            if model.isChanging { WorkingOverlay(message: L("Keeping your picks…")) }
         }
         .featureTour(.bursts, enabled: !model.isChanging)
         .confirmationDialog(
-            "Keep \(totals.approved.count == 1 ? "1 shot" : "\(totals.approved.count) shots") and remove \(removeCount == 1 ? "1 other" : "\(removeCount) others")?",
+            L("Keep \(totals.approved.count == 1 ? L("1 shot") : L("\(totals.approved.count) shots")) and remove \(removeCount == 1 ? L("1 other") : L("\(removeCount) others"))?"),
             isPresented: $confirming,
             titleVisibility: .visible
         ) {
-            Button(removeCount == 1 ? "Remove 1 Shot" : "Remove \(removeCount) Shots", role: .destructive) {
+            Button(removeCount == 1 ? L("Remove 1 Shot") : L("Remove \(removeCount) Shots"), role: .destructive) {
                 Task { await clean(totals.approved) }
             }
         } message: {
-            Text("Your picks stay in your library. The other shots go to Recently Deleted. You can recover them there for 30 days.")
+            Text(L("Your picks stay in your library. The other shots go to Recently Deleted. You can recover them there for 30 days."))
         }
         .task(id: bursts.map(\.id)) {
             let left = Set(bursts.map(\.id))
@@ -123,17 +123,17 @@ struct BurstPicksView: View {
 
     private func header(savedBytes: Int64) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("one keeper per burst")
+            Text(L("one keeper per burst"))
                 .font(.hand(20))
                 .foregroundStyle(Theme.accent)
                 .handwritten(progress, start: 0, length: 0.2)
-            Text("Best shot of each burst")
+            Text(L("Best shot of each burst"))
                 .font(.display(32))
                 .boiling()
                 .tracking(-1)
                 .accessibilityAddTraits(.isHeader)
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text("Saves about")
+                Text(L("Saves about"))
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.secondary)
                 SizeText(bytes: savedBytes, style: .title, unitStyle: .headline, precision: .twoDecimals)
@@ -149,8 +149,8 @@ struct BurstPicksView: View {
         if bursts.isEmpty {
             EmptyStateView(
                 illustration: .stackSmall,
-                title: "No bursts here",
-                message: "Nothing in your library is a burst with more than one shot."
+                title: L("No bursts here"),
+                message: L("Nothing in your library is a burst with more than one shot.")
             )
         } else {
             LazyVStack(alignment: .leading, spacing: 14) {
@@ -173,7 +173,7 @@ struct BurstPicksView: View {
                         hold: { shot in
                             preview = MediaPreview(
                                 items: burst.shots, start: shot,
-                                title: "Burst of \(burst.shots.count) shots", keeper: keeper, pick: pick
+                                title: L("Burst of \(burst.shots.count) shots"), keeper: keeper, pick: pick
                             )
                         }
                     )
@@ -184,7 +184,7 @@ struct BurstPicksView: View {
 
     private func blockedReason(_ burst: Burst) -> String? {
         guard let check, !check.missing.isEmpty else { return nil }
-        if burst.shots.contains(where: { check.missing.contains($0.id) }) { return "not in your library any more" }
+        if burst.shots.contains(where: { check.missing.contains($0.id) }) { return L("not in your library any more") }
         return nil
     }
 
@@ -195,11 +195,11 @@ struct BurstPicksView: View {
             Button {
                 confirming = true
             } label: {
-                Text(approved.isEmpty ? "Pick bursts to clean" : (removeCount == 1 ? "Remove 1 Shot" : "Remove \(removeCount) Shots"))
+                Text(approved.isEmpty ? L("Pick bursts to clean") : (removeCount == 1 ? L("Remove 1 Shot") : L("Remove \(removeCount) Shots")))
             }
             .buttonStyle(.sticker)
             .disabled(approved.isEmpty || check == nil || model.isChanging)
-            Text(check == nil ? (error == nil ? "Checking your library…" : "Fix the problem above to continue.") : "Your picks stay. The other shots go to Recently Deleted.")
+            Text(check == nil ? (error == nil ? L("Checking your library…") : L("Fix the problem above to continue.")) : L("Your picks stay. The other shots go to Recently Deleted."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -263,7 +263,7 @@ private struct BurstCard: View {
                                 .opacity(blockedReason == nil ? 1 : 0.3)
                         }
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("\(burst.shots.count) shots")
+                            Text(L("\(burst.shots.count) shots"))
                                 .font(.subheadline.weight(.semibold))
                             if let blockedReason {
                                 Text(blockedReason)
@@ -284,8 +284,8 @@ private struct BurstCard: View {
                 // All includes every burst, so there's nothing to tick.
                 .allowsHitTesting(showsCheck)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Burst of \(burst.shots.count) shots")
-                .accessibilityValue(blockedReason ?? (isOn ? "Will be cleaned" : "Skipped"))
+                .accessibilityLabel(L("Burst of \(burst.shots.count) shots"))
+                .accessibilityValue(blockedReason ?? (isOn ? L("Will be cleaned") : L("Skipped")))
                 .accessibilityAddTraits(.isButton)
                 Spacer(minLength: 6)
                 if isOn {
@@ -293,7 +293,7 @@ private struct BurstCard: View {
                         Text("−\(ByteFormatter.string(burst.savedBytes(keeping: keeper), precision: .twoDecimals))")
                             .font(.subheadline.weight(.bold).monospacedDigit())
                             .foregroundStyle(Theme.accent)
-                        Text("\(burst.shots.count - 1) to remove")
+                        Text(L("\(burst.shots.count - 1) to remove"))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
@@ -326,7 +326,7 @@ private struct BurstCard: View {
                             .padding(-5)
                     }
                 }
-            Text(isOn ? (isKeeper ? "keep" : "remove") : (shot.traits.contains(.burstPick) ? "camera's pick" : " "))
+            Text(isOn ? (isKeeper ? L("keep") : L("remove")) : (shot.traits.contains(.burstPick) ? L("camera's pick") : " "))
                 .font(.hand(14))
                 .foregroundStyle(isOn ? (isKeeper ? Theme.accent : Theme.tomatoInk) : Color.secondary)
         }
@@ -337,7 +337,7 @@ private struct BurstCard: View {
             hold(shot.id)
         }
         .accessibilityLabel(shot.filename)
-        .accessibilityValue(isOn ? (isKeeper ? "Keep" : "Remove") : "Burst skipped")
-        .accessibilityHint("Keeps this shot and removes the others in the burst")
+        .accessibilityValue(isOn ? (isKeeper ? L("Keep") : L("Remove")) : L("Burst skipped"))
+        .accessibilityHint(L("Keeps this shot and removes the others in the burst"))
     }
 }

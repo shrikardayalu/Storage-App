@@ -1,4 +1,5 @@
 import SwiftUI
+import StorageCore
 
 // Loaders drawn the way the rest of the app is: ink on paper, redrawn by hand
 // twelve times a second. Nothing here eases smoothly. Things step from one
@@ -367,7 +368,7 @@ struct AnalysisLoader: View {
         .card(padding: 16)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(status). \(caption)")
-        .accessibilityValue(progress.map { "\(Self.percent($0)) percent" } ?? "Working")
+        .accessibilityValue(progress.map { L("\(Self.percent($0)) percent") } ?? L("Working"))
     }
 
     private static func percent(_ progress: Double) -> Int {
@@ -395,12 +396,12 @@ struct PhotoAnalysisLoader: View {
 
     private var status: String {
         switch model.analysisStage {
-        case .preparing: "getting ready"
-        case .comparing: "comparing them for duplicates"
+        case .preparing: L("getting ready")
+        case .comparing: L("comparing them for duplicates")
         case .measuring where model.analysisTotal > 0:
-            "\(Self.count(model.analysisDone)) of \(Self.count(model.analysisTotal)) photos checked"
+            L("\(Self.count(model.analysisDone)) of \(Self.count(model.analysisTotal)) photos checked")
         case .measuring, .idle:
-            model.isAnalyzing ? "looking at each photo" : "getting ready"
+            model.isAnalyzing ? L("looking at each photo") : L("getting ready")
         }
     }
 
@@ -418,8 +419,8 @@ struct LiveAnalysisLoader: View {
         AnalysisLoader(
             progress: model.liveAnalysisProgress,
             status: model.liveCheckFinished
-                ? "Live Photos checked"
-                : "checking Live Photos",
+                ? L("Live Photos checked")
+                : L("checking Live Photos"),
             caption: caption
         )
     }
@@ -462,6 +463,6 @@ struct SketchSpinner: View {
         }
         .frame(width: size, height: size)
         .accessibilityElement()
-        .accessibilityLabel("Working")
+        .accessibilityLabel(L("Working"))
     }
 }

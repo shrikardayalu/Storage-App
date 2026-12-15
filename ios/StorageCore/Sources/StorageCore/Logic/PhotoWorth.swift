@@ -15,13 +15,13 @@ public enum KeepReason: String, CaseIterable, Hashable, Codable, Sendable {
     /// A few words for the row, after "kept Live:" or on its own.
     public var note: String {
         switch self {
-        case .favorite: "a favorite"
-        case .edited: "you edited it"
-        case .people: "people in it"
-        case .animals: "a pet or animal"
-        case .scenic: "scenery"
-        case .striking: "a great shot"
-        case .notChecked: "not checked yet"
+        case .favorite: L("a favorite")
+        case .edited: L("you edited it")
+        case .people: L("people in it")
+        case .animals: L("a pet or animal")
+        case .scenic: L("scenery")
+        case .striking: L("a great shot")
+        case .notChecked: L("not checked yet")
         }
     }
 }

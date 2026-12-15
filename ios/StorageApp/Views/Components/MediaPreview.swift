@@ -11,6 +11,13 @@ enum PickScope: String, CaseIterable, Identifiable {
     case select = "Select"
 
     var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .all: L("All")
+        case .select: L("Select")
+        }
+    }
 }
 
 /// What a press-and-hold opens: one item, or a burst or set of copies to page through.
@@ -45,7 +52,7 @@ extension View {
         safeAreaInset(edge: .top, spacing: 0) {
             if isShown {
                 Picker(label, selection: scope) {
-                    ForEach(PickScope.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(PickScope.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .frame(width: 180)
@@ -71,7 +78,7 @@ extension View {
             }
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { if isEnabled { tap() } }
-            .accessibilityAction(named: "Preview") { if isEnabled { hold() } }
+            .accessibilityAction(named: L("Preview")) { if isEnabled { hold() } }
     }
 
     /// Shows the preview window while `preview` is set.
@@ -124,7 +131,7 @@ struct MediaPreviewSheet: View {
     private var header: some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(preview.title ?? item?.filename ?? "Preview")
+                Text(preview.title ?? item?.filename ?? L("Preview"))
                     .font(.display(22))
                     .tracking(-0.5)
                     .lineLimit(1)
@@ -137,13 +144,13 @@ struct MediaPreviewSheet: View {
                         .lineLimit(2)
                 }
                 if preview.items.count > 1 {
-                    Text("\(index + 1) of \(preview.items.count) · swipe to see the others")
+                    Text(L("\(index + 1) of \(preview.items.count) · swipe to see the others"))
                         .font(.hand(15))
                         .foregroundStyle(Theme.accent)
                 }
             }
             Spacer(minLength: 8)
-            Button("Done") { dismiss() }
+            Button(L("Done")) { dismiss() }
                 .font(.subheadline.weight(.semibold))
         }
         .padding(.horizontal, 20)
@@ -171,7 +178,7 @@ struct MediaPreviewSheet: View {
                         .buttonStyle(.plain)
                         .id(item.id)
                         .accessibilityLabel(item.filename)
-                        .accessibilityValue(item.id == keeper ? "Kept" : "")
+                        .accessibilityValue(item.id == keeper ? L("Kept") : "")
                     }
                 }
                 .padding(.horizontal, 20)
@@ -187,7 +194,7 @@ struct MediaPreviewSheet: View {
     }
 
     private var keepButton: some View {
-        Button(current == keeper ? "Keeping This One" : "Keep This One Instead") {
+        Button(current == keeper ? L("Keeping This One") : L("Keep This One Instead")) {
             keeper = current
             preview.pick?(current)
         }
@@ -201,7 +208,7 @@ struct MediaPreviewSheet: View {
         if item.category == .video {
             parts.append("\(VideoTime.resolution(item.pixelWidth, item.pixelHeight)), \(VideoTime.string(item.duration ?? 0))")
         } else if item.traits.contains(.livePhoto) {
-            parts.append("Live Photo")
+            parts.append(L("Live Photo"))
         }
         parts.append(ByteFormatter.string(item.currentBytes, precision: .twoDecimals))
         return parts.joined(separator: " · ")
@@ -268,7 +275,7 @@ private struct VideoPreview: View {
                 VStack(spacing: 6) {
                     Image(systemName: "video.slash")
                         .font(.title2)
-                    Text("Can't play this video right now.")
+                    Text(L("Can't play this video right now."))
                         .font(.footnote)
                 }
                 .foregroundStyle(.white.opacity(0.85))

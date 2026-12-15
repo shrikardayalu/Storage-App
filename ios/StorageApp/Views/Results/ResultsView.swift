@@ -4,21 +4,21 @@ import SwiftUI
 extension FreedSource {
     var title: String {
         switch self {
-        case .photos: "Photos"
-        case .videos: "Videos"
-        case .files: "Files"
-        case .guides: "Guides"
-        case .restart: "Restart"
+        case .photos: L("Photos")
+        case .videos: L("Videos")
+        case .files: L("Files")
+        case .guides: L("Guides")
+        case .restart: L("Restart")
         }
     }
 
     var detail: String {
         switch self {
-        case .photos: "Deleted, stills, bursts, duplicates"
-        case .videos: "Compressed and trimmed"
-        case .files: "From a folder you picked"
-        case .guides: "WhatsApp, Messages, Settings"
-        case .restart: "Measured after restarting"
+        case .photos: L("Deleted, stills, bursts, duplicates")
+        case .videos: L("Compressed and trimmed")
+        case .files: L("From a folder you picked")
+        case .guides: L("WhatsApp, Messages, Settings")
+        case .restart: L("Measured after restarting")
         }
     }
 
@@ -51,7 +51,7 @@ struct ResultsView: View {
                 }
                 if !freed.counted.isEmpty {
                     history(freed)
-                    Button("Start Counting Again", role: .destructive) { confirmingReset = true }
+                    Button(L("Start Counting Again"), role: .destructive) { confirmingReset = true }
                         .buttonStyle(.soft)
                         .padding(.top, 4)
                 }
@@ -60,35 +60,35 @@ struct ResultsView: View {
             .padding(.bottom, 24)
         }
         .background(PaperBackground())
-        .navigationTitle("Results")
+        .navigationTitle(L("Results"))
         .navigationBarTitleDisplayMode(.inline)
         .drawing($progress, duration: 2.4)
         .refreshable { await model.refreshDeviceStorage() }
         .task { await model.refreshDeviceStorage() }
-        .confirmationDialog("Start counting again?", isPresented: $confirmingReset, titleVisibility: .visible) {
-            Button("Clear Results", role: .destructive) { model.resetResults() }
+        .confirmationDialog(L("Start counting again?"), isPresented: $confirmingReset, titleVisibility: .visible) {
+            Button(L("Clear Results"), role: .destructive) { model.resetResults() }
         } message: {
-            Text("This clears the totals here. Nothing on your iPhone changes.")
+            Text(L("This clears the totals here. Nothing on your iPhone changes."))
         }
     }
 
     private func totalCard(_ freed: FreedLedger) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("YOU'VE FREED")
+                Text(L("YOU'VE FREED"))
                     .font(.caption2.weight(.bold))
                     .tracking(1.8)
                     .foregroundStyle(.secondary)
                 SizeText(bytes: freed.total, style: .largeTitle, unitStyle: .title2, precision: .twoDecimals)
-                    .accessibilityLabel("You've freed \(ByteFormatter.accessibilityString(freed.total, precision: .twoDecimals))")
+                    .accessibilityLabel(L("You've freed \(ByteFormatter.accessibilityString(freed.total, precision: .twoDecimals))"))
             }
             DrawnStroke(path: Sketch.scribble(width: 200, at: CGPoint(x: 6, y: 10), seed: 1400), design: CGSize(width: 220, height: 20), progress: progress, start: 0, length: 0.35)
                 .stroke(freed.total > 0 ? Theme.mint : Theme.ink.opacity(0.2), style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 .frame(width: 220, height: 20)
                 .accessibilityHidden(true)
             Text(freed.total > 0
-                 ? "Each figure is free space read right before the action and again after, so it's what really came back."
-                 : "Clean up photos, videos or files, or follow a guide. SimpleShrink reads free space before and after each one and adds it up here.")
+                 ? L("Each figure is free space read right before the action and again after, so it's what really came back.")
+                 : L("Clean up photos, videos or files, or follow a guide. SimpleShrink reads free space before and after each one and adds it up here."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -102,7 +102,7 @@ struct ResultsView: View {
     private func breakdown(_ freed: FreedLedger) -> some View {
         let largest = max(1, FreedSource.allCases.map { freed.total(for: $0) }.max() ?? 1)
         return VStack(alignment: .leading, spacing: 12) {
-            Text("By action")
+            Text(L("By action"))
                 .font(.title3.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             ForEach(FreedSource.allCases, id: \.self) { source in
@@ -114,7 +114,7 @@ struct ResultsView: View {
                         HStack(alignment: .firstTextBaseline) {
                             Text(source.title).font(.headline)
                             Spacer(minLength: 8)
-                            Text(bytes > 0 ? ByteFormatter.string(bytes, precision: .twoDecimals) : "nothing yet")
+                            Text(bytes > 0 ? ByteFormatter.string(bytes, precision: .twoDecimals) : L("nothing yet"))
                                 .font(bytes > 0 ? .metric(.headline) : .footnote)
                                 .monospacedDigit()
                                 .foregroundStyle(bytes > 0 ? .primary : .tertiary)
@@ -133,14 +133,14 @@ struct ResultsView: View {
                 }
                 .card(padding: 14)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(source.title), \(bytes > 0 ? ByteFormatter.accessibilityString(bytes, precision: .twoDecimals) : "nothing yet")")
+                .accessibilityLabel("\(source.title), \(bytes > 0 ? ByteFormatter.accessibilityString(bytes, precision: .twoDecimals) : L("nothing yet"))")
             }
         }
     }
 
     private func history(_ freed: FreedLedger) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Every action")
+            Text(L("Every action"))
                 .font(.title3.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             VStack(alignment: .leading, spacing: 10) {
@@ -150,7 +150,7 @@ struct ResultsView: View {
                             Text(entry.title)
                                 .font(.subheadline.weight(.semibold))
                             Text(entry.isOpen
-                                 ? "\(entry.source.title) · \(entry.baseline.date.formatted(date: .abbreviated, time: .shortened)) · still measuring"
+                                 ? L("\(entry.source.title) · \(entry.baseline.date.formatted(date: .abbreviated, time: .shortened)) · still measuring")
                                  : "\(entry.source.title) · \(entry.baseline.date.formatted(date: .abbreviated, time: .shortened))")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
@@ -187,22 +187,22 @@ private struct CheckCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Check it yourself")
+            Text(L("Check it yourself"))
                 .font(.headline)
-            row("Free before the first action", ByteFormatter.string(start.availableBytes, precision: .twoDecimals),
+            row(L("Free before the first action"), ByteFormatter.string(start.availableBytes, precision: .twoDecimals),
                 caption: start.date.formatted(date: .abbreviated, time: .shortened))
-            row("Free now", ByteFormatter.string(now.availableBytes, precision: .twoDecimals),
+            row(L("Free now"), ByteFormatter.string(now.availableBytes, precision: .twoDecimals),
                 caption: now.date.formatted(date: .omitted, time: .shortened))
             DashedRule()
-            row("Real change", (change >= 0 ? "+" : "\u{2212}") + ByteFormatter.string(abs(change), precision: .twoDecimals), caption: nil)
-            row("Counted above", "+" + ByteFormatter.string(total, precision: .twoDecimals), caption: nil)
+            row(L("Real change"), (change >= 0 ? "+" : "\u{2212}") + ByteFormatter.string(abs(change), precision: .twoDecimals), caption: nil)
+            row(L("Counted above"), "+" + ByteFormatter.string(total, precision: .twoDecimals), caption: nil)
             HStack(alignment: .top, spacing: 10) {
                 InkCheck(isOn: matches, size: 22, tint: matches ? Theme.mint : Theme.tomatoInk)
                 Text(matches
-                     ? "They match. Nothing else changed free space much since then."
+                     ? L("They match. Nothing else changed free space much since then.")
                      : change > total
-                        ? "Free space grew more than SimpleShrink counted, from things it didn't do (iOS clearing caches, other apps)."
-                        : "Free space grew less than counted. Something else used space since then, like downloads, new photos, or app updates.")
+                        ? L("Free space grew more than SimpleShrink counted, from things it didn't do (iOS clearing caches, other apps).")
+                        : L("Free space grew less than counted. Something else used space since then, like downloads, new photos, or app updates."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

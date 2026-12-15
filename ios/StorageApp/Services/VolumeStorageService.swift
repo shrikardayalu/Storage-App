@@ -8,7 +8,7 @@ struct VolumeStorageService: DeviceStorageService {
     enum ReadError: LocalizedError {
         case missingValues
 
-        var errorDescription: String? { "The iPhone didn't report its storage." }
+        var errorDescription: String? { L("The iPhone didn't report its storage.") }
     }
 
     var volumePath = NSHomeDirectory()

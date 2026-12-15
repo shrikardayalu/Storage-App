@@ -29,13 +29,23 @@ public enum ByteFormatter {
             return index + 1 < all.count ? all[index + 1] : nil
         }
 
+        var label: String {
+            switch self {
+            case .bytes: L("bytes")
+            case .kb: L("KB")
+            case .mb: L("MB")
+            case .gb: L("GB")
+            case .tb: L("TB")
+            }
+        }
+
         var spokenName: String {
             switch self {
-            case .bytes: "bytes"
-            case .kb: "kilobytes"
-            case .mb: "megabytes"
-            case .gb: "gigabytes"
-            case .tb: "terabytes"
+            case .bytes: L("bytes")
+            case .kb: L("kilobytes")
+            case .mb: L("megabytes")
+            case .gb: L("gigabytes")
+            case .tb: L("terabytes")
             }
         }
     }
@@ -72,7 +82,9 @@ public enum ByteFormatter {
             scaled = Double(bytes) / unit.divisor
             decimals = precision == .compact ? 1 : 2
         }
-        return (String(format: "%.\(decimals)f", scaled), unit)
+        let number = String(format: "%.\(decimals)f", scaled)
+        // German writes "1,25 GB".
+        return (LocalizedText.appLanguage == "de" ? number.replacingOccurrences(of: ".", with: ",") : number, unit)
     }
 
     /// Numeric part only, e.g. "1.4" for 1,400,000,000 bytes.
@@ -83,8 +95,8 @@ public enum ByteFormatter {
     /// Unit label only, e.g. "GB". Consistent with `value(_:)`.
     public static func unitLabel(_ bytes: Int64, precision: Precision = .compact) -> String {
         let unit = components(bytes, precision: precision).unit
-        if unit == .bytes { return bytes == 1 ? "byte" : "bytes" }
-        return unit.rawValue
+        if unit == .bytes { return bytes == 1 ? L("byte") : L("bytes") }
+        return unit.label
     }
 
     /// Full string, e.g. "1.4 GB", "512 MB", "0 bytes".

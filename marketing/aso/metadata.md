@@ -1,6 +1,6 @@
 # App Store metadata, ready to paste
 
-Made by `check.mjs` from `metadata.json` on 2026-12-04. Edit the JSON, not this file.
+Made by `check.mjs` from `metadata.json` on 2026-12-15. Edit the JSON, not this file.
 
 In App Store Connect: your app → the version → the language menu at the top
 right → pick (or add) each language below and paste its three fields. The
@@ -10,6 +10,9 @@ name and subtitle are under **App Information**; keywords are on the version pag
 - **United Kingdom** searches: English (U.K.)
 - **Canada** searches: English (Canada), French (Canada)
 - **Australia** searches: English (Australia), English (U.K.)
+- **South Korea** searches: Korean, English (U.K.)
+- **Saudi Arabia, UAE, Qatar, Kuwait** searches: English (U.K.), Arabic
+- **Germany, Austria** searches: German, English (U.K.)
 
 ## English (U.S.) (`en-US`)
 
@@ -47,20 +50,20 @@ Phrases this is built to match: video compressor; compress videos; shrink video;
 
 ## Korean (`ko`)
 
-Theme: Resize and reduce video size. Indexed by the US store.
+Theme: Korean, for Korean shoppers (Korea searches Korean and English (U.K.)). The app is in Korean since 2026-12-14.
 
 | Field | Value | Length |
 |---|---|---|
-| Name | SimpleShrink: Storage Cleaner | 29/30 |
-| Subtitle | Resize & reduce video size | 26/30 |
+| Name | SimpleShrink: 저장 공간 정리 | 22/30 |
+| Subtitle | 동영상 용량 줄이기, 사진 정리 | 17/30 |
 
-Keywords (98/100):
+Keywords (85/100):
 
 ```
-resizer,reducer,shrinker,minimize,lower,file,large,long,clip,quality,1080p,big,gb,mb,megabyte,tiny
+압축,비디오,중복,삭제,클리너,저장공간,부족,확보,스크린샷,라이브포토,연사,청소,파일,영상,갤러리,앨범,메모리,사진첩,용량부족,동영상압축,정리앱,공간확보
 ```
 
-Phrases this is built to match: resize video; reduce video size; video resizer; video size reducer; reduce video file size.
+Phrases this is built to match: 저장 공간 정리; 동영상 용량 줄이기; 사진 정리; 동영상 압축; 중복 사진 삭제; 저장공간 부족; 영상 용량 줄이기.
 
 ## French (`fr-FR`)
 
@@ -115,20 +118,20 @@ Phrases this is built to match: live photo; live photos; screenshot cleaner; bur
 
 ## Arabic (`ar-SA`)
 
-Theme: Free up space. Indexed by the US store.
+Theme: Arabic, for the Gulf stores (they search English (U.K.) and Arabic). The app is in Arabic since 2026-12-14.
 
 | Field | Value | Length |
 |---|---|---|
-| Name | SimpleShrink: Storage Cleaner | 29/30 |
-| Subtitle | Free up space when it's full | 28/30 |
+| Name | SimpleShrink: تنظيف التخزين | 27/30 |
+| Subtitle | حرر المساحة واحتفظ بذكرياتك | 27/30 |
 
-Keywords (97/100):
+Keywords (87/100):
 
 ```
-phone,clear,clean,manager,analyzer,usage,disk,more,room,low,check,device,mobile,capacity,gigabyte
+ممتلئة,مساحة,ضغط,فيديو,الفيديو,تصغير,حجم,الصور,مكررة,المكررة,حذف,منظف,لقطات,شاشة,الجوال
 ```
 
-Phrases this is built to match: free up space; free up storage; storage full; clear storage; phone storage; clean storage free.
+Phrases this is built to match: تنظيف التخزين; تصغير حجم الفيديو; ضغط فيديو; حذف الصور المكررة; مساحة ممتلئة; منظف الجوال.
 
 ## Vietnamese (`vi`)
 
@@ -248,3 +251,20 @@ photo,swipe,delete,duplicate,gallery,camera,roll,reduce,size,resize,compressor,l
 ```
 
 Phrases this is built to match: photo cleaner; compress videos; video compressor; free up space; swipe photos; delete photos; duplicate photos; camera roll cleaner; gallery cleaner; reduce video size; resize video; screenshot cleaner.
+
+## German (`de-DE`)
+
+Theme: German, for Germany, Austria and Switzerland (they search German and English (U.K.)). The app is in German since 2026-12-14.
+
+| Field | Value | Length |
+|---|---|---|
+| Name | SimpleShrink: Speicher Cleaner | 30/30 |
+| Subtitle | Videos verkleinern, Platz frei | 30/30 |
+
+Keywords (99/100):
+
+```
+speicherplatz,voll,aufräumen,fotos,duplikate,löschen,komprimieren,bereinigen,handy,freigeben,bilder
+```
+
+Phrases this is built to match: speicher cleaner; video verkleinern; speicherplatz freigeben; speicher voll; fotos aufräumen; duplikate löschen; video komprimieren; handy cleaner.

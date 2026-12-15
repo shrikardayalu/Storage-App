@@ -66,7 +66,7 @@ struct FilesCleanupView: View {
             if report?.isEmpty == false { actionBar.tourTarget("action") }
         }
         .overlay {
-            if model.isChanging { WorkingOverlay(message: "Deleting files…") }
+            if model.isChanging { WorkingOverlay(message: L("Deleting files…")) }
         }
         .fileImporter(isPresented: $picking, allowedContentTypes: [.folder]) { result in
             switch result {
@@ -79,15 +79,15 @@ struct FilesCleanupView: View {
         }
         .featureTour(.files, enabled: !model.isChanging)
         .confirmationDialog(
-            "Delete \(countText) for good?",
+            L("Delete \(countText) for good?"),
             isPresented: $confirming,
             titleVisibility: .visible
         ) {
-            Button("Delete \(countText)", role: .destructive) {
+            Button(L("Delete \(countText)"), role: .destructive) {
                 Task { await deleteApproved() }
             }
         } message: {
-            Text("\(ByteFormatter.string(approvedBytes, precision: .twoDecimals)) from \u{201C}\(model.folderScan?.folderName ?? "this folder")\u{201D}. Files deleted here don't go to Recently Deleted and can't be recovered. Nothing outside this folder is touched.")
+            Text(L("\(ByteFormatter.string(approvedBytes, precision: .twoDecimals)) from \u{201C}\(model.folderScan?.folderName ?? L("this folder"))\u{201D}. Files deleted here don't go to Recently Deleted and can't be recovered. Nothing outside this folder is touched."))
         }
         .onChange(of: model.fileReport) { _, newReport in
             prune(to: newReport)
@@ -95,7 +95,7 @@ struct FilesCleanupView: View {
     }
 
     private var countText: String {
-        approved.count == 1 ? "1 File" : "\(approved.count) Files"
+        approved.count == 1 ? L("1 File") : L("\(approved.count) Files")
     }
 
     /// Drops choices for files that are gone, keeping the rest.
@@ -116,10 +116,10 @@ struct FilesCleanupView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("only the folder you pick")
+            Text(L("only the folder you pick"))
                 .font(.hand(20))
                 .foregroundStyle(Theme.accent)
-            Text("Clean up files")
+            Text(L("Clean up files"))
                 .font(.display(32))
                 .boiling()
                 .tracking(-1)
@@ -132,19 +132,19 @@ struct FilesCleanupView: View {
                         if let scan = model.folderScan {
                             Text(scan.folderName)
                                 .font(.headline)
-                            Text("\(scan.files.count == 1 ? "1 file" : "\(scan.files.count) files") · \(ByteFormatter.string(scan.totalBytes, precision: .twoDecimals))")
+                            Text("\(scan.files.count == 1 ? L("1 file") : L("\(scan.files.count) files")) · \(ByteFormatter.string(scan.totalBytes, precision: .twoDecimals))")
                                 .font(.caption.monospacedDigit())
                                 .foregroundStyle(.secondary)
                         } else {
-                            Text("This folder")
+                            Text(L("This folder"))
                                 .font(.headline)
-                            Text(model.isScanningFolder ? "Reading…" : "Couldn't read it. Pick it again.")
+                            Text(model.isScanningFolder ? L("Reading…") : L("Couldn't read it. Pick it again."))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
                     }
                     Spacer(minLength: 6)
-                    Button("Change") { picking = true }
+                    Button(L("Change")) { picking = true }
                         .font(.footnote.weight(.semibold))
                         .disabled(model.isChanging || model.isScanningFolder)
                 }
@@ -160,18 +160,18 @@ struct FilesCleanupView: View {
         if model.pickedFolder == nil {
             VStack(alignment: .leading, spacing: 14) {
                 IllustrationView(.stackLarge, size: 72)
-                Text("Pick a folder in Files, such as Downloads. SimpleShrink looks for big files, duplicate copies and old downloads in it, and can't see anything else.")
+                Text(L("Pick a folder in Files, such as Downloads. SimpleShrink looks for big files, duplicate copies and old downloads in it, and can't see anything else."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Pick a Folder") { picking = true }
+                Button(L("Pick a Folder")) { picking = true }
                     .buttonStyle(.sticker)
             }
             .card(padding: 18)
         } else if model.isScanningFolder && report == nil {
             VStack(spacing: 12) {
                 SketchSpinner(size: 28)
-                Text("Reading the folder…")
+                Text(L("Reading the folder…"))
                     .font(.hand(17))
                     .foregroundStyle(Theme.accent)
             }
@@ -179,12 +179,12 @@ struct FilesCleanupView: View {
         } else if let report, report.isEmpty {
             EmptyStateView(
                 illustration: .shieldCheck,
-                title: "Nothing to clean",
-                message: "No large files, duplicate copies or old downloads in this folder."
+                title: L("Nothing to clean"),
+                message: L("No large files, duplicate copies or old downloads in this folder.")
             )
         } else if let report {
             if !report.duplicates.isEmpty {
-                sectionTitle("Duplicate copies", detail: "tap the copy to keep")
+                sectionTitle(L("Duplicate copies"), detail: L("tap the copy to keep"))
                 ForEach(report.duplicates) { group in
                     DuplicateFilesCard(
                         group: group,
@@ -198,10 +198,10 @@ struct FilesCleanupView: View {
                 }
             }
             if !report.large.isEmpty {
-                fileSection("Large files", detail: "10 MB or more", files: report.large)
+                fileSection(L("Large files"), detail: L("10 MB or more"), files: report.large)
             }
             if !report.old.isEmpty {
-                fileSection("Old downloads", detail: "untouched for 6 months", files: report.old)
+                fileSection(L("Old downloads"), detail: L("untouched for 6 months"), files: report.old)
             }
         }
     }
@@ -238,11 +238,11 @@ struct FilesCleanupView: View {
             Button {
                 confirming = true
             } label: {
-                Text(approved.isEmpty ? "Tick files to delete" : "Delete \(countText)")
+                Text(approved.isEmpty ? L("Tick files to delete") : L("Delete \(countText)"))
             }
             .buttonStyle(.sticker)
             .disabled(approved.isEmpty || model.isChanging || model.isScanningFolder)
-            Text("Deleted for good. Kept copies stay.")
+            Text(L("Deleted for good. Kept copies stay."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -284,7 +284,7 @@ private struct FileRow: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(file.name), \(ByteFormatter.accessibilityString(file.bytes, precision: .twoDecimals))")
-        .accessibilityValue(isOn ? "Will be deleted" : "Kept")
+        .accessibilityValue(isOn ? L("Will be deleted") : L("Kept"))
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -304,7 +304,7 @@ private struct FileInfo: View {
                     .font(.subheadline.weight(.medium))
                     .lineLimit(1)
                     .truncationMode(.middle)
-                Text([file.subfolder, "used \(file.lastUsed.formatted(date: .abbreviated, time: .omitted))"].compactMap { $0 }.joined(separator: " · "))
+                Text([file.subfolder, L("used \(file.lastUsed.formatted(date: .abbreviated, time: .omitted))")].compactMap { $0 }.joined(separator: " · "))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -338,15 +338,15 @@ private struct DuplicateFilesCard: View {
                 Button(action: toggle) {
                     HStack(spacing: 10) {
                         InkCheck(isOn: isOn, size: 24)
-                        Text("\(group.files.count) identical copies")
+                        Text(L("\(group.files.count) identical copies"))
                             .font(.subheadline.weight(.semibold))
                     }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(group.files.count) identical copies of \(group.files[0].name)")
-                .accessibilityValue(isOn ? "Will be cleaned" : "Skipped")
+                .accessibilityLabel(L("\(group.files.count) identical copies of \(group.files[0].name)"))
+                .accessibilityValue(isOn ? L("Will be cleaned") : L("Skipped"))
                 .accessibilityAddTraits(.isButton)
                 Spacer(minLength: 6)
                 if isOn {
@@ -364,7 +364,7 @@ private struct DuplicateFilesCard: View {
                         FileInfo(file: file)
                             .opacity(isOn && !isKeeper ? 0.55 : 1)
                         Spacer(minLength: 6)
-                        Text(isOn ? (isKeeper ? "keep" : "delete") : " ")
+                        Text(isOn ? (isKeeper ? L("keep") : L("delete")) : " ")
                             .font(.hand(15))
                             .foregroundStyle(isKeeper ? Theme.accent : Theme.tomatoInk)
                     }
@@ -374,8 +374,8 @@ private struct DuplicateFilesCard: View {
                 .buttonStyle(.plain)
                 .disabled(!isOn)
                 .accessibilityLabel(file.id)
-                .accessibilityValue(isOn ? (isKeeper ? "Keep" : "Delete") : "Skipped")
-                .accessibilityHint("Keeps this copy and deletes the others")
+                .accessibilityValue(isOn ? (isKeeper ? L("Keep") : L("Delete")) : L("Skipped"))
+                .accessibilityHint(L("Keeps this copy and deletes the others"))
             }
         }
         .card(padding: 14)
@@ -391,13 +391,13 @@ private struct DeletedCard: View {
         HStack(spacing: 14) {
             IllustrationView(.shieldCheck, size: 50)
             VStack(alignment: .leading, spacing: 3) {
-                Text("Deleted \(receipt.deleted.count == 1 ? "1 file" : "\(receipt.deleted.count) files") · \(ByteFormatter.string(receipt.deletedBytes, precision: .twoDecimals))")
+                Text(L("Deleted \(receipt.deleted.count == 1 ? L("1 file") : L("\(receipt.deleted.count) files")) · \(ByteFormatter.string(receipt.deletedBytes, precision: .twoDecimals))"))
                     .font(.headline)
-                Text("checked: \(receipt.folderCountBefore) \u{2192} \(receipt.folderCountAfter) files, all gone")
+                Text(L("checked: \(receipt.folderCountBefore) \u{2192} \(receipt.folderCountAfter) files, all gone"))
                     .font(.hand(15))
                     .foregroundStyle(Theme.accent)
                 if let reclaim {
-                    Text("Free space went up \(ByteFormatter.string(reclaim.reclaimedBytes, precision: .twoDecimals)).")
+                    Text(L("Free space went up \(ByteFormatter.string(reclaim.reclaimedBytes, precision: .twoDecimals))."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

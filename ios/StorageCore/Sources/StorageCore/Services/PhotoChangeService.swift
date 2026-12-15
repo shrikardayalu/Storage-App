@@ -31,27 +31,31 @@ public enum PhotoChangeError: LocalizedError, Equatable, Sendable {
     public var errorDescription: String? {
         switch self {
         case .needsFullAccess:
-            "SimpleShrink needs full Photos access to make changes. You can allow it in Settings. Nothing was changed."
+            L("SimpleShrink needs full Photos access to make changes. You can allow it in Settings. Nothing was changed.")
         case .notEnoughSpace:
-            "There isn't enough free space to make the copies. Pick fewer items, or free some space another way first. Nothing was changed."
+            L("There isn't enough free space to make the copies. Pick fewer items, or free some space another way first. Nothing was changed.")
         case .unsafe(let check):
-            "\(check.problem ?? "The safety check failed.") Nothing was changed."
+            L("\(check.problem ?? L("The safety check failed.")) Nothing was changed.")
         case .notLivePhoto(let count):
-            "\(count == 1 ? "1 item isn't" : "\(count) items aren't") a Live Photo any more. Scan again. Nothing was changed."
+            count == 1
+                ? L("1 item isn't a Live Photo any more. Scan again. Nothing was changed.")
+                : L("\(count) items aren't a Live Photo any more. Scan again. Nothing was changed.")
         case .burstsChanged(let detail), .junkChanged(let detail):
-            "\(detail) Scan again. Nothing was changed."
+            L("\(detail) Scan again. Nothing was changed.")
         case .videoUnsupported(let detail):
-            "\(detail) Nothing was changed."
+            L("\(detail) Nothing was changed.")
         case .exportFailed(let detail):
-            "The smaller copy couldn't be made: \(detail) Nothing was changed."
+            L("The smaller copy couldn't be made: \(detail) Nothing was changed.")
         case .videoNotSmaller:
-            "This video is already about as small as it gets at this quality. Try \u{201C}Smaller file\u{201D} or trimming it. Nothing was changed."
+            L("This video is already about as small as it gets at this quality. Try \u{201C}Smaller file\u{201D} or trimming it. Nothing was changed.")
         case .notResavable(let count):
-            "\(count == 1 ? "1 item isn't" : "\(count) items aren't") a PNG screenshot any more. Scan again. Nothing was changed."
+            count == 1
+                ? L("1 item isn't a PNG screenshot any more. Scan again. Nothing was changed.")
+                : L("\(count) items aren't a PNG screenshot any more. Scan again. Nothing was changed.")
         case .screenshotsNotSmaller:
-            "These screenshots are already about as small as they get. Nothing was changed."
+            L("These screenshots are already about as small as they get. Nothing was changed.")
         case .cancelled:
-            "Nothing was changed."
+            L("Nothing was changed.")
         case .verificationFailed(let detail):
             detail
         }

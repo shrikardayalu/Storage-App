@@ -232,7 +232,7 @@ private struct TopBar: View {
     var body: some View {
         HStack(spacing: 12) {
             Button(action: onBack) {
-                Image(systemName: "chevron.left")
+                Image(systemName: "chevron.backward")
                     .font(.body.weight(.bold))
                     .foregroundStyle(Theme.ink)
                     .frame(width: 36, height: 36)
@@ -241,7 +241,7 @@ private struct TopBar: View {
             }
             .opacity(step.canGoBack ? 1 : 0)
             .disabled(!step.canGoBack)
-            .accessibilityLabel("Back")
+            .accessibilityLabel(L("Back"))
 
             PencilProgress(fraction: step.progress)
                 .frame(height: 14)
@@ -268,8 +268,8 @@ private struct PencilProgress: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("Step progress")
-        .accessibilityValue("\(Int(fraction * 100)) percent")
+        .accessibilityLabel(L("Step progress"))
+        .accessibilityValue(L("\(Int(fraction * 100)) percent"))
     }
 
     private struct PencilLine: Shape {
@@ -358,17 +358,17 @@ private struct HookPage: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             if let snapshot {
-                Text("\(ByteFormatter.string(snapshot.availableBytes, precision: .twoDecimals)) left of \(ByteFormatter.string(snapshot.advertisedCapacityBytes))")
+                Text(L("\(ByteFormatter.string(snapshot.availableBytes, precision: .twoDecimals)) left of \(ByteFormatter.string(snapshot.advertisedCapacityBytes))"))
                     .font(.hand(21))
                     .foregroundStyle(Theme.accent)
                     .handwritten(progress, start: 0.6, length: 0.25)
             }
-            Text("Find what's taking the space, and get it back without losing a single memory.")
+            Text(L("Find what's taking the space, and get it back without losing a single memory."))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .settlesIn(progress, start: 0.66, length: 0.18)
         } actions: {
-            Button("Let's get it back", action: onNext)
+            Button(L("Let's get it back"), action: onNext)
                 .buttonStyle(.sticker)
                 .inkedIn(progress, start: 0.7, length: 0.3, radius: 16, seed: 41)
         }
@@ -377,10 +377,10 @@ private struct HookPage: View {
     }
 
     private func headline(_ snapshot: StorageSnapshot?) -> String {
-        guard let snapshot else { return "Your iPhone,\nwith room to breathe." }
+        guard let snapshot else { return L("Your iPhone,\nwith room to breathe.") }
         let used = snapshot.usedFraction
         let percent = Int((used * 100).rounded())
-        return used >= 0.7 ? "Your iPhone is\n\(percent)% full." : "Let's keep your\niPhone roomy."
+        return used >= 0.7 ? L("Your iPhone is\n\(percent)% full.") : L("Let's keep your\niPhone roomy.")
     }
 }
 
@@ -404,12 +404,12 @@ private struct PainPage: View {
     }
 
     private static let alerts: [SystemAlert] = [
-        SystemAlert(id: 0, symbol: "gearshape.fill", title: "iPhone Storage Full",
-                    body: "You can manage your storage in Settings."),
-        SystemAlert(id: 1, symbol: "camera.fill", title: "Cannot Take Photo",
-                    body: "There is not enough available storage to take a photo."),
-        SystemAlert(id: 2, symbol: "arrow.down.circle.fill", title: "Unable to Download Update",
-                    body: "This update needs more storage than you have free."),
+        SystemAlert(id: 0, symbol: "gearshape.fill", title: L("iPhone Storage Full"),
+                    body: L("You can manage your storage in Settings.")),
+        SystemAlert(id: 1, symbol: "camera.fill", title: L("Cannot Take Photo"),
+                    body: L("There is not enough available storage to take a photo.")),
+        SystemAlert(id: 2, symbol: "arrow.down.circle.fill", title: L("Unable to Download Update"),
+                    body: L("This update needs more storage than you have free.")),
     ]
 
     var body: some View {
@@ -428,7 +428,7 @@ private struct PainPage: View {
             }
             .frame(maxWidth: .infinity, alignment: .top)
         } words: {
-            Text("Sound familiar?")
+            Text(L("Sound familiar?"))
                 .font(.display(40))
                 .boiling()
                 .accessibilityAddTraits(.isHeader)
@@ -440,27 +440,17 @@ private struct PainPage: View {
                     .handwritten(progress, start: 0.3, length: 0.4)
             }
         } actions: {
+            // Read before the button, since tapping it brings up the iOS prompt.
+            PhotoPrivacyNote(asksForAccess: model.photoAccess == .notDetermined)
+                .settlesIn(progress, start: 0.28, length: 0.25)
             // Drawn in once the last alert has landed.
-            Button("Make it stop", action: onNext)
+            Button(L("Make it stop"), action: onNext)
                 .buttonStyle(.sticker)
                 .inkedIn(progress, start: 0, length: 0.42, radius: 16, seed: 43)
-            Text(scanNote)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .settlesIn(progress, start: 0.28, length: 0.25)
         }
         .task { await play() }
         .task { await model.refreshPhotoAccess() }
         .sensoryFeedback(.impact(weight: .medium, intensity: 0.8), trigger: shown)
-    }
-
-    /// The Photos permission, explained before iOS asks for it.
-    private var scanNote: String {
-        let scan = "Next, a quick scan of your photos and videos. Nothing leaves your iPhone, and nothing is deleted unless you say so."
-        guard model.photoAccess == .notDetermined else { return scan }
-        return scan + " iOS will ask for Photos access: choose \u{201C}Allow Full Access\u{201D}."
     }
 
     private var runway: StorageRunway? {
@@ -468,10 +458,10 @@ private struct PainPage: View {
     }
 
     private func runwayText(_ runway: StorageRunway) -> String {
-        let photos = "about \(runway.photos.formatted()) more \(runway.photos == 1 ? "photo" : "photos")"
-        guard runway.videoMinutes > 0 else { return "You've got room for \(photos). That's it." }
-        let minutes = runway.videoMinutes == 1 ? "1 minute" : "\(runway.videoMinutes.formatted()) minutes"
-        return "You've got room for \(photos), or \(minutes) of 4K video."
+        let photos = runway.photos == 1 ? L("about 1 more photo") : L("about \(runway.photos) more photos")
+        guard runway.videoMinutes > 0 else { return L("You've got room for \(photos). That's it.") }
+        let minutes = runway.videoMinutes == 1 ? L("1 minute") : L("\(runway.videoMinutes.formatted()) minutes")
+        return L("You've got room for \(photos), or \(minutes) of 4K video.")
     }
 
     private func play() async {
@@ -487,6 +477,36 @@ private struct PainPage: View {
             return
         }
         withAnimation(.linear(duration: 1.4).motionSafe) { progress = 1 }
+    }
+}
+
+/// The Photos permission, explained before iOS asks for it: the photos stay
+/// on the phone, and the scan needs the whole library to work.
+private struct PhotoPrivacyNote: View {
+    let asksForAccess: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label {
+                Text(L("Your photos never leave your iPhone"))
+                    .font(.subheadline.weight(.bold))
+                    .fixedSize(horizontal: false, vertical: true)
+            } icon: {
+                Image(systemName: "lock.fill")
+                    .foregroundStyle(Theme.accent)
+            }
+            Text(L("The scan runs right here on your phone. Nothing is uploaded, and nothing is deleted unless you say so."))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if asksForAccess {
+                Text(L("When iOS asks, choose \u{201C}Allow Full Access\u{201D}. SimpleShrink needs your whole library to find duplicates and big videos, and to clean up the ones you approve."))
+                    .font(.footnote.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -567,24 +587,24 @@ private struct ScanPage: View {
             case .denied:
                 notice(
                     illustration: .lock,
-                    title: "Photos access is off",
-                    message: "SimpleShrink needs to see your photos to find space. You can turn access on in Settings.",
-                    primary: ("Open Settings", openSettings)
+                    title: L("Photos access is off"),
+                    message: L("SimpleShrink needs full Photos access to find space. Your photos never leave your iPhone. Turn on Full Access in Settings."),
+                    primary: (L("Open Settings"), openSettings)
                 )
             case .problem(let message):
-                notice(illustration: .emptyBox, title: "Couldn't scan yet", message: message, primary: ("Scan again", { run += 1 }))
+                notice(illustration: .emptyBox, title: L("Couldn't scan yet"), message: message, primary: (L("Scan again"), { run += 1 }))
             case .empty:
                 notice(
                     illustration: .emptyBox,
-                    title: "Nothing to scan yet",
-                    message: "SimpleShrink can't see any photos or videos yet. If you chose only some photos, pick more in Settings, then scan from Home.",
+                    title: L("Nothing to scan yet"),
+                    message: L("SimpleShrink can't see any photos or videos yet. If you chose only some photos, pick more in Settings, then scan from Home."),
                     primary: nil
                 )
             }
             Spacer(minLength: 12)
             if phase == .done {
                 // Draws itself in rather than fading; the transition would only fade it.
-                Button("Show me what to do") { onDone(found) }
+                Button(L("Show me what to do")) { onDone(found) }
                     .buttonStyle(.sticker)
                     .inksIn(duration: 0.7, radius: 16, seed: 45)
                     .transition(.identity)
@@ -613,20 +633,20 @@ private struct ScanPage: View {
                 .zIndex(1)
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Scan receipt")
+                    Text(L("Scan receipt"))
                         .font(.display(22))
                     Spacer()
                     Text(Date.now.formatted(date: .abbreviated, time: .omitted))
                         .font(.caption.monospaced())
                         .foregroundStyle(.secondary)
                 }
-                Text("YOUR PHOTO LIBRARY")
+                Text(L("YOUR PHOTO LIBRARY"))
                     .font(.caption.weight(.heavy).monospaced())
                     .tracking(1)
                     .foregroundStyle(.secondary)
                 DashedRule()
                 if phase == .reading {
-                    ReadingIndicator(text: "reading your library")
+                    ReadingIndicator(text: L("reading your library"))
                         .padding(.vertical, 18)
                 }
                 ForEach(Array(lines.prefix(shown))) { line in
@@ -637,7 +657,7 @@ private struct ScanPage: View {
                 }
                 if phase == .printing, model.isAnalyzing, shown >= lines.count {
                     VStack(alignment: .leading, spacing: 8) {
-                        ReadingIndicator(text: "looking for duplicates and blurry shots")
+                        ReadingIndicator(text: L("looking for duplicates and blurry shots"))
                         CelTimeline { frame in
                             SketchProgressBar(progress: model.analysisProgress, frame: frame)
                         }
@@ -648,7 +668,7 @@ private struct ScanPage: View {
             }
             .overlay(alignment: .topTrailing) {
                 if phase == .done {
-                    RubberStamp(top: "scan", main: "done", color: Theme.accent, angle: -8)
+                    RubberStamp(top: L("scan"), main: L("done"), color: Theme.accent, angle: -8)
                         .boilingShape(seed: 23)
                         .scaleEffect(0.8)
                         .offset(x: 8, y: 22)
@@ -679,7 +699,7 @@ private struct ScanPage: View {
                 Button(primary.0, action: primary.1)
                     .buttonStyle(.sticker)
             }
-            Button("Continue without a scan") { onDone(nil) }
+            Button(L("Continue without a scan")) { onDone(nil) }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Theme.accent)
         }
@@ -704,7 +724,7 @@ private struct ScanPage: View {
 
         guard model.photoAccess.canRead else { phase = .denied; return }
         if let error = model.scanError {
-            phase = .problem(error.errorDescription ?? "Something went wrong while scanning.")
+            phase = .problem(error.errorDescription ?? L("Something went wrong while scanning."))
             return
         }
         guard let scan = model.libraryScan, scan.total.count > 0 else { phase = .empty; return }
@@ -732,7 +752,7 @@ private struct ScanPage: View {
             try? await Task.sleep(for: .milliseconds(200))
         }
 
-        lines.append(Line(id: "total", title: "Total", detail: "\(scan.total.count)", bytes: scan.total.bytes, isTotal: true))
+        lines.append(Line(id: "total", title: L("Total"), detail: "\(scan.total.count)", bytes: scan.total.bytes, isTotal: true))
         try? await Task.sleep(for: .milliseconds(500))
         shown = lines.count
         printTick += 1
@@ -808,7 +828,7 @@ private struct BloatSummary: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("\(bloat.group.title) take \(bloat.percent)% of it.")
+            Text(L("\(bloat.group.title) take \(bloat.percent)% of it."))
                 .font(.display(26))
                 .boiling()
                 .fixedSize(horizontal: false, vertical: true)
@@ -851,11 +871,11 @@ private struct PicksPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Color.clear.frame(height: top)
-            Text("here's what would help most")
+            Text(L("here's what would help most"))
                 .font(.hand(20))
                 .foregroundStyle(Theme.accent)
                 .handwritten(progress, start: 0, length: 0.2)
-            Text("Which ones do you\nwant to try?")
+            Text(L("Which ones do you\nwant to try?"))
                 .font(.display(34))
                 .boiling()
                 .fixedSize(horizontal: false, vertical: true)
@@ -891,7 +911,7 @@ private struct PicksPage: View {
                 .font(.caption)
                 .foregroundStyle(.tertiary)
                 .padding(.bottom, 8)
-            Button("Continue", action: onNext)
+            Button(L("Continue"), action: onNext)
                 .buttonStyle(.sticker)
                 .disabled(picks.isEmpty)
                 .opacity(picks.isEmpty ? 0.5 : 1)
@@ -911,9 +931,8 @@ private struct PicksPage: View {
     }
 
     private var footer: String {
-        let source = "estimated from your scan."
-        guard pickedBytes > 0 else { return "Sizes " + source }
-        return "Up to \(ByteFormatter.string(pickedBytes, precision: .twoDecimals)) back, " + source
+        guard pickedBytes > 0 else { return L("Sizes estimated from your scan.") }
+        return L("Up to \(ByteFormatter.string(pickedBytes, precision: .twoDecimals)) back, estimated from your scan.")
     }
 
     /// Keeps the picks in the order they're shown.
@@ -940,14 +959,14 @@ private struct AcquisitionPage: View {
             Color.clear.frame(height: top)
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("one quick question (optional)")
+                    Text(L("one quick question (optional)"))
                         .font(.hand(20))
                         .foregroundStyle(Theme.accent)
-                    Text("How did you hear about us?")
+                    Text(L("How did you hear about us?"))
                         .font(.display(34))
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
-                    Text("Where did you first find SimpleShrink? Pick one.")
+                    Text(L("Where did you first find SimpleShrink? Pick one."))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     ForEach(AcquisitionSource.allCases) { option in
@@ -984,10 +1003,10 @@ private struct AcquisitionPage: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(source == option ? [.isSelected] : [])
                     }
-                    Text("If you share an answer, we send just your choice to TelemetryDeck to count how people find us. No name, device ID, photos or files. Skipping sends nothing.")
+                    Text(L("If you share an answer, we send just your choice to TelemetryDeck to count how people find us. No name, device ID, photos or files. Skipping sends nothing."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    Link("Privacy Policy", destination: PaywallConfig.privacyURL)
+                    Link(L("Privacy Policy"), destination: PaywallConfig.privacyURL)
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(Theme.accent)
                 }
@@ -995,10 +1014,10 @@ private struct AcquisitionPage: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             VStack(spacing: 6) {
-                Button("Share & get started", action: onNext)
+                Button(L("Share & get started"), action: onNext)
                     .buttonStyle(.sticker)
                     .disabled(source == nil)
-                Button("Skip for now", action: onSkip)
+                Button(L("Skip for now"), action: onSkip)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.accent)
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -1061,7 +1080,7 @@ private struct PickRow: View {
         .overlay(alignment: .topTrailing) {
             if isBest {
                 // A solid chip, so it reads over the card's edge in both themes.
-                Text("BEST BET")
+                Text(L("BEST BET"))
                     .font(.caption2.weight(.heavy))
                     .tracking(0.8)
                     .padding(.horizontal, 8)
@@ -1078,7 +1097,7 @@ private struct PickRow: View {
         .rotationEffect(.degrees(isOn ? tilt : 0))
         .animation(.spring(response: 0.32, dampingFraction: 0.55).motionSafe, value: isOn)
         .accessibilityElement(children: .combine)
-        .accessibilityHint(isBest ? "Frees the most space." : "")
+        .accessibilityHint(isBest ? L("Frees the most space.") : "")
         .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
     }
 }

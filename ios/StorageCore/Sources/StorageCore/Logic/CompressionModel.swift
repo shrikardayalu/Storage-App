@@ -10,17 +10,17 @@ public enum CompressionLevel: String, CaseIterable, Codable, Hashable, Sendable,
 
     public var title: String {
         switch self {
-        case .light: "Light"
-        case .balanced: "Balanced"
-        case .maximum: "Maximum"
+        case .light: L("Light")
+        case .balanced: L("Balanced")
+        case .maximum: L("Maximum")
         }
     }
 
     public var detail: String {
         switch self {
-        case .light: "Barely noticeable difference"
-        case .balanced: "Good quality, much smaller"
-        case .maximum: "Smallest files, visible softening"
+        case .light: L("Barely noticeable difference")
+        case .balanced: L("Good quality, much smaller")
+        case .maximum: L("Smallest files, visible softening")
         }
     }
 
@@ -47,19 +47,19 @@ public enum CompressionIneligibility: Hashable, Sendable {
     public var explanation: String {
         switch self {
         case .unsupportedFormat(let format):
-            "\(format.displayName) files are kept at full quality for editing, so they aren't compressed."
+            L("\(format.displayName) files are kept at full quality for editing, so they aren't compressed.")
         case .alreadyOptimized:
-            "Already compressed to this level or smaller."
+            L("Already compressed to this level or smaller.")
         case .tooSmall:
-            "Too small to benefit from compression."
+            L("Too small to benefit from compression.")
         }
     }
 
     public var shortLabel: String {
         switch self {
-        case .unsupportedFormat(let format): "\(format.displayName) not supported"
-        case .alreadyOptimized: "Already compressed"
-        case .tooSmall: "Too small"
+        case .unsupportedFormat(let format): L("\(format.displayName) not supported")
+        case .alreadyOptimized: L("Already compressed")
+        case .tooSmall: L("Too small")
         }
     }
 }

@@ -12,8 +12,8 @@ public enum VideoQuality: String, CaseIterable, Hashable, Sendable, Identifiable
 
     public var title: String {
         switch self {
-        case .sameQuality: "Same quality"
-        case .smaller: "Smaller file"
+        case .sameQuality: L("Same quality")
+        case .smaller: L("Smaller file")
         }
     }
 
@@ -22,13 +22,13 @@ public enum VideoQuality: String, CaseIterable, Hashable, Sendable, Identifiable
         let source = VideoShrink.resolutionName(longSide: max(width, height), shortSide: min(width, height))
         switch self {
         case .sameQuality:
-            return "Stays \(source). Looks the same, a more efficient file"
+            return L("Stays \(source). Looks the same, a more efficient file")
         case .smaller:
             let out = VideoShrink.outputSize(width: width, height: height, quality: self)
             let name = VideoShrink.resolutionName(longSide: max(out.width, out.height), shortSide: min(out.width, out.height))
             return name == source
-                ? "Stays \(source), lighter encode. Fine on a phone screen"
-                : "\(source) to \(name). Looks great on a phone, much smaller"
+                ? L("Stays \(source), lighter encode. Fine on a phone screen")
+                : L("\(source) to \(name). Looks great on a phone, much smaller")
         }
     }
 
@@ -109,13 +109,13 @@ public enum VideoShrink {
 
     /// Why a video is left alone; nil when it can be shrunk.
     public static func unsupportedReason(for item: MediaItem) -> String? {
-        guard item.category == .video else { return "Not a video." }
-        if item.format == .proRes { return "ProRes is kept at full quality for editing." }
-        if item.traits.contains(.slowMotion) { return "Slo-mo is left alone, so its slow part stays editable." }
-        if item.traits.contains(.cinematic) { return "Cinematic videos are left alone, so their focus stays editable." }
-        if item.traits.contains(.spatial) { return "Spatial videos are left alone, so they keep their depth." }
-        if (item.duration ?? 0) < VideoTrim.minimumLength { return "Too short to shrink." }
-        if item.currentBytes < minimumBytes { return "Already small." }
+        guard item.category == .video else { return L("Not a video.") }
+        if item.format == .proRes { return L("ProRes is kept at full quality for editing.") }
+        if item.traits.contains(.slowMotion) { return L("Slo-mo is left alone, so its slow part stays editable.") }
+        if item.traits.contains(.cinematic) { return L("Cinematic videos are left alone, so their focus stays editable.") }
+        if item.traits.contains(.spatial) { return L("Spatial videos are left alone, so they keep their depth.") }
+        if (item.duration ?? 0) < VideoTrim.minimumLength { return L("Too short to shrink.") }
+        if item.currentBytes < minimumBytes { return L("Already small.") }
         return nil
     }
 
@@ -180,17 +180,17 @@ public enum BatchVideoQuality: String, CaseIterable, Hashable, Sendable, Identif
 
     public var title: String {
         switch self {
-        case .smart: "Smart"
-        case .sameQuality: "Same quality"
-        case .smaller: "Smaller files"
+        case .smart: L("Smart")
+        case .sameQuality: L("Same quality")
+        case .smaller: L("Smaller files")
         }
     }
 
     public var detail: String {
         switch self {
-        case .smart: "Smaller files for screen recordings, saved clips and older 4K. Your camera videos keep their look."
-        case .sameQuality: "Every video keeps its resolution and look, in a more efficient file."
-        case .smaller: "Every video drops one size step. Still looks great on a phone, saves the most."
+        case .smart: L("Smaller files for screen recordings, saved clips and older 4K. Your camera videos keep their look.")
+        case .sameQuality: L("Every video keeps its resolution and look, in a more efficient file.")
+        case .smaller: L("Every video drops one size step. Still looks great on a phone, saves the most.")
         }
     }
 }
@@ -211,23 +211,23 @@ extension VideoShrink {
     public static func smartPick(for item: MediaItem, now: Date = Date()) -> SmartPick {
         let name = item.filename.uppercased()
         if name.hasPrefix("RPREPLAY") || name.contains("SCREEN RECORDING") {
-            return SmartPick(quality: .smaller, reason: "screen recording")
+            return SmartPick(quality: .smaller, reason: L("screen recording"))
         }
         if !(name.hasPrefix("IMG_") || name.hasPrefix("VID_")) {
-            return SmartPick(quality: .smaller, reason: "saved from an app")
+            return SmartPick(quality: .smaller, reason: L("saved from an app"))
         }
         if min(item.pixelWidth, item.pixelHeight) >= 2000, now.timeIntervalSince(item.creationDate) > older4KAge {
-            return SmartPick(quality: .smaller, reason: "older 4K, 1080p is plenty")
+            return SmartPick(quality: .smaller, reason: L("older 4K, 1080p is plenty"))
         }
-        return SmartPick(quality: .sameQuality, reason: "camera video, keeps its look")
+        return SmartPick(quality: .sameQuality, reason: L("camera video, keeps its look"))
     }
 
     /// The quality a batch setting gives one video.
     public static func pick(_ setting: BatchVideoQuality, for item: MediaItem, now: Date = Date()) -> SmartPick {
         switch setting {
         case .smart: smartPick(for: item, now: now)
-        case .sameQuality: SmartPick(quality: .sameQuality, reason: "keeps its look")
-        case .smaller: SmartPick(quality: .smaller, reason: "smaller file")
+        case .sameQuality: SmartPick(quality: .sameQuality, reason: L("keeps its look"))
+        case .smaller: SmartPick(quality: .smaller, reason: L("smaller file"))
         }
     }
 }

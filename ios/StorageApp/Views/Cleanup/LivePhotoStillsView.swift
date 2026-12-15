@@ -40,6 +40,14 @@ struct LivePhotoStillsView: View {
     /// True until every Live Photo has been looked at. The rest of the library can still be measuring.
     private var isChecking: Bool { !model.liveCheckFinished }
 
+    private func stayingNote(_ staying: Int) -> String {
+        switch staying {
+        case 0: L("A still does fine for these. Switch to Select at the top to choose yourself. Press and hold a photo to play it.")
+        case 1: L("A still does fine for these. 1 with people, pets, scenery or a favorite stays Live. Switch to Select at the top to choose yourself. Press and hold a photo to play it.")
+        default: L("A still does fine for these. \(staying) with people, pets, scenery or a favorite stay Live. Switch to Select at the top to choose yourself. Press and hold a photo to play it.")
+        }
+    }
+
     var body: some View {
         // Worked out once per redraw: a library can hold thousands of these.
         content(approved)
@@ -71,15 +79,15 @@ struct LivePhotoStillsView: View {
         .background(PaperBackground())
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .scopePicker($scope, label: "Which Live Photos to turn into stills", isShown: !livePhotos.isEmpty, isDisabled: model.isChanging)
+        .scopePicker($scope, label: L("Which Live Photos to turn into stills"), isShown: !livePhotos.isEmpty, isDisabled: model.isChanging)
         .safeAreaInset(edge: .bottom) { actionBar(approved).tourTarget("action") }
         .drawing($progress, duration: 3)
         .overlay {
-            if model.isChanging { WorkingOverlay(message: "Making stills…") }
+            if model.isChanging { WorkingOverlay(message: L("Making stills…")) }
         }
         .featureTour(.livePhotos, enabled: !model.isChanging)
         .confirmationDialog(
-            "Turn \(approved.count == 1 ? "1 Live Photo" : "\(approved.count) Live Photos") into stills?",
+            L("Turn \(approved.count == 1 ? L("1 Live Photo") : L("\(approved.count) Live Photos")) into stills?"),
             isPresented: $confirming,
             titleVisibility: .visible
         ) {
@@ -87,7 +95,7 @@ struct LivePhotoStillsView: View {
                 Task { await convert(Set(approved.map(\.id))) }
             }
         } message: {
-            Text("SimpleShrink saves a still copy of each photo first, with its date, location, favorite and albums. When iOS then asks to delete, it's only the old Live versions (photo plus video): your stills are already in your library. The Live versions wait in Recently Deleted for 30 days.")
+            Text(L("SimpleShrink saves a still copy of each photo first, with its date, location, favorite and albums. When iOS then asks to delete, it's only the old Live versions (photo plus video): your stills are already in your library. The Live versions wait in Recently Deleted for 30 days."))
         }
         .mediaPreview($preview)
         // Looks at each photo once, to tell which ones are worth keeping Live.
@@ -113,7 +121,7 @@ struct LivePhotoStillsView: View {
     }
 
     private static func buttonTitle(_ count: Int) -> String {
-        count == 1 ? "Make 1 Still" : "Make \(count) Stills"
+        count == 1 ? L("Make 1 Still") : L("Make \(count) Stills")
     }
 
     // MARK: Sections
@@ -126,17 +134,17 @@ struct LivePhotoStillsView: View {
 
     private func header(savedBytes: Int64) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("same photo, minus the video")
+            Text(L("same photo, minus the video"))
                 .font(.hand(20))
                 .foregroundStyle(Theme.accent)
                 .handwritten(progress, start: 0, length: 0.2)
-            Text("Live Photos → stills")
+            Text(L("Live Photos → stills"))
                 .font(.display(32))
                 .boiling()
                 .tracking(-1)
                 .accessibilityAddTraits(.isHeader)
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text("Saves about")
+                Text(L("Saves about"))
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.secondary)
                 SizeText(bytes: savedBytes, style: .title, unitStyle: .headline, precision: .twoDecimals)
@@ -149,15 +157,15 @@ struct LivePhotoStillsView: View {
 
     private var keeps: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Every still keeps")
+            Text(L("Every still keeps"))
                 .font(.headline)
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 10) {
-                SafetyLine(done: true, text: "Its date", progress: progress, start: 0.55)
-                SafetyLine(done: true, text: "Its location", progress: progress, start: 0.62)
-                SafetyLine(done: true, text: "Favorite", progress: progress, start: 0.69)
-                SafetyLine(done: true, text: "Its albums", progress: progress, start: 0.76)
+                SafetyLine(done: true, text: L("Its date"), progress: progress, start: 0.55)
+                SafetyLine(done: true, text: L("Its location"), progress: progress, start: 0.62)
+                SafetyLine(done: true, text: L("Favorite"), progress: progress, start: 0.69)
+                SafetyLine(done: true, text: L("Its albums"), progress: progress, start: 0.76)
             }
-            Text("The still copies are made before anything is deleted. So when iOS asks to delete photos, it's only the old Live versions; you'll see them in Recently Deleted. SimpleShrink checks each still afterwards and shows you the result.")
+            Text(L("The still copies are made before anything is deleted. So when iOS asks to delete photos, it's only the old Live versions; you'll see them in Recently Deleted. SimpleShrink checks each still afterwards and shows you the result."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -165,7 +173,7 @@ struct LivePhotoStillsView: View {
     }
 
     private var checking: some View {
-        LiveAnalysisLoader(caption: "Working out which Live Photos are worth keeping Live, on this iPhone. Nothing leaves it.")
+        LiveAnalysisLoader(caption: L("Working out which Live Photos are worth keeping Live, on this iPhone. Nothing leaves it."))
     }
 
     @ViewBuilder
@@ -177,15 +185,17 @@ struct LivePhotoStillsView: View {
         if livePhotos.isEmpty {
             EmptyStateView(
                 illustration: .photo,
-                title: "No Live Photos here",
-                message: "Nothing in your library is a Live Photo. Shots in a burst are left for the burst step."
+                title: L("No Live Photos here"),
+                message: L("Nothing in your library is a Live Photo. Shots in a burst are left for the burst step.")
             )
         } else if rows.isEmpty {
             if !isChecking {
                 EmptyStateView(
                     illustration: .shieldCheck,
-                    title: "Nothing to suggest",
-                    message: "Your \(livePhotos.count == 1 ? "Live Photo looks" : "\(livePhotos.count) Live Photos look") worth keeping Live. Switch to Select at the top to pick any yourself."
+                    title: L("Nothing to suggest"),
+                    message: livePhotos.count == 1
+                        ? L("Your Live Photo looks worth keeping Live. Switch to Select at the top to pick it yourself.")
+                        : L("Your \(livePhotos.count) Live Photos look worth keeping Live. Switch to Select at the top to pick any yourself.")
                 )
             }
         } else {
@@ -193,20 +203,20 @@ struct LivePhotoStillsView: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 HStack {
                     Text(scope == .all
-                         ? "\(suggested.count) \(suggested.count == 1 ? "Live Photo doesn't" : "Live Photos don't") need to be Live"
-                         : "\(livePhotos.count) Live \(livePhotos.count == 1 ? "Photo" : "Photos")")
+                         ? (suggested.count == 1 ? L("1 Live Photo doesn't need to be Live") : L("\(suggested.count) Live Photos don't need to be Live"))
+                         : (livePhotos.count == 1 ? L("1 Live Photo") : L("\(livePhotos.count) Live Photos")))
                         .font(.headline)
                     Spacer()
                     if scope == .select {
-                        Text("\(approvedCount) picked")
+                        Text(L("\(approvedCount) picked"))
                             .font(.hand(16))
                             .foregroundStyle(Theme.accent)
                     }
                 }
                 .padding(.bottom, 4)
                 Text(scope == .all
-                     ? "A still does fine for these. \(staying > 0 ? "\(staying) with people, pets, scenery or a favorite \(staying == 1 ? "stays" : "stay") Live. " : "")Switch to Select at the top to choose yourself. Press and hold a photo to play it."
-                     : "Tick the ones to turn into stills. Press and hold a photo to play it.")
+                     ? stayingNote(staying)
+                     : L("Tick the ones to turn into stills. Press and hold a photo to play it."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -214,10 +224,10 @@ struct LivePhotoStillsView: View {
                 if scope == .select {
                     HStack(spacing: 16) {
                         if !suggested.isEmpty {
-                            Button("Tick suggested") { chosen.formUnion(suggested.map(\.id)) }
+                            Button(L("Tick suggested")) { chosen.formUnion(suggested.map(\.id)) }
                         }
                         if !chosen.isEmpty {
-                            Button("Clear") { chosen = [] }
+                            Button(L("Clear")) { chosen = [] }
                         }
                     }
                     .font(.subheadline.weight(.semibold))
@@ -250,7 +260,7 @@ struct LivePhotoStillsView: View {
 
     private func blockedReason(_ item: MediaItem) -> String? {
         guard let check else { return nil }
-        if check.missing.contains(item.id) { return "not in your library any more" }
+        if check.missing.contains(item.id) { return L("not in your library any more") }
         return nil
     }
 
@@ -259,13 +269,13 @@ struct LivePhotoStillsView: View {
             Button {
                 confirming = true
             } label: {
-                Text(approved.isEmpty ? "Pick Live Photos" : Self.buttonTitle(approved.count))
+                Text(approved.isEmpty ? L("Pick Live Photos") : Self.buttonTitle(approved.count))
             }
             .buttonStyle(.sticker)
             .disabled(approved.isEmpty || check == nil || model.isChanging || (scope == .all && isChecking))
             Text(check == nil
-                 ? (error == nil ? "Checking your library…" : "Fix the problem above to continue.")
-                 : "Stills stay in your library. Old Live versions go to Recently Deleted.")
+                 ? (error == nil ? L("Checking your library…") : L("Fix the problem above to continue."))
+                 : L("Stills stay in your library. Old Live versions go to Recently Deleted."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -333,7 +343,7 @@ private struct LivePhotoRow: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     if let stays {
-                        Text(stays == .notChecked ? "not checked yet" : "better Live: \(stays.note)")
+                        Text(stays == .notChecked ? L("not checked yet") : L("better Live: \(stays.note)"))
                             .font(.hand(14))
                             .foregroundStyle(Theme.accent)
                             .lineLimit(1)
@@ -345,7 +355,7 @@ private struct LivePhotoRow: View {
                 Text("−\(ByteFormatter.string(item.livePhotoVideoBytes, precision: .twoDecimals))")
                     .font(.subheadline.weight(.bold).monospacedDigit())
                     .foregroundStyle(Theme.accent)
-                Text("video")
+                Text(L("video"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -353,7 +363,7 @@ private struct LivePhotoRow: View {
         .padding(.vertical, 8)
         .opacity(blockedReason == nil ? 1 : 0.6)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(item.filename), saves \(ByteFormatter.accessibilityString(item.livePhotoVideoBytes, precision: .twoDecimals))")
-        .accessibilityValue(blockedReason ?? (showsCheck ? (isOn ? "Picked" : "Not picked") : "Included"))
+        .accessibilityLabel(L("\(item.filename), saves \(ByteFormatter.accessibilityString(item.livePhotoVideoBytes, precision: .twoDecimals))"))
+        .accessibilityValue(blockedReason ?? (showsCheck ? (isOn ? L("Picked") : L("Not picked")) : L("Included")))
     }
 }

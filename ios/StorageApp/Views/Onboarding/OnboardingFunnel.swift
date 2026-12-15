@@ -115,12 +115,12 @@ struct Bloat: Equatable {
     /// Why that kind of thing is worth a look, in one line.
     var why: String {
         switch group {
-        case .videos: "Big videos are usually the fastest way to get space back."
-        case .livePhotos: "Every Live Photo hides a short video clip."
-        case .photos: "Copies and blurry shots add up quietly."
-        case .bursts: "Most of a burst is shots you'll never look at."
-        case .screenshots: "Old screenshots are usually safe to clear."
-        case .bigFormats: "4K and ProRes files are huge."
+        case .videos: L("Big videos are usually the fastest way to get space back.")
+        case .livePhotos: L("Every Live Photo hides a short video clip.")
+        case .photos: L("Copies and blurry shots add up quietly.")
+        case .bursts: L("Most of a burst is shots you'll never look at.")
+        case .screenshots: L("Old screenshots are usually safe to clear.")
+        case .bigFormats: L("4K and ProRes files are huge.")
         }
     }
 }

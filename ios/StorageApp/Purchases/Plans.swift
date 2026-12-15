@@ -1,4 +1,5 @@
 import Foundation
+import StorageCore
 
 /// Whether the paywall is live. While on, the Pro tools open the paywall.
 ///
@@ -68,9 +69,9 @@ enum Plan: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .weekly: "Weekly"
-        case .annual: "Annual"
-        case .lifetime: "Lifetime"
+        case .weekly: L("Weekly")
+        case .annual: L("Annual")
+        case .lifetime: L("Lifetime")
         }
     }
 
@@ -89,9 +90,9 @@ enum Plan: String, CaseIterable, Identifiable {
     /// "/week", "/year", or "once".
     var cadence: String {
         switch self {
-        case .weekly: "/week"
-        case .annual: "/year"
-        case .lifetime: "once"
+        case .weekly: L("/week")
+        case .annual: L("/year")
+        case .lifetime: L("once")
         }
     }
 
@@ -117,28 +118,29 @@ enum Plan: String, CaseIterable, Identifiable {
     }
 
     /// The App Store name for this plan, e.g. "Pro Annual".
-    var storeName: String { "Pro \(title)" }
+    var storeName: String { L("Pro \(title)") }
 
     /// What App Review asks a purchase screen to say (Guideline 3.1.2): the
     /// plan's name, its price and length, when payment is taken, and how
     /// auto-renewal works and is turned off. `price` is the formatted price.
     func disclosure(price: String) -> String {
         guard isSubscription else {
-            return "\(storeName): one payment of \(price), charged to your Apple ID when you confirm. No subscription, nothing renews."
+            return L("\(storeName): one payment of \(price), charged to your Apple ID when you confirm. No subscription, nothing renews.")
         }
-        let period = self == .weekly ? "week" : "year"
-        return "\(storeName): \(price) per \(period), charged to your Apple ID when you confirm. "
-            + "It renews automatically each \(period) unless you cancel at least 24 hours before the current period ends. "
-            + "Manage or cancel anytime in Settings > your name > Subscriptions."
+        let terms = self == .weekly
+            ? L("\(storeName): \(price) per week, charged to your Apple ID when you confirm. It renews automatically each week unless you cancel at least 24 hours before the current period ends. ")
+            : L("\(storeName): \(price) per year, charged to your Apple ID when you confirm. It renews automatically each year unless you cancel at least 24 hours before the current period ends. ")
+        return terms
+            + L("Manage or cancel anytime in Settings > your name > Subscriptions.")
     }
 
     /// The paywall's list. Matches the methods with `CleanupMethod.isPro`.
     static let proFeatures: [(symbol: String, text: String)] = [
-        ("film", "Shrink 4K videos without deleting them"),
-        ("scissors", "Trim long recordings to the good part"),
-        ("livephoto", "Keep Live Photos as stills, minus the hidden video"),
-        ("camera.viewfinder", "Re-save screenshots at a fraction of the size"),
-        ("square.on.square", "Clear duplicates, blurry shots and junk in bulk"),
-        ("wand.and.stars", "Clean up all your photos in one tap"),
+        ("film", L("Shrink 4K videos without deleting them")),
+        ("scissors", L("Trim long recordings to the good part")),
+        ("livephoto", L("Keep Live Photos as stills, minus the hidden video")),
+        ("camera.viewfinder", L("Re-save screenshots at a fraction of the size")),
+        ("square.on.square", L("Clear duplicates, blurry shots and junk in bulk")),
+        ("wand.and.stars", L("Clean up all your photos in one tap")),
     ]
 }

@@ -1,4 +1,5 @@
 import Foundation
+import StorageCore
 
 /// Stable reporting values; changing a label must not split historical totals.
 enum AcquisitionSource: String, CaseIterable, Identifiable {
@@ -21,20 +22,20 @@ enum AcquisitionSource: String, CaseIterable, Identifiable {
         case .tiktok: "TikTok"
         case .instagram: "Instagram"
         case .facebook: "Facebook"
-        case .redditForums: "Reddit or an online forum"
+        case .redditForums: L("Reddit or an online forum")
         case .website: "simpleshrink.com"
-        case .search: "Google or another search engine"
-        case .appStore: "App Store"
+        case .search: L("Google or another search engine")
+        case .appStore: L("App Store")
         case .youtube: "YouTube"
-        case .wordOfMouth: "A friend or family member"
-        case .article: "An article or newsletter"
-        case .other: "Somewhere else"
+        case .wordOfMouth: L("A friend or family member")
+        case .article: L("An article or newsletter")
+        case .other: L("Somewhere else")
         }
     }
 
     var detail: String? {
         switch self {
-        case .website: "Our website, blog or storage guides"
+        case .website: L("Our website, blog or storage guides")
         default: nil
         }
     }

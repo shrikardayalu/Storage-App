@@ -29,12 +29,15 @@ const STOREFRONTS = {
   'United Kingdom': ['en-GB'],
   'Canada': ['en-CA', 'fr-CA'],
   'Australia': ['en-AU', 'en-GB'],
+  'South Korea': ['ko', 'en-GB'],
+  'Saudi Arabia, UAE, Qatar, Kuwait': ['en-GB', 'ar-SA'],
+  'Germany, Austria': ['de-DE', 'en-GB'],
 };
 const LANGUAGE = {
   'en-US': 'English (U.S.)', 'es-MX': 'Spanish (Mexico)', 'fr-FR': 'French', 'pt-BR': 'Portuguese (Brazil)',
   'ru': 'Russian', 'ko': 'Korean', 'ar-SA': 'Arabic', 'vi': 'Vietnamese', 'zh-Hans': 'Chinese (Simplified)',
   'zh-Hant': 'Chinese (Traditional)', 'en-GB': 'English (U.K.)', 'en-CA': 'English (Canada)',
-  'fr-CA': 'French (Canada)', 'en-AU': 'English (Australia)',
+  'fr-CA': 'French (Canada)', 'en-AU': 'English (Australia)', 'de-DE': 'German',
 };
 // Words Apple adds for free or ignores, so they waste keyword characters.
 const FREE = new Set(['app', 'apps', 'free', 'the', 'a', 'an', 'and', 'for', 'of', 'to', 'in', 'on', 'with', 'my', 'your', 'utilities', 'utility']);

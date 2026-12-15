@@ -51,7 +51,7 @@ struct PhotoKitChanges: PhotoChangeService {
         }.value
         guard receipt.onlyApprovedRemoved else {
             throw PhotoChangeError.verificationFailed(
-                "The library changed in an unexpected way: it went from \(receipt.countBefore) to \(receipt.countAfter) items. Scan again to see what's there."
+                L("The library changed in an unexpected way: it went from \(receipt.countBefore) to \(receipt.countAfter) items. Scan again to see what's there.")
             )
         }
         return receipt
@@ -118,7 +118,7 @@ struct PhotoKitChanges: PhotoChangeService {
             ))
         }
         guard results.count == converting.count, after.originalsLeft.isEmpty else {
-            throw PhotoChangeError.verificationFailed("Some photos didn't convert. Scan again to see what's there.")
+            throw PhotoChangeError.verificationFailed(L("Some photos didn't convert. Scan again to see what's there."))
         }
         return results
     }
@@ -185,7 +185,7 @@ struct PhotoKitChanges: PhotoChangeService {
             ))
         }
         guard resaved.count == copies.count, after.originalsLeft.isEmpty else {
-            throw PhotoChangeError.verificationFailed("Some screenshots didn't re-save. Scan again to see what's there.")
+            throw PhotoChangeError.verificationFailed(L("Some screenshots didn't re-save. Scan again to see what's there."))
         }
         return ScreenshotResaveReceipt(resaved: resaved, skipped: skipped)
     }
@@ -213,7 +213,7 @@ struct PhotoKitChanges: PhotoChangeService {
         let receipt = BurstReceipt.audit(plan: plan, before: before, after: after, removedBytes: bytes)
         guard receipt.isExact else {
             throw PhotoChangeError.verificationFailed(
-                "The bursts didn't end up as picked: \(receipt.keptPick.count) of \(plan.keepers.count) have only your pick left. Scan again to see what's there."
+                L("The bursts didn't end up as picked: \(receipt.keptPick.count) of \(plan.keepers.count) have only your pick left. Scan again to see what's there.")
             )
         }
         return receipt
@@ -222,13 +222,13 @@ struct PhotoKitChanges: PhotoChangeService {
     func prepareVideo(_ id: MediaItem.ID, edit: VideoEdit) async throws -> PreparedVideo {
         let gate = try await Task.detached(priority: .userInitiated) { try Gate.open([id]) }.value
         guard let original = gate.approvedAssets.first, original.mediaType == .video else {
-            throw PhotoChangeError.videoUnsupported("That item isn't a video any more.")
+            throw PhotoChangeError.videoUnsupported(L("That item isn't a video any more."))
         }
         if original.mediaSubtypes.contains(.videoHighFrameRate) || original.mediaSubtypes.contains(.videoCinematic) {
-            throw PhotoChangeError.videoUnsupported("Slo-mo and Cinematic videos are left alone.")
+            throw PhotoChangeError.videoUnsupported(L("Slo-mo and Cinematic videos are left alone."))
         }
         if original.mediaSubtypes.contains(.spatialMedia) {
-            throw PhotoChangeError.videoUnsupported("Spatial videos are left alone.")
+            throw PhotoChangeError.videoUnsupported(L("Spatial videos are left alone."))
         }
         let originalBytes = Self.bytes(of: original)
         let copy = try await VideoExporter.export(try await Self.videoAsset(of: original), edit: edit)
@@ -245,7 +245,7 @@ struct PhotoKitChanges: PhotoChangeService {
     func replaceVideo(with prepared: PreparedVideo) async throws -> VideoReplacement {
         guard let result = try await replaceVideos(with: [prepared]).first else {
             throw PhotoChangeError.verificationFailed(
-                "The smaller copy didn't show up in your library. If the original is in Recently Deleted, recover it there."
+                L("The smaller copy didn't show up in your library. If the original is in Recently Deleted, recover it there.")
             )
         }
         return result
@@ -270,13 +270,13 @@ struct PhotoKitChanges: PhotoChangeService {
                   Self.version(of: original) == copy.sourceVersion else {
                 throw PhotoChangeError.videoUnsupported(
                     prepared.count == 1
-                        ? "The video changed since the smaller copy was made. Make it again."
-                        : "A video changed since the smaller copies were made. Make them again."
+                        ? L("The video changed since the smaller copy was made. Make it again.")
+                        : L("A video changed since the smaller copies were made. Make them again.")
                 )
             }
             guard FileManager.default.fileExists(atPath: copy.fileURL.path) else {
                 throw PhotoChangeError.videoUnsupported(
-                    prepared.count == 1 ? "The smaller copy is gone. Make it again." : "A smaller copy is gone. Make them again."
+                    prepared.count == 1 ? L("The smaller copy is gone. Make it again.") : L("A smaller copy is gone. Make them again.")
                 )
             }
             let name = PHAssetResource.assetResources(for: original).first { $0.type == .video }?.originalFilename ?? "Video.MOV"
@@ -308,7 +308,7 @@ struct PhotoKitChanges: PhotoChangeService {
         return try swaps.map { swap in
             guard let newID = created.value[swap.prepared.originalID], let copy = after.new[newID] else {
                 throw PhotoChangeError.verificationFailed(
-                    "A smaller copy didn't show up in your library. If its original is in Recently Deleted, recover it there."
+                    L("A smaller copy didn't show up in your library. If its original is in Recently Deleted, recover it there.")
                 )
             }
             let copyBytes = Self.bytes(of: copy)
@@ -456,7 +456,7 @@ struct PhotoKitChanges: PhotoChangeService {
     private static func stillFile(of asset: PHAsset) async throws -> Copy {
         let resources = PHAssetResource.assetResources(for: asset)
         guard let resource = stillResource(of: asset) else {
-            throw PhotoChangeError.verificationFailed("A Live Photo had no still image to keep. Nothing was changed.")
+            throw PhotoChangeError.verificationFailed(L("A Live Photo had no still image to keep. Nothing was changed."))
         }
         let name = resources.first { $0.type == .photo }?.originalFilename ?? resource.originalFilename
         let url = try copyURL(extension: (resource.originalFilename as NSString).pathExtension)
@@ -508,7 +508,7 @@ struct PhotoKitChanges: PhotoChangeService {
     private static func stillImage(of asset: PHAsset) async throws -> (original: PHAsset, data: Data, filename: String) {
         let resources = PHAssetResource.assetResources(for: asset)
         guard let resource = resources.first(where: { $0.type == .fullSizePhoto }) ?? resources.first(where: { $0.type == .photo }) else {
-            throw PhotoChangeError.verificationFailed("A photo couldn't be read. Nothing was changed.")
+            throw PhotoChangeError.verificationFailed(L("A photo couldn't be read. Nothing was changed."))
         }
         let original = resources.first { $0.type == .photo }?.originalFilename ?? resource.originalFilename
         let options = PHAssetResourceRequestOptions()
@@ -536,17 +536,17 @@ struct PhotoKitChanges: PhotoChangeService {
     private static func heicCopy(of png: Data) throws -> Data {
         guard let source = CGImageSourceCreateWithData(png as CFData, nil),
               let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
-            throw PhotoChangeError.verificationFailed("A screenshot couldn't be read. Nothing was changed.")
+            throw PhotoChangeError.verificationFailed(L("A screenshot couldn't be read. Nothing was changed."))
         }
         let output = NSMutableData()
         guard let destination = CGImageDestinationCreateWithData(output, UTType.heic.identifier as CFString, 1, nil) else {
-            throw PhotoChangeError.verificationFailed("This iPhone can't save HEIC images. Nothing was changed.")
+            throw PhotoChangeError.verificationFailed(L("This iPhone can't save HEIC images. Nothing was changed."))
         }
         var properties = (CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]) ?? [:]
         properties[kCGImageDestinationLossyCompressionQuality] = ScreenshotResave.quality
         CGImageDestinationAddImage(destination, image, properties as CFDictionary)
         guard CGImageDestinationFinalize(destination) else {
-            throw PhotoChangeError.verificationFailed("A screenshot couldn't be re-saved. Nothing was changed.")
+            throw PhotoChangeError.verificationFailed(L("A screenshot couldn't be re-saved. Nothing was changed."))
         }
         return output as Data
     }
@@ -581,7 +581,7 @@ struct PhotoKitChanges: PhotoChangeService {
                 if let video {
                     continuation.resume(returning: video)
                 } else {
-                    let detail = (info?[PHImageErrorKey] as? Error)?.localizedDescription ?? "Photos couldn't open the video."
+                    let detail = (info?[PHImageErrorKey] as? Error)?.localizedDescription ?? L("Photos couldn't open the video.")
                     continuation.resume(throwing: PhotoChangeError.exportFailed(detail))
                 }
             }

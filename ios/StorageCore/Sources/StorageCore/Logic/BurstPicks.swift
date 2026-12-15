@@ -51,17 +51,17 @@ public struct BurstPlan: Hashable, Sendable {
         expectedRemove: Set<MediaItem.ID>,
         members: [MediaItem.ID: String?]
     ) throws -> BurstPlan {
-        guard !keep.isEmpty else { throw PhotoChangeError.burstsChanged("No shots were picked to keep.") }
+        guard !keep.isEmpty else { throw PhotoChangeError.burstsChanged(L("No shots were picked to keep.")) }
         var keepers: [String: MediaItem.ID] = [:]
         for id in keep {
             guard let entry = members[id] else {
-                throw PhotoChangeError.burstsChanged("A shot you picked to keep is no longer in your library.")
+                throw PhotoChangeError.burstsChanged(L("A shot you picked to keep is no longer in your library."))
             }
             guard let burst = entry else {
-                throw PhotoChangeError.burstsChanged("A shot you picked to keep isn't part of a burst.")
+                throw PhotoChangeError.burstsChanged(L("A shot you picked to keep isn't part of a burst."))
             }
             guard keepers[burst] == nil else {
-                throw PhotoChangeError.burstsChanged("Two shots were picked to keep in the same burst.")
+                throw PhotoChangeError.burstsChanged(L("Two shots were picked to keep in the same burst."))
             }
             keepers[burst] = id
         }
@@ -69,9 +69,9 @@ public struct BurstPlan: Hashable, Sendable {
             burst.flatMap { keepers[$0] }.flatMap { $0 == id ? nil : id }
         })
         guard remove == expectedRemove else {
-            throw PhotoChangeError.burstsChanged("Those bursts changed since the scan.")
+            throw PhotoChangeError.burstsChanged(L("Those bursts changed since the scan."))
         }
-        guard !remove.isEmpty else { throw PhotoChangeError.burstsChanged("Those bursts have nothing left to remove.") }
+        guard !remove.isEmpty else { throw PhotoChangeError.burstsChanged(L("Those bursts have nothing left to remove.")) }
         return BurstPlan(keepers: keepers, remove: remove)
     }
 }

@@ -19,9 +19,9 @@ struct SettingsView: View {
                 HStack(spacing: 14) {
                     IllustrationView(.shieldCheck, size: 52)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Nothing changes without your OK")
+                        Text(L("Nothing changes without your OK"))
                             .font(.headline)
-                        Text("SimpleShrink reads your photo library and your free space. It changes only the items you approve on a review screen. Your photos, files and storage readings stay on your iPhone.")
+                        Text(L("SimpleShrink reads your photo library and your free space. It changes only the items you approve on a review screen. Your photos, files and storage readings stay on your iPhone."))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -31,9 +31,9 @@ struct SettingsView: View {
             }
 
             Section {
-                LabeledContent("Photos access", value: photoAccessText)
+                LabeledContent(L("Photos access"), value: photoAccessText)
                 if model.photoAccess == .limited {
-                    Button("Change Selected Photos") {
+                    Button(L("Change Selected Photos")) {
                         Task {
                             await LimitedPhotoPicker.present()
                             await model.scanLibrary()
@@ -42,36 +42,36 @@ struct SettingsView: View {
                 }
                 if model.photoAccess == .limited || model.photoAccess == .denied,
                    let url = URL(string: UIApplication.openSettingsURLString) {
-                    Button("Change Access in Settings") { openURL(url) }
+                    Button(L("Change Access in Settings")) { openURL(url) }
                 }
             } header: {
-                Text("Photos")
+                Text(L("Photos"))
             } footer: {
                 Text(photoFooter)
             }
 
             Section {
-                Picker("Appearance", selection: $appearanceRaw) {
+                Picker(L("Appearance"), selection: $appearanceRaw) {
                     ForEach(AppearanceSetting.allCases) { option in
                         Text(option.title).tag(option.rawValue)
                     }
                 }
                 .pickerStyle(.segmented)
-                .accessibilityLabel("Appearance")
+                .accessibilityLabel(L("Appearance"))
             } header: {
-                Text("Appearance")
+                Text(L("Appearance"))
             } footer: {
-                Text("System matches your iPhone. Light and Dark stay put whatever your iPhone is set to.")
+                Text(L("System matches your iPhone. Light and Dark stay put whatever your iPhone is set to."))
             }
 
             Section {
-                Toggle("Step-by-Step Guide", isOn: $showGuideSteps)
+                Toggle(L("Step-by-Step Guide"), isOn: $showGuideSteps)
             } header: {
-                Text("After a Cleanup")
+                Text(L("After a Cleanup"))
             } footer: {
                 Text(showGuideSteps
-                     ? "Walks you through emptying Recently Deleted one step at a time."
-                     : "Shows a one-page summary instead. The full steps are still one tap away.")
+                     ? L("Walks you through emptying Recently Deleted one step at a time.")
+                     : L("Shows a one-page summary instead. The full steps are still one tap away."))
             }
 
             if PaywallConfig.isEnabled {
@@ -81,27 +81,27 @@ struct SettingsView: View {
             #if DEBUG
             StorageHistoryDebugSection()
             Section {
-                Button("Show Onboarding Again") {
+                Button(L("Show Onboarding Again")) {
                     UserDefaults.standard.set(false, forKey: OnboardingAnswers.completedKey)
                 }
             } footer: {
-                Text("Debug builds only. Onboarding opens over the app straight away.")
+                Text(L("Debug builds only. Onboarding opens over the app straight away."))
             }
             #endif
 
-            Section("About") {
-                LabeledContent("Version", value: AppInfo.versionString)
-                Link("Support", destination: PaywallConfig.supportURL)
+            Section(L("About")) {
+                LabeledContent(L("Version"), value: AppInfo.versionString)
+                Link(L("Support"), destination: PaywallConfig.supportURL)
                 Link(destination: PaywallConfig.supportEmailURL) {
-                    LabeledContent("Email", value: PaywallConfig.supportEmail)
+                    LabeledContent(L("Email"), value: PaywallConfig.supportEmail)
                 }
-                Link("Privacy Policy", destination: PaywallConfig.privacyURL)
-                Link("Terms of Use", destination: PaywallConfig.termsURL)
+                Link(L("Privacy Policy"), destination: PaywallConfig.privacyURL)
+                Link(L("Terms of Use"), destination: PaywallConfig.termsURL)
             }
         }
         .scrollContentBackground(.hidden)
         .background(Theme.background)
-        .navigationTitle("Settings")
+        .navigationTitle(L("Settings"))
         .fullScreenCover(isPresented: $showingPaywall) {
             PaywallFlow()
         }
@@ -110,19 +110,19 @@ struct SettingsView: View {
 
     private var photoAccessText: String {
         switch model.photoAccess {
-        case .notDetermined: "Not asked yet"
-        case .granted: "Full"
-        case .limited: "Selected photos"
-        case .denied: "Not allowed"
+        case .notDetermined: L("Not asked yet")
+        case .granted: L("Full")
+        case .limited: L("Selected photos")
+        case .denied: L("Not allowed")
         }
     }
 
     private var photoFooter: String {
         switch model.photoAccess {
         case .limited:
-            "With selected-photos access, SimpleShrink sees only the photos you picked and can't make changes. Allow full access to clean up your whole library."
+            L("With selected-photos access, SimpleShrink sees only the photos you picked and can't make changes. Allow full access to clean up your whole library.")
         default:
-            "With full access, SimpleShrink scans your whole library. Nothing is changed until you approve it on a review screen."
+            L("With full access, SimpleShrink scans your whole library. Nothing is changed until you approve it on a review screen.")
         }
     }
 }
@@ -139,23 +139,23 @@ private struct ProSection: View {
     var body: some View {
         Section {
             if let plan = purchases.activePlan {
-                LabeledContent("Plan", value: plan.title)
+                LabeledContent(L("Plan"), value: plan.title)
                 // Also shown with Lifetime, so a subscription bought earlier can still be cancelled.
                 if purchases.hasActiveSubscription && !purchases.isSimulated {
-                    Button("Manage Subscription") { showingManage = true }
+                    Button(L("Manage Subscription")) { showingManage = true }
                 }
             } else {
-                Button("Upgrade to Pro") { showingPaywall = true }
+                Button(L("Upgrade to Pro")) { showingPaywall = true }
             }
             // Always here, so Lifetime can be bought after the one-time offer has gone.
             if purchases.activePlan != .lifetime {
                 Button {
                     showingLifetime = true
                 } label: {
-                    LabeledContent("Get Lifetime, Pay Once", value: purchases.displayPrice(.lifetime))
+                    LabeledContent(L("Get Lifetime, Pay Once"), value: purchases.displayPrice(.lifetime))
                 }
             }
-            Button("Restore Purchases") {
+            Button(L("Restore Purchases")) {
                 Task {
                     let outcome = await purchases.restore()
                     restoreMessage = outcome.message
@@ -164,11 +164,11 @@ private struct ProSection: View {
             .disabled(purchases.isPurchasing)
             #if DEBUG
             if purchases.isSimulated {
-                Button("Reset Simulated Purchase", role: .destructive) { purchases.resetSimulation() }
+                Button(L("Reset Simulated Purchase"), role: .destructive) { purchases.resetSimulation() }
             }
             #endif
         } header: {
-            Text("Pro")
+            Text(L("Pro"))
         } footer: {
             Text(footer)
         }
@@ -179,10 +179,10 @@ private struct ProSection: View {
                 .tint(Theme.accent)
         }
         .alert(
-            "Restore Purchases",
+            L("Restore Purchases"),
             isPresented: Binding(get: { restoreMessage != nil }, set: { if !$0 { restoreMessage = nil } })
         ) {
-            Button("OK", role: .cancel) {}
+            Button(L("OK"), role: .cancel) {}
         } message: {
             Text(restoreMessage ?? "")
         }
@@ -190,15 +190,15 @@ private struct ProSection: View {
 
     private var footer: String {
         if purchases.isSimulated {
-            return "This build can't reach the App Store, so purchases are simulated. Nothing is charged; resetting also brings back the one-time lifetime offer."
+            return L("This build can't reach the App Store, so purchases are simulated. Nothing is charged; resetting also brings back the one-time lifetime offer.")
         }
         if purchases.activePlan == .lifetime && purchases.hasActiveSubscription {
-            return "You have Lifetime, and a subscription that still renews. Cancel it in Manage Subscription so you aren't charged again. Pro stays on either way."
+            return L("You have Lifetime, and a subscription that still renews. Cancel it in Manage Subscription so you aren't charged again. Pro stays on either way.")
         }
 if purchases.activePlan == .lifetime {
-            return "You have Lifetime: one payment, nothing renews. Every Pro tool is unlocked for good, including future ones: video shrink and trim, Live Photos to stills, screenshot re-save, bulk duplicates and junk, and one-tap Photo Cleanup."
+            return L("You have Lifetime: one payment, nothing renews. Every Pro tool is unlocked for good, including future ones: video shrink and trim, Live Photos to stills, screenshot re-save, bulk duplicates and junk, and one-tap Photo Cleanup.")
         }
-        return "Subscriptions renew automatically until cancelled. Cancel anytime in Manage Subscription; Pro stays on until the end of the period you paid for. Lifetime is one payment and never renews."
+        return L("Subscriptions renew automatically until cancelled. Cancel anytime in Manage Subscription; Pro stays on until the end of the period you paid for. Lifetime is one payment and never renews.")
     }
 }
 
@@ -212,15 +212,15 @@ private struct StorageHistoryDebugSection: View {
         Section {
             let recent = Array(model.storageHistory.snapshots.suffix(20).reversed())
             if recent.isEmpty {
-                Text("No readings yet").foregroundStyle(.secondary)
+                Text(L("No readings yet")).foregroundStyle(.secondary)
             }
             ForEach(recent, id: \.date) { snapshot in
                 HStack {
                     Text(snapshot.date.formatted(date: .abbreviated, time: .standard))
                     Spacer()
                     VStack(alignment: .trailing, spacing: 1) {
-                        Text("\(ByteFormatter.string(snapshot.availableBytes, precision: .twoDecimals)) free")
-                        Text("purgeable ~\(ByteFormatter.string(snapshot.purgeableEstimateBytes, precision: .twoDecimals))")
+                        Text(L("\(ByteFormatter.string(snapshot.availableBytes, precision: .twoDecimals)) free"))
+                        Text(L("purgeable ~\(ByteFormatter.string(snapshot.purgeableEstimateBytes, precision: .twoDecimals))"))
                             .foregroundStyle(.secondary)
                     }
                     .monospacedDigit()
@@ -228,9 +228,9 @@ private struct StorageHistoryDebugSection: View {
                 .font(.caption)
             }
         } header: {
-            Text("Debug: Storage Readings")
+            Text(L("Debug: Storage Readings"))
         } footer: {
-            Text("\(model.storageHistory.snapshots.count) saved. A new reading is saved on each open, at most one per minute.")
+            Text(L("\(model.storageHistory.snapshots.count) saved. A new reading is saved on each open, at most one per minute."))
         }
     }
 }

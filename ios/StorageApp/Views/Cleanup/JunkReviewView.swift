@@ -18,9 +18,9 @@ private enum JunkSection: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .everything: "Everything"
-        case .duplicates: "Duplicates"
-        case .junk: "Junk"
+        case .everything: L("Everything")
+        case .duplicates: L("Duplicates")
+        case .junk: L("Junk")
         }
     }
 }
@@ -123,7 +123,7 @@ struct JunkReviewView: View {
             LazyVStack(alignment: .leading, spacing: 20, pinnedViews: [.sectionHeaders]) {
                 header
                 if model.isAnalyzing || report == nil {
-                    PhotoAnalysisLoader(caption: "Looking at each photo, on this iPhone. Nothing leaves it. The first look takes a while; after that it's quick.")
+                    PhotoAnalysisLoader(caption: L("Looking at each photo, on this iPhone. Nothing leaves it. The first look takes a while; after that it's quick."))
                 }
                 if let report, !report.isEmpty {
                     Section {
@@ -134,21 +134,21 @@ struct JunkReviewView: View {
                 } else if let report, report.isEmpty, !model.isAnalyzing {
                     EmptyStateView(
                         illustration: .shieldCheck,
-                        title: "Nothing to clean",
-                        message: "No duplicates, blurry or black shots, receipts, documents or old screenshots in your library."
+                        title: L("Nothing to clean"),
+                        message: L("No duplicates, blurry or black shots, receipts, documents or old screenshots in your library.")
                     )
                 }
                 if waiting > 0, let latest = model.junkReport {
                     Button {
                         show(latest)
                     } label: {
-                        Label(waiting == 1 ? "Show 1 more found" : "Show \(waiting) more found", systemImage: "arrow.down.circle")
+                        Label(waiting == 1 ? L("Show 1 more found") : L("Show \(waiting) more found"), systemImage: "arrow.down.circle")
                             .font(.subheadline.weight(.semibold))
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
                     .tint(Theme.accent)
-                    .accessibilityHint("Adds the newly found photos to the list. Your picks stay.")
+                    .accessibilityHint(L("Adds the newly found photos to the list. Your picks stay."))
                 }
                 if let error {
                     Text(error.localizedDescription)
@@ -163,25 +163,25 @@ struct JunkReviewView: View {
         .background(PaperBackground())
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .scopePicker($scope, label: "Which photos to remove", isShown: report?.isEmpty == false, isDisabled: model.isChanging)
+        .scopePicker($scope, label: L("Which photos to remove"), isShown: report?.isEmpty == false, isDisabled: model.isChanging)
         .safeAreaInset(edge: .bottom) {
             if report?.isEmpty == false { actionBar.tourTarget("action") }
         }
         .mediaPreview($preview)
         .overlay {
-            if model.isChanging { WorkingOverlay(message: "Removing what you picked…") }
+            if model.isChanging { WorkingOverlay(message: L("Removing what you picked…")) }
         }
         .featureTour(.duplicates, enabled: !model.isChanging)
         .confirmationDialog(
-            "Remove \(countText) from your library?",
+            L("Remove \(countText) from your library?"),
             isPresented: $confirming,
             titleVisibility: .visible
         ) {
-            Button("Remove \(countText)", role: .destructive) {
+            Button(L("Remove \(countText)"), role: .destructive) {
                 Task { await remove() }
             }
         } message: {
-            Text("\(ByteFormatter.string(removeBytes, precision: .twoDecimals)). The best copy of each duplicate stays. The rest go to Recently Deleted, where you can recover them for 30 days.")
+            Text(L("\(ByteFormatter.string(removeBytes, precision: .twoDecimals)). The best copy of each duplicate stays. The rest go to Recently Deleted, where you can recover them for 30 days."))
         }
         .task {
             offer(model.junkReport)
@@ -231,7 +231,7 @@ struct JunkReviewView: View {
     }
 
     private var countText: String {
-        removeIDs.count == 1 ? "1 Photo" : "\(removeIDs.count) Photos"
+        removeIDs.count == 1 ? L("1 Photo") : L("\(removeIDs.count) Photos")
     }
 
     /// Keeps the person's choices where they still apply to a new report.
@@ -247,17 +247,17 @@ struct JunkReviewView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("found, never removed without you")
+            Text(L("found, never removed without you"))
                 .font(.hand(20))
                 .foregroundStyle(Theme.accent)
-            Text("Duplicates and junk")
+            Text(L("Duplicates and junk"))
                 .font(.display(32))
                 .boiling()
                 .tracking(-1)
                 .accessibilityAddTraits(.isHeader)
             if report != nil {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text("Saves about")
+                    Text(L("Saves about"))
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(.secondary)
                     SizeText(bytes: removeBytes, style: .title, unitStyle: .headline, precision: .twoDecimals)
@@ -272,18 +272,18 @@ struct JunkReviewView: View {
     private func sectionSwitch(_ report: JunkReport) -> some View {
         let duplicateCount = report.duplicates.count
         let junkCount = report.findings.count
-        return Picker("Section", selection: $section) {
+        return Picker(L("Section"), selection: $section) {
             Text(duplicateCount + junkCount > 0
-                 ? "Everything · \(duplicateCount + junkCount)"
-                 : "Everything").tag(JunkSection.everything)
-            Text(duplicateCount > 0 ? "Duplicates · \(duplicateCount)" : "Duplicates").tag(JunkSection.duplicates)
-            Text(junkCount > 0 ? "Junk · \(junkCount)" : "Junk").tag(JunkSection.junk)
+                 ? L("Everything · \(duplicateCount + junkCount)")
+                 : L("Everything")).tag(JunkSection.everything)
+            Text(duplicateCount > 0 ? L("Duplicates · \(duplicateCount)") : L("Duplicates")).tag(JunkSection.duplicates)
+            Text(junkCount > 0 ? L("Junk · \(junkCount)") : L("Junk")).tag(JunkSection.junk)
         }
         .pickerStyle(.segmented)
         .padding(.vertical, 10)
         .padding(.horizontal, 4)
         .background(Theme.background)
-        .accessibilityLabel("Which findings to show")
+        .accessibilityLabel(L("Which findings to show"))
     }
 
     @ViewBuilder
@@ -294,12 +294,12 @@ struct JunkReviewView: View {
             .fixedSize(horizontal: false, vertical: true)
         if showsDuplicates {
             if report.duplicates.isEmpty {
-                Text("No duplicates in this library.")
+                Text(L("No duplicates in this library."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .padding(.top, 4)
             } else {
-                sectionTitle(JunkReason.duplicate.title, detail: "tap the copy to keep")
+                sectionTitle(JunkReason.duplicate.title, detail: L("tap the copy to keep"))
                 ForEach(report.duplicates) { group in
                     let keeper = keeper(of: group)
                     let pick: (MediaItem.ID) -> Void = { copy in
@@ -311,7 +311,7 @@ struct JunkReviewView: View {
                         keeper: keeper,
                         showsCheck: scope == .select,
                         isOn: isIncluded(group),
-                        blockedReason: isBlocked(group) ? "a copy is no longer in your library, so this is left alone" : nil,
+                        blockedReason: isBlocked(group) ? L("a copy is no longer in your library, so this is left alone") : nil,
                         pick: pick,
                         toggle: {
                             if pickedGroups.contains(group.id) { pickedGroups.remove(group.id) } else { pickedGroups.insert(group.id) }
@@ -319,7 +319,7 @@ struct JunkReviewView: View {
                         hold: { copy in
                             preview = MediaPreview(
                                 items: group.items, start: copy,
-                                title: group.isExact ? "\(group.items.count) copies" : "\(group.items.count) near-identical",
+                                title: group.isExact ? L("\(group.items.count) copies") : L("\(group.items.count) near-identical"),
                                 keeper: keeper, pick: pick
                             )
                         }
@@ -331,7 +331,7 @@ struct JunkReviewView: View {
             let junkReasons = JunkReason.allCases.filter { $0 != .duplicate }
             let anyJunk = junkReasons.contains { !report.findings(for: $0).isEmpty }
             if !anyJunk {
-                Text("No junk photos in this library.")
+                Text(L("No junk photos in this library."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .padding(.top, 4)
@@ -349,13 +349,13 @@ struct JunkReviewView: View {
     private var sectionHint: String {
         switch (section, scope) {
         case (.everything, .all):
-            "Everything suggested is included, and the best copy of each duplicate stays. Receipts and documents are left alone, in case you still need them. Switch to Select at the top to choose yourself. Press and hold a photo for a closer look."
+            L("Everything suggested is included, and the best copy of each duplicate stays. Receipts and documents are left alone, in case you still need them. Switch to Select at the top to choose yourself. Press and hold a photo for a closer look.")
         case (.duplicates, .all):
-            "Every duplicate group is included, and the best copy stays. Switch to Select at the top to choose groups yourself. Press and hold a photo for a closer look."
+            L("Every duplicate group is included, and the best copy stays. Switch to Select at the top to choose groups yourself. Press and hold a photo for a closer look.")
         case (.junk, .all):
-            "Blurry, black and old shots are included. Receipts and documents are left alone, in case you still need them. Switch to Select at the top to choose yourself. Press and hold a photo for a closer look."
+            L("Blurry, black and old shots are included. Receipts and documents are left alone, in case you still need them. Switch to Select at the top to choose yourself. Press and hold a photo for a closer look.")
         case (_, .select):
-            "Tick what to remove, and tap the copy to keep in each duplicate. Press and hold a photo for a closer look."
+            L("Tick what to remove, and tap the copy to keep in each duplicate. Press and hold a photo for a closer look.")
         }
     }
 
@@ -379,10 +379,10 @@ struct JunkReviewView: View {
         let leftAlone = scope == .all && !reason.startsSelected
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                sectionTitle(reason.title, detail: leftAlone ? "left alone, Select to pick" : Self.detail(reason))
+                sectionTitle(reason.title, detail: leftAlone ? L("left alone, Select to pick") : Self.detail(reason))
                 Spacer(minLength: 6)
                 if scope == .select {
-                    Button(allTicked ? "Untick all" : "Tick all") {
+                    Button(allTicked ? L("Untick all") : L("Tick all")) {
                         if allTicked { ticked.subtract(ids) } else { ticked.formUnion(ids.subtracting(blocked)) }
                     }
                     .font(.footnote.weight(.semibold))
@@ -414,12 +414,12 @@ struct JunkReviewView: View {
 
     private static func detail(_ reason: JunkReason) -> String {
         switch reason {
-        case .duplicate: "tap the copy to keep"
-        case .dark: "taken by accident"
-        case .blurry: "out of focus or shaken"
-        case .receipt: "keep any you still need"
-        case .document: "pages and notes"
-        case .oldScreenshot: "over a month old"
+        case .duplicate: L("tap the copy to keep")
+        case .dark: L("taken by accident")
+        case .blurry: L("out of focus or shaken")
+        case .receipt: L("keep any you still need")
+        case .document: L("pages and notes")
+        case .oldScreenshot: L("over a month old")
         }
     }
 
@@ -429,18 +429,18 @@ struct JunkReviewView: View {
                 confirming = true
             } label: {
                 Text(removeIDs.isEmpty
-                     ? (scope == .all ? "Nothing to Remove" : "Tick Photos to Remove")
-                     : "Remove \(countText)")
+                     ? (scope == .all ? L("Nothing to Remove") : L("Tick Photos to Remove"))
+                     : L("Remove \(countText)"))
             }
             .buttonStyle(.sticker)
             .disabled(removeIDs.isEmpty || check == nil || model.isChanging || model.isAnalyzing)
             Text(model.isAnalyzing
-                 ? "Still looking. You can remove what's here once it's finished."
+                 ? L("Still looking. You can remove what's here once it's finished.")
                  : (check == nil
-                    ? (error == nil ? "Checking your library…" : "Fix the problem above to continue.")
+                    ? (error == nil ? L("Checking your library…") : L("Fix the problem above to continue."))
                     : (section == .everything
-                       ? "Best copies stay. The rest go to Recently Deleted."
-                       : "Only what's in \(section.title.lowercased()) right now. Your other ticks stay for when you switch back.")))
+                       ? L("Best copies stay. The rest go to Recently Deleted.")
+                       : L("Only what's in \(section.title.midSentence) right now. Your other ticks stay for when you switch back."))))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -512,7 +512,7 @@ private struct DuplicateCard: View {
                                 .opacity(blockedReason == nil ? 1 : 0.3)
                         }
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(group.isExact ? "\(group.items.count) copies" : "\(group.items.count) near-identical")
+                            Text(group.isExact ? L("\(group.items.count) copies") : L("\(group.items.count) near-identical"))
                                 .font(.subheadline.weight(.semibold))
                             if let blockedReason {
                                 Text(blockedReason)
@@ -533,8 +533,8 @@ private struct DuplicateCard: View {
                 // All includes every group, so there's nothing to tick.
                 .allowsHitTesting(showsCheck)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(group.isExact ? "\(group.items.count) copies of a photo" : "\(group.items.count) near-identical photos")
-                .accessibilityValue(blockedReason ?? (active ? "Will be cleaned" : "Skipped"))
+                .accessibilityLabel(group.isExact ? L("\(group.items.count) copies of a photo") : L("\(group.items.count) near-identical photos"))
+                .accessibilityValue(blockedReason ?? (active ? L("Will be cleaned") : L("Skipped")))
                 .accessibilityAddTraits(.isButton)
                 Spacer(minLength: 6)
                 if active {
@@ -542,7 +542,7 @@ private struct DuplicateCard: View {
                         Text("\u{2212}\(ByteFormatter.string(group.savedBytes(keeping: keeper), precision: .twoDecimals))")
                             .font(.subheadline.weight(.bold).monospacedDigit())
                             .foregroundStyle(Theme.accent)
-                        Text("\(group.items.count - 1) to remove")
+                        Text(L("\(group.items.count - 1) to remove"))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
@@ -574,7 +574,7 @@ private struct DuplicateCard: View {
                             .padding(-5)
                     }
                 }
-            Text(active ? (isKeeper ? "keep" : "remove") : ByteFormatter.string(item.currentBytes))
+            Text(active ? (isKeeper ? L("keep") : L("remove")) : ByteFormatter.string(item.currentBytes))
                 .font(.hand(14))
                 .foregroundStyle(active ? (isKeeper ? Theme.accent : Theme.tomatoInk) : Color.secondary)
         }
@@ -584,9 +584,9 @@ private struct DuplicateCard: View {
         } hold: {
             hold(item.id)
         }
-        .accessibilityLabel("\(item.filename), \(item.pixelWidth) by \(item.pixelHeight)")
-        .accessibilityValue(active ? (isKeeper ? "Keep" : "Remove") : "Skipped")
-        .accessibilityHint("Keeps this copy and removes the others")
+        .accessibilityLabel(L("\(item.filename), \(item.pixelWidth) by \(item.pixelHeight)"))
+        .accessibilityValue(active ? (isKeeper ? L("Keep") : L("Remove")) : L("Skipped"))
+        .accessibilityHint(L("Keeps this copy and removes the others"))
     }
 }
 
@@ -608,14 +608,14 @@ private struct FindingTile: View {
                             .opacity(isBlocked ? 0.3 : 1)
                     }
                 }
-            Text(isBlocked ? "not in your library" : ByteFormatter.string(item.currentBytes))
+            Text(isBlocked ? L("not in your library") : ByteFormatter.string(item.currentBytes))
                 .font(.caption2.monospacedDigit())
                 .foregroundStyle(isBlocked ? Theme.tomatoInk : .secondary)
                 .lineLimit(1)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(item.filename)
-        .accessibilityValue(isBlocked ? "No longer in your library, left alone" : (isOn ? "Will be removed" : "Kept"))
+        .accessibilityValue(isBlocked ? L("No longer in your library, left alone") : (isOn ? L("Will be removed") : L("Kept")))
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }

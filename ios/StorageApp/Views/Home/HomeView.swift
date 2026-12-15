@@ -69,7 +69,7 @@ struct HomeView: View {
             // Testers had trouble finding the upgrade, so it sits at the top of Home too.
             if purchases.requiresPro {
                 Button { showingPaywall = true } label: {
-                    Label("Get Pro", systemImage: "sparkles")
+                    Label(L("Get Pro"), systemImage: "sparkles")
                         .font(.subheadline.weight(.bold))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
@@ -121,13 +121,13 @@ private struct StorageSummaryCard: View {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         SizeText(bytes: snapshot.availableBytes, style: .largeTitle, unitStyle: .title2, precision: .twoDecimals)
-                        Text("free")
+                        Text(L("free"))
                             .font(.title3.weight(.semibold))
                             .foregroundStyle(.secondary)
                     }
                     UsageBar(fraction: snapshot.usedFraction)
                     HStack {
-                        Text("\(ByteFormatter.string(snapshot.usedBytes, precision: .twoDecimals)) of \(ByteFormatter.string(snapshot.advertisedCapacityBytes)) used")
+                        Text(L("\(ByteFormatter.string(snapshot.usedBytes, precision: .twoDecimals)) of \(ByteFormatter.string(snapshot.advertisedCapacityBytes)) used"))
                             .monospacedDigit()
                         Spacer(minLength: 8)
                         TimelineView(.periodic(from: .now, by: 30)) { context in
@@ -140,7 +140,7 @@ private struct StorageSummaryCard: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(accessibilityText(snapshot))
             } else if model.storageReadFailed {
-                Text("Couldn't read this iPhone's storage.")
+                Text(L("Couldn't read this iPhone's storage."))
                     .font(.subheadline)
             } else {
                 SketchSpinner(size: 26)
@@ -155,13 +155,13 @@ private struct StorageSummaryCard: View {
                     HStack(spacing: 8) {
                         Image(systemName: "arrow.down.circle.fill")
                             .foregroundStyle(Theme.accent)
-                        Text("You've freed \(ByteFormatter.string(model.freed.total, precision: .twoDecimals))")
+                        Text(L("You've freed \(ByteFormatter.string(model.freed.total, precision: .twoDecimals))"))
                             .font(.subheadline.weight(.semibold))
                         Spacer(minLength: 8)
-                        Text("Results")
+                        Text(L("Results"))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
-                        Image(systemName: "chevron.right")
+                        Image(systemName: "chevron.forward")
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(.tertiary)
                     }
@@ -175,9 +175,7 @@ private struct StorageSummaryCard: View {
     }
 
     private func accessibilityText(_ snapshot: StorageSnapshot) -> String {
-        "iPhone storage, \(ByteFormatter.accessibilityString(snapshot.availableBytes, precision: .twoDecimals)) free, "
-            + "\(ByteFormatter.accessibilityString(snapshot.usedBytes, precision: .twoDecimals)) of "
-            + "\(ByteFormatter.accessibilityString(snapshot.advertisedCapacityBytes)) used. "
+        L("iPhone storage, \(ByteFormatter.accessibilityString(snapshot.availableBytes, precision: .twoDecimals)) free, \(ByteFormatter.accessibilityString(snapshot.usedBytes, precision: .twoDecimals)) of \(ByteFormatter.accessibilityString(snapshot.advertisedCapacityBytes)) used. ")
             + Self.updatedText(since: snapshot.date, now: Date())
     }
 
@@ -185,10 +183,10 @@ private struct StorageSummaryCard: View {
     static func updatedText(since date: Date, now: Date) -> String {
         let minutes = Int(now.timeIntervalSince(date) / 60)
         switch minutes {
-        case ..<1: return "Updated just now"
-        case ..<60: return "Updated \(minutes) min ago"
-        case ..<(24 * 60): return "Updated \(minutes / 60) hr ago"
-        default: return "Updated \(date.formatted(date: .abbreviated, time: .shortened))"
+        case ..<1: return L("Updated just now")
+        case ..<60: return L("Updated \(minutes) min ago")
+        case ..<(24 * 60): return L("Updated \(minutes / 60) hr ago")
+        default: return L("Updated \(date.formatted(date: .abbreviated, time: .shortened))")
         }
     }
 }
@@ -216,12 +214,12 @@ private struct StorageHealthCard: View {
                     Text(title(warning))
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("a restart sometimes gives some back")
+                    Text(L("a restart sometimes gives some back"))
                         .font(.hand(16))
                         .foregroundStyle(Theme.tomatoInk)
                 }
             }
-            Button("Show Me How") { model.isShowingRestartGuide = true }
+            Button(L("Show Me How")) { model.isShowingRestartGuide = true }
                 .buttonStyle(.soft)
         }
         .card(padding: 16)
@@ -232,18 +230,18 @@ private struct StorageHealthCard: View {
             HStack(spacing: 12) {
                 IllustrationView(.reset, size: 48)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Waiting for your restart")
+                    Text(L("Waiting for your restart"))
                         .font(.headline)
-                    Text("Open SimpleShrink again afterwards to see what came back.")
+                    Text(L("Open SimpleShrink again afterwards to see what came back."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
             HStack {
-                Button("Show Steps") { model.isShowingRestartGuide = true }
+                Button(L("Show Steps")) { model.isShowingRestartGuide = true }
                     .buttonStyle(.soft)
-                Button("Not Now") { model.cancelRestart() }
+                Button(L("Not Now")) { model.cancelRestart() }
                     .font(.subheadline.weight(.semibold))
                     .padding(.leading, 8)
             }
@@ -256,17 +254,17 @@ private struct StorageHealthCard: View {
             IllustrationView(result.gaveSpaceBack ? .piggy : .reset, size: 48)
             VStack(alignment: .leading, spacing: 4) {
                 if result.gaveSpaceBack {
-                    Text("You got back \(ByteFormatter.string(result.gainedBytes, precision: .twoDecimals)) from a restart")
+                    Text(L("You got back \(ByteFormatter.string(result.gainedBytes, precision: .twoDecimals)) from a restart"))
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("It's counted in your results.")
+                    Text(L("It's counted in your results."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 } else {
-                    Text("The restart didn't free much this time")
+                    Text(L("The restart didn't free much this time"))
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("That's normal when iOS has little to tidy up. The cleanups below are where the space is.")
+                    Text(L("That's normal when iOS has little to tidy up. The cleanups below are where the space is."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -278,7 +276,7 @@ private struct StorageHealthCard: View {
                     .font(.footnote.weight(.bold))
                     .frame(width: 32, height: 32)
             }
-            .accessibilityLabel("Dismiss")
+            .accessibilityLabel(L("Dismiss"))
         }
         .card(padding: 16)
     }
@@ -286,9 +284,9 @@ private struct StorageHealthCard: View {
     private func title(_ warning: StorageWarning) -> String {
         switch warning {
         case .low(let available):
-            "Only \(ByteFormatter.string(available, precision: .twoDecimals)) free"
+            L("Only \(ByteFormatter.string(available, precision: .twoDecimals)) free")
         case .shrinking(let lost, let days):
-            "Free space dropped \(ByteFormatter.string(lost, precision: .twoDecimals)) in \(days) days"
+            L("Free space dropped \(ByteFormatter.string(lost, precision: .twoDecimals)) in \(days) days")
         }
     }
 }
@@ -314,7 +312,7 @@ private struct UsageBar: View {
 
 /// A small label over the one card that says what to do next.
 private struct UpNextLabel: View {
-    var text = "Up next"
+    var text = L("Up next")
 
     var body: some View {
         Text(text.uppercased())
@@ -336,9 +334,9 @@ private struct ScanCard: View {
                 HStack(spacing: 14) {
                     IllustrationView(.photo, size: 52)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Find what's taking space")
+                        Text(L("Find what's taking space"))
                             .font(.headline)
-                        Text("Scans your photos and videos. Scanning only reads them.")
+                        Text(L("Scans your photos and videos. Scanning only reads them."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -350,7 +348,7 @@ private struct ScanCard: View {
                 Button {
                     Task { await model.scanLibrary() }
                 } label: {
-                    if model.isScanning { SketchSpinner(size: 22) } else { Text("Scan My Photos") }
+                    if model.isScanning { SketchSpinner(size: 22) } else { Text(L("Scan My Photos")) }
                 }
                 .buttonStyle(.sticker)
                 .disabled(model.isScanning)
@@ -370,16 +368,16 @@ private struct LimitedAccessCard: View {
             HStack(spacing: 14) {
                 IllustrationView(.lock, size: 48)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Cleanups need full Photos access")
+                    Text(L("Cleanups need full Photos access"))
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("You shared only some photos, so SimpleShrink can show them but can't make changes. Nothing is ever changed without your OK.")
+                    Text(L("You shared only some photos, so SimpleShrink can show them but can't make changes. Nothing is ever changed without your OK."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            Button("Allow Full Access in Settings") { PhotoAccessSettings.open(openURL) }
+            Button(L("Allow Full Access in Settings")) { PhotoAccessSettings.open(openURL) }
                 .buttonStyle(.soft)
         }
         .card(padding: 16)
@@ -401,28 +399,28 @@ private struct SpaceWaitingCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            UpNextLabel(text: "Finish your cleanup")
+            UpNextLabel(text: L("Finish your cleanup"))
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 14) {
                     IllustrationView(.trash, size: 52)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("\(ByteFormatter.string(bytes, precision: .twoDecimals)) waiting in Recently Deleted")
+                        Text(L("\(ByteFormatter.string(bytes, precision: .twoDecimals)) waiting in Recently Deleted"))
                             .font(.headline)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text("Empty it in Photos to get the space back. It takes about ten seconds.")
+                        Text(L("Empty it in Photos to get the space back. It takes about ten seconds."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 0)
                 }
-                Button("Show Me How") { model.reopenGuide() }
+                Button(L("Show Me How")) { model.reopenGuide() }
                     .buttonStyle(.sticker)
-                Text("Already emptied it? With iCloud Photos set to Optimize iPhone Storage, part of this was only in iCloud, so less comes back to this iPhone.")
+                Text(L("Already emptied it? With iCloud Photos set to Optimize iPhone Storage, part of this was only in iCloud, so less comes back to this iPhone."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Hide This Reminder") { withAnimation(.snappy.motionSafe) { model.dismissSpaceWaiting() } }
+                Button(L("Hide This Reminder")) { withAnimation(.snappy.motionSafe) { model.dismissSpaceWaiting() } }
                     .font(.footnote.weight(.semibold))
                     .frame(minHeight: 32)
             }
@@ -440,7 +438,7 @@ private struct BestNextCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            UpNextLabel(text: "Best next step")
+            UpNextLabel(text: L("Best next step"))
             MethodLink(method: method, onPaywall: onPaywall) {
                 HStack(spacing: 14) {
                     IllustrationView(method.illustration, size: 52)
@@ -461,7 +459,7 @@ private struct BestNextCard: View {
                             .monospacedDigit()
                             .foregroundStyle(Theme.accent)
                     }
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tertiary)
                 }
@@ -489,11 +487,11 @@ private struct MethodLink<Label: View>: View {
             // Said here, before the paywall and before any review.
             Button { needsFullAccess = true } label: { label }
                 .buttonStyle(.plain)
-                .alert("Allow full Photos access first", isPresented: $needsFullAccess) {
-                    Button("Open Settings") { PhotoAccessSettings.open(openURL) }
-                    Button("Not Now", role: .cancel) {}
+                .alert(L("Allow full Photos access first"), isPresented: $needsFullAccess) {
+                    Button(L("Open Settings")) { PhotoAccessSettings.open(openURL) }
+                    Button(L("Not Now"), role: .cancel) {}
                 } message: {
-                    Text("You shared only some photos, so SimpleShrink can't make changes yet. In Settings, set Photos to Full Access. Nothing is changed without your OK.")
+                    Text(L("You shared only some photos, so SimpleShrink can't make changes yet. In Settings, set Photos to Full Access. Nothing is changed without your OK."))
                 }
         } else if method.isPro && purchases.requiresPro {
             Button(action: onPaywall) { label }
@@ -538,10 +536,10 @@ private struct PlanCard: View {
             UpNextLabel()
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Your plan")
+                    Text(L("Your plan"))
                         .font(.title3.weight(.semibold))
                         .accessibilityAddTraits(.isHeader)
-                    Text(next == nil && rows.allSatisfy(isDone) ? "all done, nice" : "from your picks")
+                    Text(next == nil && rows.allSatisfy(isDone) ? L("all done, nice") : L("from your picks"))
                         .font(.hand(16))
                         .foregroundStyle(Theme.accent)
                 }
@@ -614,7 +612,7 @@ private struct PlanRow: View {
                     .foregroundStyle(isLocked ? Theme.ink : Theme.accent)
             }
             if !isDone {
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
@@ -628,8 +626,8 @@ private struct PlanRow: View {
     }
 
     private var status: String {
-        if isDone { return "done" }
-        if isNext { return "start here" }
+        if isDone { return L("done") }
+        if isNext { return L("start here") }
         return method.pitch
     }
 }
@@ -646,7 +644,7 @@ private struct PhotoToolsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                SectionTitle(text: "Photos & videos")
+                SectionTitle(text: L("Photos & videos"))
                 Spacer(minLength: 8)
                 Button {
                     Task { await model.scanLibrary() }
@@ -654,7 +652,7 @@ private struct PhotoToolsSection: View {
                     if model.isScanning {
                         SketchSpinner(size: 16)
                     } else {
-                        Label("Scan Again", systemImage: "arrow.clockwise")
+                        Label(L("Scan Again"), systemImage: "arrow.clockwise")
                             .font(.footnote.weight(.semibold))
                     }
                 }
@@ -671,14 +669,14 @@ private struct PhotoToolsSection: View {
                     Button { model.showLibrary(group: nil) } label: {
                         ListRow(
                             illustration: .photo,
-                            title: "Your library",
-                            subtitle: "\(scan.total.count.formatted()) items · \(ScanSource.title(for: model.photoAccess))",
+                            title: L("Your library"),
+                            subtitle: L("\(scan.total.count.formatted()) items · \(ScanSource.title(for: model.photoAccess))"),
                             trailing: ByteFormatter.string(scan.total.bytes, precision: .twoDecimals),
                             trailingIsSaving: false
                         )
                     }
                     .buttonStyle(.plain)
-                    .accessibilityHint("Shows every item in the Library, biggest first.")
+                    .accessibilityHint(L("Shows every item in the Library, biggest first."))
                 }
                 ForEach(methods) { method in
                     ListDivider()
@@ -697,8 +695,8 @@ private struct PhotoToolsSection: View {
                     model.isSelecting = true
                     model.showLibrary(group: nil)
                 } label: {
-                    ListRow(illustration: .trash, title: "Pick what to delete",
-                            subtitle: "Review it on a receipt before anything goes", trailing: nil)
+                    ListRow(illustration: .trash, title: L("Pick what to delete"),
+                            subtitle: L("Review it on a receipt before anything goes"), trailing: nil)
                 }
                 .buttonStyle(.plain)
             }
@@ -734,29 +732,29 @@ private struct PhotoToolsSection: View {
         switch method {
         case .livePhotos:
             let count = (model.suggestedLivePhotos ?? model.convertibleLivePhotos).count
-            return "\(count) Live \(count == 1 ? "Photo" : "Photos"), keep the still"
+            return count == 1 ? L("1 Live Photo, keep the still") : L("\(count) Live Photos, keep the still")
         case .screenshots:
             let count = model.resavableScreenshots.count
-            return "\(count) \(count == 1 ? "screenshot" : "screenshots"), same look, far smaller"
+            return count == 1 ? L("1 screenshot, same look, far smaller") : L("\(count) screenshots, same look, far smaller")
         case .shrinkVideos:
             let count = model.shrinkableVideos.count
-            return "\(count) \(count == 1 ? "video" : "videos"), compress or trim"
+            return count == 1 ? L("1 video, compress or trim") : L("\(count) videos, compress or trim")
         case .bursts:
             let count = model.bursts.count
-            return "\(count) \(count == 1 ? "burst" : "bursts"), keep the best shot"
+            return count == 1 ? L("1 burst, keep the best shot") : L("\(count) bursts, keep the best shot")
         case .duplicates:
-            guard let report = model.junkReport else { return "Copies, blurry shots, old screenshots" }
-            if report.isEmpty { return "Nothing found right now" }
-            return "\(report.suggestedCount) \(report.suggestedCount == 1 ? "photo" : "photos") to review, best copies kept"
+            guard let report = model.junkReport else { return L("Copies, blurry shots, old screenshots") }
+            if report.isEmpty { return L("Nothing found right now") }
+            return report.suggestedCount == 1 ? L("1 photo to review, best copies kept") : L("\(report.suggestedCount) photos to review, best copies kept")
         case .photoCleanup:
             guard let plan = model.photoCleanupPlan else { return method.pitch }
-            if plan.isEmpty { return "Nothing to clean right now" }
-            return "\(plan.stillCount + plan.remove.count) photos in one tap, best copies kept"
+            if plan.isEmpty { return L("Nothing to clean right now") }
+            return L("\(plan.stillCount + plan.remove.count) photos in one tap, best copies kept")
         case .swipe:
             guard let candidates = model.swipeCandidates else { return method.pitch }
             let count = candidates.count
-            if count == 0 { return "Nothing to swipe right now" }
-            return "\(count) likely \(count == 1 ? "delete" : "deletes"), one at a time"
+            if count == 0 { return L("Nothing to swipe right now") }
+            return count == 1 ? L("1 likely delete, one at a time") : L("\(count) likely deletes, one at a time")
         case .chatAttachments:
             return method.pitch
         }
@@ -774,12 +772,12 @@ private struct MoreSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: "Files & other apps")
+            SectionTitle(text: L("Files & other apps"))
             GroupedList {
                 NavigationLink {
                     FilesCleanupView()
                 } label: {
-                    ListRow(illustration: .stackLarge, title: "Clean up a folder", subtitle: filesSubtitle, trailing: nil)
+                    ListRow(illustration: .stackLarge, title: L("Clean up a folder"), subtitle: filesSubtitle, trailing: nil)
                 }
                 .buttonStyle(.plain)
                 ForEach(OtherAppGuide.allCases) { guide in
@@ -794,8 +792,8 @@ private struct MoreSection: View {
     }
 
     private var filesSubtitle: String {
-        guard let scan = model.folderScan else { return "Big files, copies and old downloads" }
-        return "\(scan.folderName): \(scan.files.count == 1 ? "1 file" : "\(scan.files.count) files"), \(ByteFormatter.string(scan.totalBytes, precision: .twoDecimals))"
+        guard let scan = model.folderScan else { return L("Big files, copies and old downloads") }
+        return "\(scan.folderName): \(scan.files.count == 1 ? L("1 file") : L("\(scan.files.count) files")), \(ByteFormatter.string(scan.totalBytes, precision: .twoDecimals))"
     }
 }
 
@@ -858,7 +856,7 @@ private struct ListRow: View {
                     .monospacedDigit()
                     .foregroundStyle(trailingIsSaving ? Theme.accent : Color.secondary)
             }
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.tertiary)
         }
@@ -878,7 +876,7 @@ private struct SafetyFootnote: View {
             Image(systemName: "lock.shield")
                 .foregroundStyle(Theme.accent)
                 .accessibilityHidden(true)
-            Text("SimpleShrink reads your photos, your free space and a folder you pick. Nothing changes without your OK. Your photos, files and storage readings stay on your iPhone.")
+            Text(L("SimpleShrink reads your photos, your free space and a folder you pick. Nothing changes without your OK. Your photos, files and storage readings stay on your iPhone."))
                 .fixedSize(horizontal: false, vertical: true)
         }
         .font(.caption)

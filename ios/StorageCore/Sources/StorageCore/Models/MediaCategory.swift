@@ -11,17 +11,17 @@ public enum MediaCategory: String, CaseIterable, Codable, Hashable, Sendable, Id
 
     public var title: String {
         switch self {
-        case .photo: "Photos"
-        case .video: "Videos"
-        case .screenshot: "Screenshots"
+        case .photo: L("Photos")
+        case .video: L("Videos")
+        case .screenshot: L("Screenshots")
         }
     }
 
     public var singularTitle: String {
         switch self {
-        case .photo: "Photo"
-        case .video: "Video"
-        case .screenshot: "Screenshot"
+        case .photo: L("Photo")
+        case .video: L("Video")
+        case .screenshot: L("Screenshot")
         }
     }
 }

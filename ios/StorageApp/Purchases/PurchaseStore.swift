@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import StoreKit
+import StorageCore
 
 /// Who has Pro, backed by StoreKit 2.
 ///
@@ -34,13 +35,13 @@ final class PurchaseStore {
         var message: String? {
             switch self {
             case .restored:
-                "Pro is active on this iPhone."
+                L("Pro is active on this iPhone.")
             case .noPurchases:
-                "No active Pro purchase was found. Use the Apple Account that made the purchase. Expired subscriptions don't restore Pro."
+                L("No active Pro purchase was found. Use the Apple Account that made the purchase. Expired subscriptions don't restore Pro.")
             case .cancelled:
                 nil
             case .failed(let reason):
-                "Couldn't restore purchases. \(reason) Please try again."
+                L("Couldn't restore purchases. \(reason) Please try again.")
             }
         }
     }
@@ -175,18 +176,18 @@ final class PurchaseStore {
         if products.isEmpty { await loadProducts() }
         guard let product = products[plan] else {
             if allowsSimulation { return await simulatePurchase(plan) }
-            return .failed("The App Store isn't available right now. Please try again in a moment.")
+            return .failed(L("The App Store isn't available right now. Please try again in a moment."))
         }
 
         do {
             switch try await product.purchase() {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
-                    return .failed("The App Store couldn't verify this purchase. Try Restore Purchases.")
+                    return .failed(L("The App Store couldn't verify this purchase. Try Restore Purchases."))
                 }
                 await transaction.finish()
                 await refreshEntitlements()
-                return isPro ? .purchased : .failed("The purchase went through but Pro isn't active yet. Try Restore Purchases.")
+                return isPro ? .purchased : .failed(L("The purchase went through but Pro isn't active yet. Try Restore Purchases."))
             case .pending:
                 return .pending
             case .userCancelled:

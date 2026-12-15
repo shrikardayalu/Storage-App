@@ -1,4 +1,5 @@
 import SwiftUI
+import StorageCore
 
 /// Drawings for the other-app guides, built from two pieces: a home screen
 /// with one app circled, and a phone showing a Settings-style list with one
@@ -113,7 +114,7 @@ enum OtherAppScenes {
                 textX = 96
                 let button = CGRect(x: 168, y: top + 3, width: 36, height: rowHeight - 6)
                 marks.append(.fill(Sketch.box(button, radius: 4, wobble: 0.4, seed: rowSeed), start + 0.08, color: Theme.tomato))
-                marks.append(.label("Delete", at: CGPoint(x: button.midX, y: mid), start + 0.1, size: 8.5, color: .white))
+                marks.append(.label(L("Delete"), at: CGPoint(x: button.midX, y: mid), start + 0.1, size: 8.5, color: .white))
                 marks.append(.stroke(Sketch.arrow(from: CGPoint(x: 160, y: mid + 18), to: CGPoint(x: 118, y: mid + 18), bend: 4, seed: rowSeed + 3), start + 0.14, 0.06, color: Theme.ink.opacity(0.6), width: 1.6))
             }
             marks.append(leftLabel(row.text, x: textX, y: mid, size: size, start: start, color: textColor))

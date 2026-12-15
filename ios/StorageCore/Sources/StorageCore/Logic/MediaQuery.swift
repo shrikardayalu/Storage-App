@@ -15,11 +15,11 @@ public enum MediaFilter: String, CaseIterable, Hashable, Sendable, Identifiable 
 
     public var title: String {
         switch self {
-        case .all: "All"
-        case .photos: "Photos"
-        case .videos: "Videos"
-        case .screenshots: "Screenshots"
-        case .largeVideos: "Large Videos"
+        case .all: L("All")
+        case .photos: L("Photos")
+        case .videos: L("Videos")
+        case .screenshots: L("Screenshots")
+        case .largeVideos: L("Large Videos")
         }
     }
 
@@ -45,10 +45,10 @@ public enum MediaSort: String, CaseIterable, Hashable, Sendable, Identifiable {
 
     public var title: String {
         switch self {
-        case .largestFirst: "Largest First"
-        case .smallestFirst: "Smallest First"
-        case .newestFirst: "Newest First"
-        case .oldestFirst: "Oldest First"
+        case .largestFirst: L("Largest First")
+        case .smallestFirst: L("Smallest First")
+        case .newestFirst: L("Newest First")
+        case .oldestFirst: L("Oldest First")
         }
     }
 

@@ -11,6 +11,7 @@ struct OtherAppGuideView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.layoutDirection) private var layoutDirection
     /// 0 is the intro, then one page per step, then the measurement.
     @State private var page = 0
     @State private var forward = true
@@ -35,8 +36,10 @@ struct OtherAppGuideView: View {
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .gesture(DragGesture(minimumDistance: 30).onEnded { value in
-                if value.translation.width < -60 { go(+1) }
-                if value.translation.width > 60 { go(-1) }
+                // Pages turn the other way in right-to-left languages.
+                let width = layoutDirection == .rightToLeft ? -value.translation.width : value.translation.width
+                if width < -60 { go(+1) }
+                if width > 60 { go(-1) }
             })
             controls
         }
@@ -50,10 +53,10 @@ struct OtherAppGuideView: View {
             // Back from the other app: measure again, without moving the person off their step.
             if phase == .active { Task { await model.checkGuide() } }
         }
-        .alert("Couldn't open \(guide.title)", isPresented: $couldNotOpen) {
-            Button("OK", role: .cancel) {}
+        .alert(L("Couldn't open \(guide.title)"), isPresented: $couldNotOpen) {
+            Button(L("OK"), role: .cancel) {}
         } message: {
-            Text(guide == .whatsapp ? "WhatsApp doesn't seem to be installed on this iPhone." : "Open it from your Home Screen instead.")
+            Text(guide == .whatsapp ? L("WhatsApp doesn't seem to be installed on this iPhone.") : L("Open it from your Home Screen instead."))
         }
     }
 
@@ -71,7 +74,7 @@ struct OtherAppGuideView: View {
                     .overlay(Circle().strokeBorder(Theme.ink, lineWidth: 1.5))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Close guide")
+            .accessibilityLabel(L("Close guide"))
             Spacer()
             PageDots(count: measurePage + 1, current: page)
             Spacer()
@@ -84,7 +87,7 @@ struct OtherAppGuideView: View {
                     .frame(height: 32)
                     .background(Theme.mintSoft, in: Capsule())
                     .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: 1.2))
-                    .accessibilityLabel("\(ByteFormatter.accessibilityString(freed, precision: .twoDecimals)) freed so far")
+                    .accessibilityLabel(L("\(ByteFormatter.accessibilityString(freed, precision: .twoDecimals)) freed so far"))
                     .transition(.scale.combined(with: .opacity).motionSafe)
             } else {
                 Color.clear.frame(width: 40, height: 40)
@@ -111,7 +114,7 @@ struct OtherAppGuideView: View {
     private var introPage: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("we'll show you how")
+                Text(L("we'll show you how"))
                     .font(.hand(21))
                     .foregroundStyle(Theme.accent)
                     .handwritten(progress, start: 0, length: 0.2)
@@ -144,7 +147,7 @@ struct OtherAppGuideView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "gauge.with.dots.needle.33percent")
                             .foregroundStyle(Theme.accent)
-                        Text("SimpleShrink measures free space now, and again at the end.")
+                        Text(L("SimpleShrink measures free space now, and again at the end."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -214,9 +217,9 @@ struct OtherAppGuideView: View {
     private var controls: some View {
         VStack(spacing: 10) {
             if page == measurePage {
-                Button(freedCounts ? "Done" : "Close for Now") { model.closeOtherAppGuide() }
+                Button(freedCounts ? L("Done") : L("Close for Now")) { model.closeOtherAppGuide() }
                     .buttonStyle(.sticker)
-                Button("Show the Steps Again") {
+                Button(L("Show the Steps Again")) {
                     forward = false
                     withAnimation(.snappy.motionSafe) { page = 1 }
                 }
@@ -226,7 +229,7 @@ struct OtherAppGuideView: View {
                     Label(guide.destination.label, systemImage: "arrow.up.forward.app")
                 }
                 .buttonStyle(.sticker)
-                Button("Next") { go(+1) }
+                Button(L("Next")) { go(+1) }
                     .buttonStyle(.soft)
                 if let hint = guide.destination.hint {
                     Text(hint)
@@ -236,10 +239,10 @@ struct OtherAppGuideView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             } else {
-                Button(page == 0 ? "Show Me" : page == steps.count ? "I'm Done, Measure" : "Next") { go(+1) }
+                Button(page == 0 ? L("Show Me") : page == steps.count ? L("I'm Done, Measure") : L("Next")) { go(+1) }
                     .buttonStyle(.sticker)
                 if page > 0 {
-                    Button("Back") { go(-1) }
+                    Button(L("Back")) { go(-1) }
                         .buttonStyle(.soft)
                 }
             }
@@ -276,11 +279,11 @@ private struct GuideMeasurePage: View {
         let done = freed >= FreedLedger.noiseFloor
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(done ? "there it is" : "measured just now")
+                Text(done ? L("there it is") : L("measured just now"))
                     .font(.hand(21))
                     .foregroundStyle(Theme.accent)
                     .handwritten(progress, start: 0, length: 0.2)
-                Text(done ? "You freed space in \(guide.title)" : "No clear change yet")
+                Text(done ? L("You freed space in \(guide.title)") : L("No clear change yet"))
                     .font(.display(34))
                     .boiling()
                     .tracking(-1.1)
@@ -288,7 +291,7 @@ private struct GuideMeasurePage: View {
                     .accessibilityAddTraits(.isHeader)
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("FREE SPACE BACK")
+                    Text(L("FREE SPACE BACK"))
                         .font(.caption2.weight(.bold))
                         .tracking(1.8)
                         .foregroundStyle(.secondary)
@@ -302,9 +305,9 @@ private struct GuideMeasurePage: View {
                         .accessibilityHidden(true)
                     if let latest = model.deviceStorage {
                         HStack {
-                            Text("\(ByteFormatter.string(latest.availableBytes, precision: .twoDecimals)) free now")
+                            Text(L("\(ByteFormatter.string(latest.availableBytes, precision: .twoDecimals)) free now"))
                             Spacer()
-                            Text("checked \(latest.date.formatted(date: .omitted, time: .standard))")
+                            Text(L("checked \(latest.date.formatted(date: .omitted, time: .standard))"))
                         }
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -315,15 +318,15 @@ private struct GuideMeasurePage: View {
                 .sticker(radius: 24, padding: 0)
                 .overlay(alignment: .topTrailing) {
                     if done {
-                        RubberStamp(top: "measured", main: "space back")
+                        RubberStamp(top: L("measured"), main: L("space back"))
                             .stamped(progress, at: 0.55)
                             .offset(x: 8, y: -18)
                     }
                 }
 
                 Text(done
-                     ? "Counted in your results. If you clear more, come back and measure again."
-                     : "Free space moves a little on its own, so changes under \(ByteFormatter.string(FreedLedger.noiseFloor)) aren't counted. \(guide.notBackHint)")
+                     ? L("Counted in your results. If you clear more, come back and measure again.")
+                     : L("Free space moves a little on its own, so changes under \(ByteFormatter.string(FreedLedger.noiseFloor)) aren't counted. \(guide.notBackHint)"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -337,7 +340,7 @@ private struct GuideMeasurePage: View {
                         } else {
                             Image(systemName: "arrow.clockwise")
                         }
-                        Text(model.isCheckingGuide ? "Checking Free Space…" : "Measure Again")
+                        Text(model.isCheckingGuide ? L("Checking Free Space…") : L("Measure Again"))
                     }
                 }
                 .buttonStyle(.soft)
@@ -368,6 +371,6 @@ private struct PageDots: View {
         }
         .animation(.snappy.motionSafe, value: current)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Step \(current + 1) of \(count)")
+        .accessibilityLabel(L("Step \(current + 1) of \(count)"))
     }
 }

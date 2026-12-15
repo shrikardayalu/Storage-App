@@ -3,6 +3,7 @@ import { Illustration } from "@/components/ink";
 import { LocalizedHeader } from "@/components/localized-header";
 import { getTranslation, localizedMetadata } from "@/lib/localized-content";
 import { guidePath, localizedPath } from "@/lib/locales";
+import { getMarketGuides, marketGuidePath } from "@/lib/market-guides";
 
 export const instant = false;
 
@@ -45,6 +46,14 @@ export default async function LocalizedHome({ params }: PageProps<"/[locale]">) 
           </h2>
           <p className="mt-3 max-w-2xl leading-relaxed">{copy.guideDescription}</p>
         </section>
+        {getMarketGuides(language).map((guide) => (
+          <section key={guide.slug} className="mt-5 rounded-3xl bg-mint-soft p-7 sm:p-10">
+            <h2 className="font-display text-2xl font-bold">
+              <a href={marketGuidePath(language, guide.slug)} className="underline underline-offset-4">{guide.title}</a>
+            </h2>
+            <p className="mt-3 max-w-2xl leading-relaxed">{guide.description}</p>
+          </section>
+        ))}
       </main>
     </>
   );

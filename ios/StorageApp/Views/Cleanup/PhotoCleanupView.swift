@@ -29,7 +29,7 @@ struct PhotoCleanupView: View {
     /// Said in the confirmation, so old screenshots never go unmentioned.
     private var screenshotClause: String {
         guard let plan, plan.includesOldScreenshots, plan.oldScreenshotCount > 0 else { return "" }
-        return plan.oldScreenshotCount == 1 ? ", along with 1 old screenshot" : ", along with \(plan.oldScreenshotCount) old screenshots"
+        return plan.oldScreenshotCount == 1 ? L(", along with 1 old screenshot") : L(", along with \(plan.oldScreenshotCount) old screenshots")
     }
 
     var body: some View {
@@ -37,13 +37,13 @@ struct PhotoCleanupView: View {
             VStack(alignment: .leading, spacing: 20) {
                 header.tourTarget("header")
                 if model.isAnalyzing || plan == nil {
-                    PhotoAnalysisLoader(caption: "Checking each photo, on this iPhone. Nothing leaves it.")
+                    PhotoAnalysisLoader(caption: L("Checking each photo, on this iPhone. Nothing leaves it."))
                 }
                 if let plan, !hasFindings(plan), !model.isAnalyzing {
                     EmptyStateView(
                         illustration: .shieldCheck,
-                        title: "Already tidy",
-                        message: "No Live Photos, duplicates or junk to clean in your library."
+                        title: L("Already tidy"),
+                        message: L("No Live Photos, duplicates or junk to clean in your library.")
                     )
                 } else if let plan, hasFindings(plan) {
                     summary(plan).tourTarget("items")
@@ -65,15 +65,15 @@ struct PhotoCleanupView: View {
             if let plan, !plan.isEmpty { actionBar(plan).tourTarget("action") }
         }
         .overlay {
-            if model.isChanging { WorkingOverlay(message: "Cleaning up your photos…") }
+            if model.isChanging { WorkingOverlay(message: L("Cleaning up your photos…")) }
         }
         .featureTour(.photoCleanup, enabled: !model.isChanging)
-        .confirmationDialog("Clean up your photos?", isPresented: $confirming, titleVisibility: .visible) {
-            Button("Clean up \(plan.map { ByteFormatter.string($0.totalBytes, precision: .twoDecimals) } ?? "")", role: .destructive) {
+        .confirmationDialog(L("Clean up your photos?"), isPresented: $confirming, titleVisibility: .visible) {
+            Button(L("Clean up \(plan.map { ByteFormatter.string($0.totalBytes, precision: .twoDecimals) } ?? "")"), role: .destructive) {
                 Task { await cleanUp() }
             }
         } message: {
-            Text("Live Photos become stills, extra copies and junk are removed\(screenshotClause). Everything replaced or removed goes to Recently Deleted, where you can recover it for 30 days. iOS may ask you to confirm each part.")
+            Text(L("Live Photos become stills, extra copies and junk are removed\(screenshotClause). Everything replaced or removed goes to Recently Deleted, where you can recover it for 30 days. iOS may ask you to confirm each part."))
         }
         .task {
             await model.findJunk()
@@ -84,16 +84,16 @@ struct PhotoCleanupView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("one tap, every photo checked")
+            Text(L("one tap, every photo checked"))
                 .font(.hand(20))
                 .foregroundStyle(Theme.accent)
-            Text("Photo Cleanup")
+            Text(L("Photo Cleanup"))
                 .font(.display(32))
                 .boiling()
                 .accessibilityAddTraits(.isHeader)
             if let plan, !plan.isEmpty {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text("Frees about")
+                    Text(L("Frees about"))
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(.secondary)
                     SizeText(bytes: plan.totalBytes, style: .title, unitStyle: .headline, precision: .twoDecimals)
@@ -108,26 +108,26 @@ struct PhotoCleanupView: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 10) {
                 if plan.stillCount > 0 {
-                    line("Live Photos \u{2192} stills", count: plan.stillCount, bytes: plan.convertBytes, note: "ones that don't need to move")
+                    line(L("Live Photos \u{2192} stills"), count: plan.stillCount, bytes: plan.convertBytes, note: L("ones that don't need to move"))
                 }
                 if plan.copyCount > 0 {
-                    line("Extra copies", count: plan.copyCount, bytes: plan.copyBytes, note: "the best copy of each stays")
+                    line(L("Extra copies"), count: plan.copyCount, bytes: plan.copyBytes, note: L("the best copy of each stays"))
                 }
                 if plan.blurryCount > 0 {
-                    line("Blurry and black shots", count: plan.blurryCount, bytes: plan.blurryBytes, note: "out of focus, or nearly all black")
+                    line(L("Blurry and black shots"), count: plan.blurryCount, bytes: plan.blurryBytes, note: L("out of focus, or nearly all black"))
                 }
                 if plan.oldScreenshotCount > 0 {
                     Toggle(isOn: $includeScreenshots) {
-                        line("Old screenshots", count: plan.oldScreenshotCount,
+                        line(L("Old screenshots"), count: plan.oldScreenshotCount,
                              bytes: includeScreenshots ? plan.oldScreenshotBytes : 0,
-                             note: includeScreenshots ? "every screenshot over a month old" : "left alone")
+                             note: includeScreenshots ? L("every screenshot over a month old") : L("left alone"))
                     }
                     .tint(Theme.accent)
                     .disabled(model.isChanging)
                 }
             }
             .onReceipt()
-            Text("Favorites, photos you edited, people, pets and scenery are left alone, and so are receipts and documents. To pick one by one, use Duplicates and junk or Live Photos \u{2192} stills instead.")
+            Text(L("Favorites, photos you edited, people, pets and scenery are left alone, and so are receipts and documents. To pick one by one, use Duplicates and junk or Live Photos \u{2192} stills instead."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -154,10 +154,10 @@ struct PhotoCleanupView: View {
 
     private func actionBar(_ plan: PhotoCleanupPlan) -> some View {
         VStack(spacing: 6) {
-            Button("Clean up \(ByteFormatter.string(plan.totalBytes, precision: .twoDecimals))") { confirming = true }
+            Button(L("Clean up \(ByteFormatter.string(plan.totalBytes, precision: .twoDecimals))")) { confirming = true }
                 .buttonStyle(.sticker)
                 .disabled(model.isChanging || model.isAnalyzing || blocked == nil)
-            Text("Everything goes to Recently Deleted first.")
+            Text(L("Everything goes to Recently Deleted first."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

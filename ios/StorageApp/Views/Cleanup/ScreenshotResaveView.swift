@@ -58,16 +58,16 @@ struct ScreenshotResaveView: View {
         .background(PaperBackground())
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .scopePicker($scope, label: "Which screenshots to re-save", isShown: !screenshots.isEmpty, isDisabled: model.isChanging)
+        .scopePicker($scope, label: L("Which screenshots to re-save"), isShown: !screenshots.isEmpty, isDisabled: model.isChanging)
         .safeAreaInset(edge: .bottom) { actionBar.tourTarget("action") }
         .drawing($progress, duration: 3)
         .mediaPreview($preview)
         .overlay {
-            if model.isChanging { WorkingOverlay(message: "Re-saving screenshots…") }
+            if model.isChanging { WorkingOverlay(message: L("Re-saving screenshots…")) }
         }
         .featureTour(.screenshots, enabled: !model.isChanging)
         .confirmationDialog(
-            "Re-save \(countText)?",
+            L("Re-save \(countText)?"),
             isPresented: $confirming,
             titleVisibility: .visible
         ) {
@@ -75,7 +75,7 @@ struct ScreenshotResaveView: View {
                 Task { await resave() }
             }
         } message: {
-            Text("Each screenshot is saved again as a smaller copy that stays in your library, with its date, favorite and albums. The old PNG versions go to Recently Deleted. You can recover them there for 30 days. Screenshots that are already small are left alone.")
+            Text(L("Each screenshot is saved again as a smaller copy that stays in your library, with its date, favorite and albums. The old PNG versions go to Recently Deleted. You can recover them there for 30 days. Screenshots that are already small are left alone."))
         }
         .task(id: screenshots.map(\.id)) {
             chosen.formIntersection(screenshots.map(\.id))
@@ -84,35 +84,35 @@ struct ScreenshotResaveView: View {
     }
 
     private var countText: String {
-        approved.count == 1 ? "1 screenshot" : "\(approved.count) screenshots"
+        approved.count == 1 ? L("1 screenshot") : L("\(approved.count) screenshots")
     }
 
     private var buttonTitle: String {
-        approved.count == 1 ? "Re-save 1 Screenshot" : "Re-save \(approved.count) Screenshots"
+        approved.count == 1 ? L("Re-save 1 Screenshot") : L("Re-save \(approved.count) Screenshots")
     }
 
     // MARK: Sections
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("same screenshots, smaller files")
+            Text(L("same screenshots, smaller files"))
                 .font(.hand(20))
                 .foregroundStyle(Theme.accent)
                 .handwritten(progress, start: 0, length: 0.2)
-            Text("Re-save screenshots")
+            Text(L("Re-save screenshots"))
                 .font(.display(32))
                 .boiling()
                 .tracking(-1)
                 .accessibilityAddTraits(.isHeader)
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text("Saves about")
+                Text(L("Saves about"))
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.secondary)
                 SizeText(bytes: savedBytes, style: .title, unitStyle: .headline, precision: .twoDecimals)
                     .foregroundStyle(Theme.accent)
             }
             .padding(.top, 2)
-            Text("iPhone saves screenshots as PNG, a format made for perfect copies, not small files. Saved again as HEIC, they look the same on your phone and take far less room.")
+            Text(L("iPhone saves screenshots as PNG, a format made for perfect copies, not small files. Saved again as HEIC, they look the same on your phone and take far less room."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -122,15 +122,15 @@ struct ScreenshotResaveView: View {
 
     private var keeps: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Every copy keeps")
+            Text(L("Every copy keeps"))
                 .font(.headline)
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 10) {
-                SafetyLine(done: true, text: "Its size on screen", progress: progress, start: 0.55)
-                SafetyLine(done: true, text: "Its date", progress: progress, start: 0.62)
-                SafetyLine(done: true, text: "Favorite", progress: progress, start: 0.69)
-                SafetyLine(done: true, text: "Its albums", progress: progress, start: 0.76)
+                SafetyLine(done: true, text: L("Its size on screen"), progress: progress, start: 0.55)
+                SafetyLine(done: true, text: L("Its date"), progress: progress, start: 0.62)
+                SafetyLine(done: true, text: L("Favorite"), progress: progress, start: 0.69)
+                SafetyLine(done: true, text: L("Its albums"), progress: progress, start: 0.76)
             }
-            Text("The figure is an estimate. SimpleShrink makes each copy first and only swaps the ones that come out clearly smaller, then checks each copy afterwards and shows you the result.")
+            Text(L("The figure is an estimate. SimpleShrink makes each copy first and only swaps the ones that come out clearly smaller, then checks each copy afterwards and shows you the result."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -145,22 +145,22 @@ struct ScreenshotResaveView: View {
         if screenshots.isEmpty {
             EmptyStateView(
                 illustration: .screenshot,
-                title: "No PNG screenshots here",
-                message: "Every screenshot in your library is already saved in a smaller format."
+                title: L("No PNG screenshots here"),
+                message: L("Every screenshot in your library is already saved in a smaller format.")
             )
         } else {
             // Lazy: a library can hold thousands of these.
             LazyVStack(alignment: .leading, spacing: 0) {
                 HStack {
-                    Text("\(screenshots.count) PNG \(screenshots.count == 1 ? "screenshot" : "screenshots")")
+                    Text(screenshots.count == 1 ? L("1 PNG screenshot") : L("\(screenshots.count) PNG screenshots"))
                         .font(.headline)
                     Spacer()
                     if scope == .select {
-                        Text("\(approved.count) picked")
+                        Text(L("\(approved.count) picked"))
                             .font(.hand(16))
                             .foregroundStyle(Theme.accent)
                         if !chosen.isEmpty {
-                            Button("Clear") { chosen = [] }
+                            Button(L("Clear")) { chosen = [] }
                                 .font(.subheadline.weight(.semibold))
                                 .padding(.leading, 6)
                         }
@@ -168,8 +168,8 @@ struct ScreenshotResaveView: View {
                 }
                 .padding(.bottom, 4)
                 Text(scope == .all
-                     ? "Every screenshot is included. Switch to Select at the top to choose which ones. Press and hold one for a closer look."
-                     : "Tick the screenshots to re-save. Press and hold one for a closer look.")
+                     ? L("Every screenshot is included. Switch to Select at the top to choose which ones. Press and hold one for a closer look.")
+                     : L("Tick the screenshots to re-save. Press and hold one for a closer look."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -195,7 +195,7 @@ struct ScreenshotResaveView: View {
 
     private func blockedReason(_ item: MediaItem) -> String? {
         guard let check else { return nil }
-        if check.missing.contains(item.id) { return "not in your library any more" }
+        if check.missing.contains(item.id) { return L("not in your library any more") }
         return nil
     }
 
@@ -204,11 +204,11 @@ struct ScreenshotResaveView: View {
             Button {
                 confirming = true
             } label: {
-                Text(approved.isEmpty ? "Pick Screenshots" : buttonTitle)
+                Text(approved.isEmpty ? L("Pick Screenshots") : buttonTitle)
             }
             .buttonStyle(.sticker)
             .disabled(approved.isEmpty || check == nil || model.isChanging)
-            Text(check == nil ? (error == nil ? "Checking your library…" : "Fix the problem above to continue.") : "Copies stay in your library. Old PNGs go to Recently Deleted.")
+            Text(check == nil ? (error == nil ? L("Checking your library…") : L("Fix the problem above to continue.")) : L("Copies stay in your library. Old PNGs go to Recently Deleted."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -274,7 +274,7 @@ private struct ScreenshotRow: View {
                             .font(.hand(14))
                             .foregroundStyle(Theme.tomatoInk)
                     } else {
-                        Text("\(ByteFormatter.string(item.currentBytes, precision: .twoDecimals)) as PNG")
+                        Text(L("\(ByteFormatter.string(item.currentBytes, precision: .twoDecimals)) as PNG"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -284,7 +284,7 @@ private struct ScreenshotRow: View {
                     Text("−\(ByteFormatter.string(saving, precision: .twoDecimals))")
                         .font(.subheadline.weight(.bold).monospacedDigit())
                         .foregroundStyle(Theme.accent)
-                    Text("about")
+                    Text(L("about"))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -293,7 +293,7 @@ private struct ScreenshotRow: View {
         }
         .opacity(blockedReason == nil ? 1 : 0.6)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(item.filename), saves about \(ByteFormatter.accessibilityString(saving, precision: .twoDecimals))")
-        .accessibilityValue(blockedReason ?? (showsCheck ? (isOn ? "Picked" : "Not picked") : "Included"))
+        .accessibilityLabel(L("\(item.filename), saves about \(ByteFormatter.accessibilityString(saving, precision: .twoDecimals))"))
+        .accessibilityValue(blockedReason ?? (showsCheck ? (isOn ? L("Picked") : L("Not picked")) : L("Included")))
     }
 }

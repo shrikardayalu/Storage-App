@@ -8,6 +8,15 @@
 -->
 <plist version="1.0">
 <dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>de</string>
+		<string>ko</string>
+		<string>ar</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>SimpleShrink</string>
 	<key>CFBundleShortVersionString</key>
@@ -32,7 +41,7 @@
 	<key>TelemetryDeckAppID</key>
 	<string>D3C0724A-3429-476D-882F-3450CA8D75DB</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>SimpleShrink looks through your photos and videos on this iPhone to show what takes up space. It changes only the ones you approve, and nothing leaves your iPhone.</string>
+	<string>SimpleShrink needs full access to find what takes up space, like duplicates and large videos. Your photos never leave this iPhone. Nothing is uploaded, and only the items you approve are changed.</string>
 	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
 	<true/>
 </dict>

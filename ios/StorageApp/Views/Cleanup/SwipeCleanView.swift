@@ -13,6 +13,7 @@ struct SwipeCleanView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.layoutDirection) private var layoutDirection
     /// Asked on the way out when photos are swiped away but not deleted yet.
     @State private var leaving = false
     @State private var photos = SwipePhotoStore()
@@ -36,7 +37,7 @@ struct SwipeCleanView: View {
             header.tourTarget("header")
             if !loaded {
                 Spacer()
-                PhotoAnalysisLoader(caption: "Finding photos you probably don't need, on this iPhone.")
+                PhotoAnalysisLoader(caption: L("Finding photos you probably don't need, on this iPhone."))
                     .padding(.horizontal, 20)
                 Spacer()
             } else if let current {
@@ -50,14 +51,14 @@ struct SwipeCleanView: View {
                 Spacer()
                 EmptyStateView(
                     illustration: .shieldCheck,
-                    title: queue.isEmpty ? "Nothing to swipe" : "All caught up",
+                    title: queue.isEmpty ? L("Nothing to swipe") : L("All caught up"),
                     message: queue.isEmpty
-                        ? "No likely deletes in your library right now."
-                        : (toDelete.isEmpty ? "You kept everything. Nothing will be deleted." : "Delete what you swiped left on below, or undo any of it first.")
+                        ? L("No likely deletes in your library right now.")
+                        : (toDelete.isEmpty ? L("You kept everything. Nothing will be deleted.") : L("Delete what you swiped left on below, or undo any of it first."))
                 )
                 .padding(.horizontal, 20)
                 if !decisions.isEmpty {
-                    Button("Undo last") { undo() }
+                    Button(L("Undo last")) { undo() }
                         .font(.subheadline.weight(.semibold))
                         .padding(.top, 12)
                 }
@@ -82,15 +83,15 @@ struct SwipeCleanView: View {
                     Button {
                         leaving = true
                     } label: {
-                        Label("Back", systemImage: "chevron.left")
+                        Label(L("Back"), systemImage: "chevron.backward")
                     }
                     .disabled(model.isChanging)
-                    .confirmationDialog("You swiped \(countText) away", isPresented: $leaving, titleVisibility: .visible) {
-                        Button("Delete \(countText)", role: .destructive) { Task { await deleteMarked() } }
-                        Button("Leave Without Deleting") { dismiss() }
-                        Button("Keep Swiping", role: .cancel) {}
+                    .confirmationDialog(L("You swiped \(countText) away"), isPresented: $leaving, titleVisibility: .visible) {
+                        Button(L("Delete \(countText)"), role: .destructive) { Task { await deleteMarked() } }
+                        Button(L("Leave Without Deleting")) { dismiss() }
+                        Button(L("Keep Swiping"), role: .cancel) {}
                     } message: {
-                        Text("Nothing has been deleted yet. Deleted photos wait in Recently Deleted for 30 days.")
+                        Text(L("Nothing has been deleted yet. Deleted photos wait in Recently Deleted for 30 days."))
                     }
                 }
             }
@@ -99,17 +100,17 @@ struct SwipeCleanView: View {
             if !toDelete.isEmpty { deleteBar }
         }
         .overlay {
-            if model.isChanging { WorkingOverlay(message: "Deleting what you swiped away…") }
+            if model.isChanging { WorkingOverlay(message: L("Deleting what you swiped away…")) }
         }
         .featureTour(.swipe, enabled: !model.isChanging)
         .confirmationDialog(
-            "Delete \(countText) from your library?",
+            L("Delete \(countText) from your library?"),
             isPresented: $confirming,
             titleVisibility: .visible
         ) {
-            Button("Delete \(countText)", role: .destructive) { Task { await deleteMarked() } }
+            Button(L("Delete \(countText)"), role: .destructive) { Task { await deleteMarked() } }
         } message: {
-            Text("\(ByteFormatter.string(deleteBytes, precision: .twoDecimals)). They go to Recently Deleted, where you can recover them for 30 days.")
+            Text(L("\(ByteFormatter.string(deleteBytes, precision: .twoDecimals)). They go to Recently Deleted, where you can recover them for 30 days."))
         }
         .sensoryFeedback(.impact(weight: .light), trigger: decisions.count)
         .task { await load() }
@@ -129,15 +130,15 @@ struct SwipeCleanView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("left to delete, right to keep")
+            Text(L("left to delete, right to keep"))
                 .font(.hand(20))
                 .foregroundStyle(Theme.accent)
-            Text("Swipe to clean")
+            Text(L("Swipe to clean"))
                 .font(.display(32))
                 .boiling()
                 .accessibilityAddTraits(.isHeader)
             if loaded, !queue.isEmpty {
-                Text("\(min(position + 1, queue.count)) of \(queue.count)")
+                Text(L("\(min(position + 1, queue.count)) of \(queue.count)"))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -159,12 +160,12 @@ struct SwipeCleanView: View {
                 .aspectRatio(photos.previews[candidate.id]?.image != nil && candidate.item.pixelHeight > 0 ? CGFloat(candidate.item.pixelWidth) / CGFloat(candidate.item.pixelHeight) : 1, contentMode: .fit)
                 .frame(maxHeight: 380)
                 .overlay(alignment: .topLeading) {
-                    RubberStamp(top: "swipe", main: "keep", color: Theme.accent, angle: -12)
+                    RubberStamp(top: L("swipe"), main: L("keep"), color: Theme.accent, angle: -12)
                         .opacity(Double(max(0, lean)))
                         .padding(14)
                 }
                 .overlay(alignment: .topTrailing) {
-                    RubberStamp(top: "swipe", main: "delete", color: Theme.tomatoInk, angle: 12)
+                    RubberStamp(top: L("swipe"), main: L("delete"), color: Theme.tomatoInk, angle: 12)
                         .opacity(Double(max(0, -lean)))
                         .padding(14)
                 }
@@ -181,6 +182,8 @@ struct SwipeCleanView: View {
                     .font(.metric(.headline))
                     .monospacedDigit()
             }
+            // The words read in the person's own direction; only the card's movement is fixed.
+            .environment(\.layoutDirection, layoutDirection)
         }
         .sticker(padding: 12)
         .tourTarget("items")
@@ -204,31 +207,34 @@ struct SwipeCleanView: View {
                     }
                 }
         )
+        // Left always deletes and right always keeps, in right-to-left languages too.
+        .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement(children: .contain)
-        .accessibilityHint("Use the Delete and Keep buttons below.")
-        .accessibilityAction(named: "Delete") { decide(delete: true) }
-        .accessibilityAction(named: "Keep") { decide(delete: false) }
+        .accessibilityHint(L("Use the Delete and Keep buttons below."))
+        .accessibilityAction(named: L("Delete")) { decide(delete: true) }
+        .accessibilityAction(named: L("Keep")) { decide(delete: false) }
     }
 
     private var controls: some View {
         HStack(spacing: 18) {
-            CircleAction(symbol: "trash", label: "Delete", tint: Theme.tomatoInk) { decide(delete: true) }
+            CircleAction(symbol: "trash", label: L("Delete"), tint: Theme.tomatoInk) { decide(delete: true) }
                 .disabled(!canDecide)
-            CircleAction(symbol: "arrow.uturn.backward", label: "Undo", tint: Theme.ink, small: true) { undo() }
+            CircleAction(symbol: "arrow.uturn.backward", label: L("Undo"), tint: Theme.ink, small: true) { undo() }
                 .disabled(decisions.isEmpty)
                 .opacity(decisions.isEmpty ? 0.35 : 1)
-            CircleAction(symbol: "heart", label: "Keep", tint: Theme.accent) { decide(delete: false) }
+            CircleAction(symbol: "heart", label: L("Keep"), tint: Theme.accent) { decide(delete: false) }
                 .disabled(!canDecide)
         }
+        .environment(\.layoutDirection, .leftToRight)
         .padding(.bottom, 14)
     }
 
     private var deleteBar: some View {
         VStack(spacing: 6) {
-            Button("Delete \(countText) · \(ByteFormatter.string(deleteBytes, precision: .twoDecimals))") { confirming = true }
+            Button(L("Delete \(countText) · \(ByteFormatter.string(deleteBytes, precision: .twoDecimals))")) { confirming = true }
                 .buttonStyle(.stickerDestructive)
                 .disabled(model.isChanging)
-            Text("Nothing is deleted until you tap this. Undo any swipe first.")
+            Text(L("Nothing is deleted until you tap this. Undo any swipe first."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -241,7 +247,7 @@ struct SwipeCleanView: View {
     }
 
     private var countText: String {
-        toDelete.count == 1 ? "1 Photo" : "\(toDelete.count) Photos"
+        toDelete.count == 1 ? L("1 Photo") : L("\(toDelete.count) Photos")
     }
 
     // MARK: Actions
@@ -344,30 +350,30 @@ private struct SwipePhoto: View {
             Theme.well
             if let image = preview?.image {
                 Image(uiImage: image).resizable().scaledToFit()
-                    .accessibilityLabel("Photo to review")
+                    .accessibilityLabel(L("Photo to review"))
             } else {
                 VStack(spacing: 12) {
                     if preview?.failed == true {
                         Image(systemName: "icloud.slash").font(.title2)
-                        Text("Couldn't load this photo").font(.headline)
-                        Text("It may be in iCloud. Check your connection and try again, or skip it for now.")
+                        Text(L("Couldn't load this photo")).font(.headline)
+                        Text(L("It may be in iCloud. Check your connection and try again, or skip it for now."))
                             .font(.caption).multilineTextAlignment(.center)
                         HStack(spacing: 20) {
-                            Button("Try again", action: retry)
-                            Button("Skip photo", action: skip)
+                            Button(L("Try again"), action: retry)
+                            Button(L("Skip photo"), action: skip)
                         }
                         .font(.subheadline.weight(.semibold))
                         .frame(minHeight: 44)
                     } else {
                         SketchSpinner(size: 22)
-                        Text(preview?.progress == nil ? "Loading photo…" : "Downloading from iCloud…")
+                        Text(preview?.progress == nil ? L("Loading photo…") : L("Downloading from iCloud…"))
                             .font(.caption)
                         if let progress = preview?.progress {
                             ProgressView(value: progress).frame(maxWidth: 140)
                         }
                         // Never stuck on a spinner: after a few seconds, a way past it.
                         if slow {
-                            Button("Skip photo", action: skip)
+                            Button(L("Skip photo"), action: skip)
                                 .font(.subheadline.weight(.semibold))
                                 .frame(minHeight: 44)
                         }

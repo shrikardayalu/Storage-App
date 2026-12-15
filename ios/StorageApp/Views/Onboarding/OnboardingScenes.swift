@@ -1,4 +1,5 @@
 import SwiftUI
+import StorageCore
 
 // Ink drawings for onboarding. They boil: every stroke is pushed through a
 // gentle field that shifts with the boil clock (`Sketch.boil`), so lines
@@ -24,6 +25,8 @@ struct InkScene: View {
                 }
             }
         }
+        // A drawing isn't mirrored for right-to-left languages.
+        .environment(\.layoutDirection, .leftToRight)
         .aspectRatio(design, contentMode: .fit)
         .accessibilityHidden(true)
     }
@@ -101,11 +104,12 @@ struct HeroPhone: View {
             InkScene(design: Self.design, progress: spill, marks: Self.spillMarks)
             InkScene(design: Self.design, progress: lock, marks: Self.lockMarks)
         }
+        .environment(\.layoutDirection, .leftToRight)
         .aspectRatio(Self.design, contentMode: .fit)
         .overlay {
             GeometryReader { proxy in
                 let scale = DesignSpace.scale(Self.design, in: proxy.size)
-                RubberStamp(top: "storage", main: "almost full", color: Theme.tomatoInk, angle: 11)
+                RubberStamp(top: L("storage"), main: L("almost full"), color: Theme.tomatoInk, angle: 11)
                     .scaleEffect(scale * 0.95 * (stamped ? 1 : 2.2))
                     .opacity(stamped ? 1 : 0)
                     .boilingShape(seed: 2)

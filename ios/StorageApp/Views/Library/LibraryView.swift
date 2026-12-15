@@ -15,11 +15,11 @@ struct LibraryView: View {
             .mediaPreview($preview)
             .scrollContentBackground(.hidden)
             .background(PaperBackground())
-            .navigationTitle(model.isSelecting ? "Pick to Delete" : "Library")
+            .navigationTitle(model.isSelecting ? L("Pick to Delete") : L("Library"))
             .toolbar {
                 if model.libraryScan?.total.count ?? 0 > 0 {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button(model.isSelecting ? "Cancel" : "Select") {
+                        Button(model.isSelecting ? L("Cancel") : L("Select")) {
                             withAnimation(.snappy.motionSafe) {
                                 if model.isSelecting { model.clearSelection() }
                                 model.isSelecting.toggle()
@@ -29,7 +29,7 @@ struct LibraryView: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Scan Again") {
+                    Button(L("Scan Again")) {
                         Task { await model.scanLibrary() }
                     }
                     .disabled(model.isScanning || model.isChanging)
@@ -44,7 +44,7 @@ struct LibraryView: View {
             .overlay {
                 // A re-scan of a library already on screen runs quietly behind it.
                 if model.isScanning, model.libraryScan == nil {
-                    WorkingOverlay(message: "Scanning your library…")
+                    WorkingOverlay(message: L("Scanning your library…"))
                 }
             }
             .featureTour(.library, enabled: model.selectedTab == .library && !model.isChanging)
@@ -60,7 +60,7 @@ struct LibraryView: View {
                 Section {
                     VStack(alignment: .leading, spacing: 4) {
                         SizeText(bytes: scan.total.bytes, style: .largeTitle, unitStyle: .title2, precision: .twoDecimals)
-                        Text("\(scan.total.count.formatted()) items · \(ScanSource.title(for: model.photoAccess)) · scanned \(scan.date.formatted(date: .omitted, time: .shortened))")
+                        Text(L("\(scan.total.count.formatted()) items · \(ScanSource.title(for: model.photoAccess)) · scanned \(scan.date.formatted(date: .omitted, time: .shortened))"))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -68,11 +68,11 @@ struct LibraryView: View {
                     .accessibilityElement(children: .combine)
                     // Testers weren't sure what this tab is for, so it says so.
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Everything on your iPhone, biggest first. Tap an item to see it. To delete things by hand, tap Select. Nothing changes until you review and confirm.")
+                        Text(L("Everything on your iPhone, biggest first. Tap an item to see it. To delete things by hand, tap Select. Nothing changes until you review and confirm."))
                             .font(.footnote)
                             .fixedSize(horizontal: false, vertical: true)
                         if !model.isSelecting {
-                            Button("Use a guided cleanup on Home instead") { model.selectedTab = .home }
+                            Button(L("Use a guided cleanup on Home instead")) { model.selectedTab = .home }
                                 .font(.footnote.weight(.semibold))
                         }
                     }
@@ -86,15 +86,15 @@ struct LibraryView: View {
                         }
                     }
                 } header: {
-                    Text("Groups")
+                    Text(L("Groups"))
                 } footer: {
-                    Text("Each item is in one of the first five groups. Big Formats overlaps them.")
+                    Text(L("Each item is in one of the first five groups. Big Formats overlaps them."))
                 }
 
                 let items = model.items(in: model.libraryGroup)
                 Section {
                     if items.isEmpty {
-                        Text("Nothing in \(model.libraryGroup?.title ?? "your library").")
+                        Text(L("Nothing in \(model.libraryGroup?.title ?? L("your library"))."))
                             .foregroundStyle(.secondary)
                     }
                     ForEach(items) { item in
@@ -116,16 +116,16 @@ struct LibraryView: View {
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
-                            .accessibilityHint("Shows it big.")
+                            .accessibilityHint(L("Shows it big."))
                         }
                     }
                 } header: {
                     HStack {
-                        Text(model.libraryGroup.map { "\($0.title), biggest first" } ?? "Everything, biggest first")
+                        Text(model.libraryGroup.map { L("\($0.title), biggest first") } ?? L("Everything, biggest first"))
                         Spacer()
                         if model.isSelecting, !items.isEmpty {
                             let all = items.allSatisfy { model.selection.contains($0.id) }
-                            Button(all ? "Deselect All" : "Select All") {
+                            Button(all ? L("Deselect All") : L("Select All")) {
                                 model.setSelected(!all, items.map(\.id))
                             }
                             .font(.caption.weight(.semibold))
@@ -138,9 +138,9 @@ struct LibraryView: View {
             VStack(spacing: 0) {
                 EmptyStateView(
                     illustration: .photo,
-                    title: "Nothing scanned yet",
-                    message: "Scan your photos and videos to see what takes up space. Scanning only reads them.",
-                    actionTitle: model.isScanning ? nil : "Scan My Photos",
+                    title: L("Nothing scanned yet"),
+                    message: L("Scan your photos and videos to see what takes up space. Scanning only reads them."),
+                    actionTitle: model.isScanning ? nil : L("Scan My Photos"),
                     action: { Task { await model.scanLibrary() } }
                 )
                 if let error = model.scanError {
@@ -162,7 +162,7 @@ private struct SelectionBar: View {
         let bytes = items.reduce(Int64(0)) { $0 + $1.currentBytes }
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 1) {
-                Text(items.isEmpty ? "Tap to pick" : "\(items.count) picked")
+                Text(items.isEmpty ? L("Tap to pick") : L("\(items.count) picked"))
                     .font(.hand(19))
                 Text(ByteFormatter.string(bytes, precision: .twoDecimals))
                     .font(.metric(.title3))
@@ -171,7 +171,7 @@ private struct SelectionBar: View {
                     .animation(.snappy.motionSafe, value: bytes)
             }
             Spacer(minLength: 8)
-            Button("Review") { model.isReviewing = true }
+            Button(L("Review")) { model.isReviewing = true }
                 .buttonStyle(.sticker)
                 .frame(width: 150)
                 .disabled(items.isEmpty)
@@ -185,7 +185,7 @@ private struct SelectionBar: View {
 /// Where a scan's items came from, for the summary lines.
 enum ScanSource {
     static func title(for access: PhotoAccess) -> String {
-        access == .limited ? "photos you picked" : "your whole library"
+        access == .limited ? L("photos you picked") : L("your whole library")
     }
 }
 
@@ -201,7 +201,7 @@ struct ScanErrorView: View {
                 .foregroundStyle(Theme.tomatoInk)
                 .fixedSize(horizontal: false, vertical: true)
             if error == .accessDenied, let url = URL(string: UIApplication.openSettingsURLString) {
-                Button("Open Settings") { openURL(url) }
+                Button(L("Open Settings")) { openURL(url) }
                     .font(.footnote.weight(.semibold))
             }
         }
@@ -234,13 +234,14 @@ private struct GroupRow: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(group.title), \(countText), \(ByteFormatter.accessibilityString(total.bytes, precision: .twoDecimals))")
-        .accessibilityHint(isSelected ? "Shows everything again." : "Shows only \(group.title).")
+        .accessibilityHint(isSelected ? L("Shows everything again.") : L("Shows only \(group.title)."))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 
     private var countText: String {
-        let items = "\(total.count.formatted()) \(total.count == 1 ? "item" : "items")"
-        return group == .bursts && total.count > 0 ? "\(items) in \(burstCount) \(burstCount == 1 ? "burst" : "bursts")" : items
+        let items = total.count == 1 ? L("1 item") : L("\(total.count) items")
+        guard group == .bursts && total.count > 0 else { return items }
+        return burstCount == 1 ? L("\(items) in 1 burst") : L("\(items) in \(burstCount) bursts")
     }
 }
 
@@ -286,7 +287,7 @@ private struct ScanItemRow: View {
     private var bigFormatLabel: String {
         switch item.format {
         case .proRAW, .proRes: return item.format.displayName
-        default: return item.traits.contains(.slowMotion) ? "Slo-mo" : "4K"
+        default: return item.traits.contains(.slowMotion) ? L("Slo-mo") : "4K"
         }
     }
 }

@@ -20,23 +20,23 @@ public enum ScanGroup: String, CaseIterable, Hashable, Sendable, Identifiable {
 
     public var title: String {
         switch self {
-        case .photos: "Photos"
-        case .livePhotos: "Live Photos"
-        case .bursts: "Bursts"
-        case .screenshots: "Screenshots"
-        case .videos: "Videos"
-        case .bigFormats: "Big Formats"
+        case .photos: L("Photos")
+        case .livePhotos: L("Live Photos")
+        case .bursts: L("Bursts")
+        case .screenshots: L("Screenshots")
+        case .videos: L("Videos")
+        case .bigFormats: L("Big Formats")
         }
     }
 
     public var detail: String {
         switch self {
-        case .photos: "Still photos"
-        case .livePhotos: "A photo plus a short video"
-        case .bursts: "Rapid shots, usually one keeper"
-        case .screenshots: "Usually safe to clear"
-        case .videos: "Every video"
-        case .bigFormats: "4K, slo-mo, ProRes and ProRAW"
+        case .photos: L("Still photos")
+        case .livePhotos: L("A photo plus a short video")
+        case .bursts: L("Rapid shots, usually one keeper")
+        case .screenshots: L("Usually safe to clear")
+        case .videos: L("Every video")
+        case .bigFormats: L("4K, slo-mo, ProRes and ProRAW")
         }
     }
 

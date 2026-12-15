@@ -46,7 +46,7 @@ struct PickedFolderFiles: FolderFilesService {
                 // Every target is confirmed inside the folder before the first one is removed.
                 let targets = try approved.map { file -> URL in
                     guard let entry = before[file.id], PickedFolder.contains(root: root, candidate: entry.url) else {
-                        throw FileChangeError.changed("A file is outside the folder you picked.")
+                        throw FileChangeError.changed(L("A file is outside the folder you picked."))
                     }
                     return entry.url
                 }
@@ -66,7 +66,7 @@ struct PickedFolderFiles: FolderFilesService {
                 guard failure == nil, receipt.isExact else {
                     let reason = failure.map { " \($0.localizedDescription)" } ?? ""
                     throw FileChangeError.verificationFailed(
-                        "Deleted \(receipt.deleted.count) of \(approved.count) files, then stopped.\(reason) Scan again to see what's there."
+                        L("Deleted \(receipt.deleted.count) of \(approved.count) files, then stopped.\(reason) Scan again to see what's there.")
                     )
                 }
                 return receipt
@@ -125,14 +125,14 @@ struct PickedFolderFiles: FolderFilesService {
     /// Removes one file, coordinated with Files and iCloud. Refuses anything outside `root`.
     private static func remove(_ url: URL, inside root: URL) throws {
         guard PickedFolder.contains(root: root, candidate: url) else {
-            throw FileChangeError.changed("A file is outside the folder you picked.")
+            throw FileChangeError.changed(L("A file is outside the folder you picked."))
         }
         var coordinationError: NSError?
         var removeError: Error?
         NSFileCoordinator().coordinate(writingItemAt: url, options: .forDeleting, error: &coordinationError) { target in
             let target = target.resolvingSymlinksInPath().standardizedFileURL
             guard PickedFolder.contains(root: root, candidate: target) else {
-                removeError = FileChangeError.changed("A file is outside the folder you picked.")
+                removeError = FileChangeError.changed(L("A file is outside the folder you picked."))
                 return
             }
             do {

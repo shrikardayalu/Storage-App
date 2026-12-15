@@ -136,15 +136,15 @@ public struct FileReport: Hashable, Sendable {
     /// Refuses a deletion that would take every copy of a duplicate, or a picked keeper.
     public func validate(remove: Set<FileItem.ID>, keepers: Set<FileItem.ID>) throws {
         guard remove.isDisjoint(with: keepers) else {
-            throw FileChangeError.changed("A file you chose to keep was also marked for deletion.")
+            throw FileChangeError.changed(L("A file you chose to keep was also marked for deletion."))
         }
         for group in duplicates {
             let ids = Set(group.files.map(\.id))
             if ids.isSubset(of: remove) {
-                throw FileChangeError.changed("Every copy of a duplicate file was marked for deletion.")
+                throw FileChangeError.changed(L("Every copy of a duplicate file was marked for deletion."))
             }
             if !ids.isDisjoint(with: remove), ids.isDisjoint(with: keepers) {
-                throw FileChangeError.changed("A duplicate file has no copy picked to keep.")
+                throw FileChangeError.changed(L("A duplicate file has no copy picked to keep."))
             }
         }
     }
@@ -250,16 +250,17 @@ public struct FileSafetyCheck: Hashable, Sendable {
     }
 
     public var problem: String? {
-        if approved.isEmpty { return "Nothing was approved." }
-        if !missing.isEmpty { return "\(Self.count(missing.count)) no longer in the folder." }
-        if !changed.isEmpty { return "\(Self.count(changed.count)) changed since the scan." }
-        if !keepersMissing.isEmpty { return "A copy you chose to keep is gone or changed, so its duplicates are left alone." }
+        if approved.isEmpty { return L("Nothing was approved.") }
+        if !missing.isEmpty {
+            return missing.count == 1 ? L("1 file is no longer in the folder.") : L("\(missing.count) files are no longer in the folder.")
+        }
+        if !changed.isEmpty {
+            return changed.count == 1 ? L("1 file changed since the scan.") : L("\(changed.count) files changed since the scan.")
+        }
+        if !keepersMissing.isEmpty { return L("A copy you chose to keep is gone or changed, so its duplicates are left alone.") }
         return nil
     }
 
-    private static func count(_ n: Int) -> String {
-        n == 1 ? "1 file is" : "\(n) files are"
-    }
 }
 
 /// Proof of a file deletion: the folder before and after, and whether exactly

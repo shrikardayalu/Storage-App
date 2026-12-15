@@ -35,16 +35,15 @@ public struct SafetyCheck: Hashable, Sendable {
 
     /// Why the change was blocked, in plain words; nil when safe.
     public var problem: String? {
-        if approved.isEmpty { return "Nothing was approved." }
+        if approved.isEmpty { return L("Nothing was approved.") }
         if !missing.isEmpty {
-            return "\(Self.count(missing.count)) no longer in your library. Scan again, then review."
+            return missing.count == 1
+                ? L("1 item is no longer in your library. Scan again, then review.")
+                : L("\(missing.count) items are no longer in your library. Scan again, then review.")
         }
         return nil
     }
 
-    private static func count(_ n: Int) -> String {
-        n == 1 ? "1 item is" : "\(n) items are"
-    }
 }
 
 /// Proof of what a deletion did: the library before and after, and whether

@@ -4,3 +4,9 @@ bundleID: com.simpleshrink.app
 product: StorageApp
 infoPath: xtool-Info.plist
 iconPath: StorageApp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
+# The translations. Keep in step with CFBundleLocalizations in xtool-Info.plist.
+resources:
+  - StorageApp/Localization/en.lproj
+  - StorageApp/Localization/de.lproj
+  - StorageApp/Localization/ko.lproj
+  - StorageApp/Localization/ar.lproj

@@ -36,13 +36,13 @@ struct CleanupGuide: Identifiable, Equatable {
     /// What the results screen calls this cleanup.
     var resultTitle: String {
         switch kind {
-        case .deleted: count == 1 ? "Deleted 1 item" : "Deleted \(count) items"
-        case .convertedLivePhotos: count == 1 ? "1 Live Photo \u{2192} still" : "\(count) Live Photos \u{2192} stills"
-        case .keptBurstPicks(let receipt): receipt.keepers.count == 1 ? "Best shot of 1 burst" : "Best shot of \(receipt.keepers.count) bursts"
-        case .shrunkVideo(let result): result.wasTrimmed ? "Trimmed and shrank a video" : "Shrank a video"
-        case .shrunkVideos: count == 1 ? "Shrank 1 video" : "Shrank \(count) videos"
-        case .photoCleanup: count == 1 ? "Photo Cleanup: 1 photo" : "Photo Cleanup: \(count) photos"
-        case .resavedScreenshots: count == 1 ? "Re-saved 1 screenshot" : "Re-saved \(count) screenshots"
+        case .deleted: count == 1 ? L("Deleted 1 item") : L("Deleted \(count) items")
+        case .convertedLivePhotos: count == 1 ? L("1 Live Photo \u{2192} still") : L("\(count) Live Photos \u{2192} stills")
+        case .keptBurstPicks(let receipt): receipt.keepers.count == 1 ? L("Best shot of 1 burst") : L("Best shot of \(receipt.keepers.count) bursts")
+        case .shrunkVideo(let result): result.wasTrimmed ? L("Trimmed and shrank a video") : L("Shrank a video")
+        case .shrunkVideos: count == 1 ? L("Shrank 1 video") : L("Shrank \(count) videos")
+        case .photoCleanup: count == 1 ? L("Photo Cleanup: 1 photo") : L("Photo Cleanup: \(count) photos")
+        case .resavedScreenshots: count == 1 ? L("Re-saved 1 screenshot") : L("Re-saved \(count) screenshots")
         }
     }
 
@@ -123,7 +123,7 @@ final class AppModel {
         if pending.restarted(now: snapshot.date, uptime: uptime()) {
             let result = RestartResult(date: snapshot.date, gainedBytes: pending.gained(now: snapshot))
             if result.gaveSpaceBack {
-                let id = freed.open(.restart, title: "Restarted your iPhone", baseline: pending.baseline)
+                let id = freed.open(.restart, title: L("Restarted your iPhone"), baseline: pending.baseline)
                 freed.record(snapshot)
                 freed.close(id)
             }
@@ -962,7 +962,7 @@ final class AppModel {
                 } catch {
                     // Nothing changed yet: report it as usual.
                     guard receipt != nil else { throw error }
-                    self.errorMessage = "Removed the duplicates and junk, but couldn't turn the Live Photos into stills: \(error.localizedDescription)"
+                    self.errorMessage = L("Removed the duplicates and junk, but couldn't turn the Live Photos into stills: \(error.localizedDescription)")
                 }
             }
             let removed = Array(receipt?.deleted ?? []) + stills.map(\.originalID)
@@ -973,7 +973,7 @@ final class AppModel {
 
     /// Why a duplicates-and-junk removal must not go ahead, or nil if it can.
     private func checkJunkRemoval(_ remove: Set<MediaItem.ID>, keeping keepers: Set<MediaItem.ID>) async -> PhotoChangeError? {
-        guard let junkReport else { return .junkChanged("Nothing has been found yet.") }
+        guard let junkReport else { return .junkChanged(L("Nothing has been found yet.")) }
         do {
             try junkReport.validate(remove: remove, keepers: keepers)
         } catch let error as PhotoChangeError {
@@ -985,7 +985,7 @@ final class AppModel {
         if !keepers.isEmpty {
             switch await albumCheck(keepers) {
             case .success(let check) where !check.missing.isEmpty:
-                return .junkChanged("A copy you chose to keep is no longer in your library.")
+                return .junkChanged(L("A copy you chose to keep is no longer in your library."))
             case .failure(let error):
                 return error
             case .success:
@@ -1037,7 +1037,7 @@ final class AppModel {
             // A nearly full phone only has room for some of the stills.
             let left = approved.count - results.count
             if left > 0 {
-                self.errorMessage = "Made \(results.count == 1 ? "1 still" : "\(results.count) stills"). There wasn't room for the other \(left) yet: empty Recently Deleted, then run it again."
+                self.errorMessage = L("Made \(results.count == 1 ? L("1 still") : L("\(results.count) stills")). There wasn't room for the other \(left) yet: empty Recently Deleted, then run it again.")
             }
             return CleanupGuide(kind: .convertedLivePhotos(results), removedIDs: results.map(\.originalID), expectedBytes: saved)
         }
@@ -1186,12 +1186,14 @@ final class AppModel {
                 let results = try await changes.replaceVideos(with: prepared)
                 var notes: [String] = []
                 if waiting > 0 {
-                    notes.append("\(waiting == 1 ? "1 more video is" : "\(waiting) more videos are") waiting for room: empty Recently Deleted, then shrink again.")
+                    notes.append(waiting == 1
+                        ? L("1 more video is waiting for room: empty Recently Deleted, then shrink again.")
+                        : L("\(waiting) more videos are waiting for room: empty Recently Deleted, then shrink again."))
                 }
                 if failed > 0 {
                     notes.append(failed == 1
-                        ? "Couldn't shrink 1 of the videos; the ones that worked were swapped in."
-                        : "Couldn't shrink \(failed) of the videos; the ones that worked were swapped in.")
+                        ? L("Couldn't shrink 1 of the videos; the ones that worked were swapped in.")
+                        : L("Couldn't shrink \(failed) of the videos; the ones that worked were swapped in."))
                 }
                 if !notes.isEmpty { self.errorMessage = notes.joined(separator: " ") }
                 // The copies are made after the baseline, so emptying Recently
@@ -1334,8 +1336,8 @@ final class AppModel {
     /// every copy of a duplicate. Returns nil on success, or why nothing was deleted.
     @discardableResult
     func deleteFiles(_ approved: [FileItem], keeping keepers: [FileItem]) async -> FileChangeError? {
-        guard let pickedFolder, let fileReport, !approved.isEmpty else { return .changed("Nothing was approved.") }
-        guard !isChanging else { return .changed("Something else is still running.") }
+        guard let pickedFolder, let fileReport, !approved.isEmpty else { return .changed(L("Nothing was approved.")) }
+        guard !isChanging else { return .changed(L("Something else is still running.")) }
         do {
             try fileReport.validate(remove: Set(approved.map(\.id)), keepers: Set(keepers.map(\.id)))
         } catch let error as FileChangeError {
@@ -1354,7 +1356,7 @@ final class AppModel {
             if let baseline {
                 fileReclaim = ReclaimMeasurement(baseline: baseline, expectedBytes: receipt.deletedBytes)
                 let count = receipt.deleted.count
-                freed.open(.files, title: count == 1 ? "Deleted 1 file" : "Deleted \(count) files", baseline: baseline, expectedBytes: receipt.deletedBytes)
+                freed.open(.files, title: count == 1 ? L("Deleted 1 file") : L("Deleted \(count) files"), baseline: baseline, expectedBytes: receipt.deletedBytes)
                 saveFreed()
             }
             // Files skip Recently Deleted, so the space should be back already.
@@ -1464,9 +1466,9 @@ extension AppModel {
         }
         var ledger = FreedLedger()
         let actions: [(source: FreedSource, title: String, bytes: Int64)] = [
-            (.photos, "Deleted 14 items", 1_840_000_000),
-            (.videos, "Trimmed and shrank a video", 610_000_000),
-            (.files, "Deleted 3 files", 420_000_000),
+            (.photos, L("Deleted 14 items"), 1_840_000_000),
+            (.videos, L("Trimmed and shrank a video"), 610_000_000),
+            (.files, L("Deleted 3 files"), 420_000_000),
             (.guides, "WhatsApp", 2_130_000_000),
         ]
         for (index, action) in actions.enumerated() {

@@ -13,11 +13,11 @@ public enum FileChangeError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .noAccess:
-            "SimpleShrink can't open that folder any more. Pick it again. Nothing was deleted."
+            L("SimpleShrink can't open that folder any more. Pick it again. Nothing was deleted.")
         case .unsafe(let check):
-            "\(check.problem ?? "The safety check failed.") Scan again. Nothing was deleted."
+            L("\(check.problem ?? L("The safety check failed.")) Scan again. Nothing was deleted.")
         case .changed(let detail):
-            "\(detail) Scan again. Nothing was deleted."
+            L("\(detail) Scan again. Nothing was deleted.")
         case .verificationFailed(let detail):
             detail
         }

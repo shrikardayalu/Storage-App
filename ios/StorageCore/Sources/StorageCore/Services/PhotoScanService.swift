@@ -17,7 +17,7 @@ public enum PhotoScanError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .accessDenied:
-            "SimpleShrink can't see your photos. You can allow access in Settings."
+            L("SimpleShrink can't see your photos. You can allow access in Settings.")
         }
     }
 }

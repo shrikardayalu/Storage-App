@@ -28,7 +28,9 @@ let package = Package(
             ],
             path: "StorageApp",
             // Info.plist exists only after `xcodegen generate` on a Mac.
-            exclude: ["Resources", "Info.plist"],
+            // Localization/ holds the .lproj folders, which xtool.yml copies into the app
+            // itself (not a resource bundle), where Bundle.main finds them.
+            exclude: ["Resources", "Info.plist", "Localization"],
             // xtool installs with `-c release` by default (see Tools/xtool-dev.sh),
             // which would otherwise drop DEBUG and lock Pro tools behind StoreKit
             // on a sideloaded phone. Keep the debug helpers available there.

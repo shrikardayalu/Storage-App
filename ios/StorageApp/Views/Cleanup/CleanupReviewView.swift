@@ -42,23 +42,23 @@ struct CleanupReviewView: View {
             .safeAreaInset(edge: .bottom) { deleteBar }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
+                    Button(L("Cancel")) { dismiss() }
                         .disabled(model.isChanging)
                 }
             }
             .overlay {
-                if model.isChanging { WorkingOverlay(message: "Deleting…") }
+                if model.isChanging { WorkingOverlay(message: L("Deleting…")) }
             }
             .confirmationDialog(
-                "Delete \(countText) from your library?",
+                L("Delete \(countText) from your library?"),
                 isPresented: $confirming,
                 titleVisibility: .visible
             ) {
-                Button("Delete \(countText)", role: .destructive) {
+                Button(L("Delete \(countText)"), role: .destructive) {
                     Task { await deleteApproved() }
                 }
             } message: {
-                Text("\(ByteFormatter.string(totalBytes, precision: .twoDecimals)). They go to Recently Deleted, where you can still get them back for 30 days. Nothing else is touched.")
+                Text(L("\(ByteFormatter.string(totalBytes, precision: .twoDecimals)). They go to Recently Deleted, where you can still get them back for 30 days. Nothing else is touched."))
             }
         }
         .interactiveDismissDisabled(model.isChanging)
@@ -70,18 +70,18 @@ struct CleanupReviewView: View {
     }
 
     private var countText: String {
-        approved.count == 1 ? "1 Item" : "\(approved.count) Items"
+        approved.count == 1 ? L("1 Item") : L("\(approved.count) Items")
     }
 
     // MARK: Header
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("look before it goes")
+            Text(L("look before it goes"))
                 .font(.hand(20))
                 .foregroundStyle(Theme.accent)
                 .handwritten(progress, start: 0, length: 0.18)
-            Text("Review what you picked")
+            Text(L("Review what you picked"))
                 .font(.display(32))
                 .boiling()
                 .tracking(-1)
@@ -95,15 +95,15 @@ struct CleanupReviewView: View {
     private var receipt: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Cleanup receipt")
+                Text(L("Cleanup receipt"))
                     .font(.display(21))
                     .tracking(-0.5)
                 Spacer()
-                Text("your library")
+                Text(L("your library"))
                     .font(.hand(16))
                     .foregroundStyle(.secondary)
             }
-            Text("YOUR PHOTO LIBRARY · TODAY")
+            Text(L("YOUR PHOTO LIBRARY · TODAY"))
                 .font(.caption2.weight(.semibold))
                 .tracking(2)
                 .foregroundStyle(.secondary)
@@ -111,7 +111,7 @@ struct CleanupReviewView: View {
             DashedRule().padding(.vertical, 12)
 
             if approved.isEmpty {
-                Text("Nothing left on the receipt. Cancel and pick again.")
+                Text(L("Nothing left on the receipt. Cancel and pick again."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .padding(.vertical, 12)
@@ -129,7 +129,7 @@ struct CleanupReviewView: View {
             DashedRule().padding(.vertical, 12)
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("TO DELETE")
+                    Text(L("TO DELETE"))
                         .font(.caption2.weight(.bold))
                         .tracking(1.8)
                         .foregroundStyle(.secondary)
@@ -137,7 +137,7 @@ struct CleanupReviewView: View {
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text("ITEMS")
+                    Text(L("ITEMS"))
                         .font(.caption2.weight(.bold))
                         .tracking(1.8)
                         .foregroundStyle(.secondary)
@@ -155,20 +155,20 @@ struct CleanupReviewView: View {
     @ViewBuilder
     private var stamp: some View {
         if isChecking {
-            RubberStamp(top: "safety check", main: "checking…", color: .secondary, angle: -6)
+            RubberStamp(top: L("safety check"), main: L("checking…"), color: .secondary, angle: -6)
                 .opacity(0.8)
         } else if isSafe {
-            RubberStamp(top: "safety check", main: "passed", color: Theme.accent)
+            RubberStamp(top: L("safety check"), main: L("passed"), color: Theme.accent)
                 .transition(.scale(scale: 1.8).combined(with: .opacity).motionSafe)
         } else if check != nil || checkError != nil {
-            RubberStamp(top: "safety check", main: "stopped", color: Theme.tomatoInk, angle: 7)
+            RubberStamp(top: L("safety check"), main: L("stopped"), color: Theme.tomatoInk, angle: 7)
                 .transition(.scale(scale: 1.8).combined(with: .opacity).motionSafe)
         }
     }
 
     private func flag(for item: MediaItem) -> String? {
         guard let check else { return nil }
-        if check.missing.contains(item.id) { return "not in your library any more, tap × to take it off" }
+        if check.missing.contains(item.id) { return L("not in your library any more, tap × to take it off") }
         return nil
     }
 
@@ -177,12 +177,12 @@ struct CleanupReviewView: View {
     private var safetyList: some View {
         let inAlbum = check.map { $0.missing.isEmpty } ?? false
         return VStack(alignment: .leading, spacing: 12) {
-            Text("Before anything is deleted")
+            Text(L("Before anything is deleted"))
                 .font(.headline)
-            SafetyLine(done: inAlbum && !isChecking, text: "Every item is still in your library, checked just now", progress: progress, start: 0.35)
-            SafetyLine(done: inAlbum && !isChecking, text: "Only these items change, nothing else", progress: progress, start: 0.5)
-            SafetyLine(done: true, text: "iOS asks you to confirm once more", progress: progress, start: 0.65)
-            SafetyLine(done: true, text: "They wait 30 days in Recently Deleted, so you can undo", progress: progress, start: 0.8)
+            SafetyLine(done: inAlbum && !isChecking, text: L("Every item is still in your library, checked just now"), progress: progress, start: 0.35)
+            SafetyLine(done: inAlbum && !isChecking, text: L("Only these items change, nothing else"), progress: progress, start: 0.5)
+            SafetyLine(done: true, text: L("iOS asks you to confirm once more"), progress: progress, start: 0.65)
+            SafetyLine(done: true, text: L("They wait 30 days in Recently Deleted, so you can undo"), progress: progress, start: 0.8)
         }
         .padding(.top, 18)
     }
@@ -194,11 +194,11 @@ struct CleanupReviewView: View {
             Button {
                 confirming = true
             } label: {
-                Label("Delete \(countText)", systemImage: "trash")
+                Label(L("Delete \(countText)"), systemImage: "trash")
             }
             .buttonStyle(.stickerDestructive)
             .disabled(!isSafe || model.isChanging)
-            Text(isSafe ? "Only the items on this receipt." : "Delete unlocks when the safety check passes.")
+            Text(isSafe ? L("Only the items on this receipt.") : L("Delete unlocks when the safety check passes."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -280,7 +280,7 @@ private struct ReceiptRow: View {
                     .background(Theme.well, in: Circle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Take \(item.filename) off the receipt")
+            .accessibilityLabel(L("Take \(item.filename) off the receipt"))
         }
         .padding(.vertical, 6)
         .padding(.horizontal, 8)
@@ -309,7 +309,7 @@ struct SafetyLine: View {
         .opacity(progress >= start - 0.1 ? 1 : 0)
         .animation(.easeOut(duration: 0.3).motionSafe, value: progress >= start - 0.1)
         .accessibilityElement(children: .combine)
-        .accessibilityValue(done ? "Passed" : "Not yet")
+        .accessibilityValue(done ? L("Passed") : L("Not yet"))
     }
 }
 

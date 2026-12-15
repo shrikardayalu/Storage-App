@@ -35,7 +35,7 @@ struct EmptyStateView: View {
 
 /// Banner note on what the app may read and change.
 struct SafetyNote: View {
-    var text = "SimpleShrink reads your photo library and your free space. In Files, it sees only a folder you pick. It changes only what you approve. Your photos, files and storage readings stay on your iPhone."
+    var text = L("SimpleShrink reads your photo library and your free space. In Files, it sees only a folder you pick. It changes only what you approve. Your photos, files and storage readings stay on your iPhone.")
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
@@ -84,13 +84,13 @@ struct WorkingOverlay: View {
 /// The small mint PRO tag on anything that needs Pro.
 struct ProTag: View {
     var body: some View {
-        Text("PRO")
+        Text(L("PRO"))
             .font(.caption2.weight(.heavy))
             .tracking(0.8)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(Theme.mint, in: Capsule())
             .foregroundStyle(Color(hex: 0x1A1A17))
-            .accessibilityLabel("Pro")
+            .accessibilityLabel(L("Pro"))
     }
 }

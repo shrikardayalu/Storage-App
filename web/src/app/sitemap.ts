@@ -3,6 +3,7 @@ import { getAllCompareArticles } from "@/lib/compare-articles";
 import { getAllGuides } from "@/lib/guides";
 import { absoluteUrl } from "@/lib/site";
 import { guidePath, localizedPath, translations } from "@/lib/locales";
+import { getMarketGuides, marketGuidePath } from "@/lib/market-guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const guides = getAllGuides();
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: absoluteUrl(localizedPath(language, "/")) },
       { url: absoluteUrl(localizedPath(language, guidePath)) },
     ])),
+    ...getMarketGuides().map((g) => ({ url: absoluteUrl(marketGuidePath(g.language, g.slug)), lastModified: g.updated })),
     { url: absoluteUrl("/guides"), lastModified: newest },
     ...guides.map((guide) => ({
       url: absoluteUrl(`/guides/${guide.slug}`),

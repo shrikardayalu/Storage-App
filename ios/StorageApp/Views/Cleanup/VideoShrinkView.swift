@@ -50,17 +50,17 @@ struct VideosView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("smaller videos, same memories")
+                    Text(L("smaller videos, same memories"))
                         .font(.hand(20))
                         .foregroundStyle(Theme.accent)
                         .handwritten(progress, start: 0, length: 0.3)
-                    Text("Shrink videos")
+                    Text(L("Shrink videos"))
                         .font(.display(32))
                         .boiling()
                         .tracking(-1)
                         .accessibilityAddTraits(.isHeader)
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text("Up to about")
+                        Text(L("Up to about"))
                             .font(.title3.weight(.semibold))
                             .foregroundStyle(.secondary)
                         SizeText(bytes: bestSaving, style: .title, unitStyle: .headline, precision: .twoDecimals)
@@ -72,7 +72,7 @@ struct VideosView: View {
                 if !videos.isEmpty { qualityPicker.tourTarget("quality") }
                 list(approvedCount: approved.count).tourTarget("items")
                 if leftAlone > 0 {
-                    Text("\(leftAlone == 1 ? "1 video is" : "\(leftAlone) videos are") left alone: slo-mo, Cinematic, spatial and ProRes videos stay as they are, and very small videos aren't worth it.")
+                    Text((leftAlone == 1 ? L("1 video is left alone: slo-mo, Cinematic, spatial and ProRes videos stay as they are, and very small videos aren't worth it.") : L("\(leftAlone) videos are left alone: slo-mo, Cinematic, spatial and ProRes videos stay as they are, and very small videos aren't worth it.")))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -90,7 +90,7 @@ struct VideosView: View {
         .background(PaperBackground())
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .scopePicker($scope, label: "Which videos to shrink", isShown: !videos.isEmpty, isDisabled: model.isChanging)
+        .scopePicker($scope, label: L("Which videos to shrink"), isShown: !videos.isEmpty, isDisabled: model.isChanging)
         .navigationDestination(item: $opened) { VideoShrinkView(item: $0) }
         .mediaPreview($preview)
         .safeAreaInset(edge: .bottom) {
@@ -102,18 +102,18 @@ struct VideosView: View {
                 // Cancel is there while copies are being made; nothing in Photos has changed yet.
                 WorkingOverlay(
                     message: batch.done < batch.total
-                        ? "Making smaller copies… \(batch.done + 1) of \(batch.total)\(Self.timeLeft(model.videoBatchSecondsLeft))"
-                        : "Swapping in your smaller videos…",
-                    cancelTitle: batch.done < batch.total ? "Cancel" : nil,
+                        ? L("Making smaller copies… \(batch.done + 1) of \(batch.total)\(Self.timeLeft(model.videoBatchSecondsLeft))")
+                        : L("Swapping in your smaller videos…"),
+                    cancelTitle: batch.done < batch.total ? L("Cancel") : nil,
                     onCancel: { model.cancelVideoBatch() }
                 )
             }
         }
         .featureTour(.videos, enabled: !model.isChanging)
-        .confirmationDialog("Shrink \(approved.count == 1 ? "1 video" : "\(approved.count) videos")?", isPresented: $confirming, titleVisibility: .visible) {
+        .confirmationDialog(L("Shrink \(approved.count == 1 ? L("1 video") : L("\(approved.count) videos"))?"), isPresented: $confirming, titleVisibility: .visible) {
             Button(Self.buttonTitle(approved.count)) { Task { await shrink(approved) } }
         } message: {
-            Text("SimpleShrink makes a smaller copy of each one first and only swaps the ones that come out clearly smaller. Copies keep their date, location and favorite. The originals go to Recently Deleted, where you can recover them for 30 days. If there isn't room for every copy, it does as many as fit. Each video is re-made frame by frame, so a long list can take a while: keep the app open while it works, or pick a few in Select.")
+            Text(L("SimpleShrink makes a smaller copy of each one first and only swaps the ones that come out clearly smaller. Copies keep their date, location and favorite. The originals go to Recently Deleted, where you can recover them for 30 days. If there isn't room for every copy, it does as many as fit. Each video is re-made frame by frame, so a long list can take a while: keep the app open while it works, or pick a few in Select."))
         }
         .task(id: videos.map(\.id)) {
             chosen.formIntersection(videos.map(\.id))
@@ -125,19 +125,19 @@ struct VideosView: View {
     static func timeLeft(_ seconds: TimeInterval?) -> String {
         guard let seconds, seconds.isFinite, seconds > 0 else { return "" }
         let minutes = Int((seconds / 60).rounded())
-        if minutes < 1 { return "\nLess than a minute left" }
-        return minutes == 1 ? "\nAbout 1 minute left" : "\nAbout \(minutes) minutes left"
+        if minutes < 1 { return L("\nLess than a minute left") }
+        return minutes == 1 ? L("\nAbout 1 minute left") : L("\nAbout \(minutes) minutes left")
     }
 
     private static func buttonTitle(_ count: Int) -> String {
-        count == 1 ? "Shrink 1 Video" : "Shrink \(count) Videos"
+        count == 1 ? L("Shrink 1 Video") : L("Shrink \(count) Videos")
     }
 
     // MARK: Sections
 
     private var qualityPicker: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(scope == .all ? "Shrink all at once" : "Shrink the ones you pick")
+            Text(scope == .all ? L("Shrink all at once") : L("Shrink the ones you pick"))
                 .font(.headline)
             HStack(spacing: 8) {
                 ForEach(BatchVideoQuality.allCases) { option in
@@ -181,22 +181,22 @@ struct VideosView: View {
         if videos.isEmpty {
             EmptyStateView(
                 illustration: .compress,
-                title: "No videos to shrink",
-                message: "Nothing in your library is a video that can be made smaller."
+                title: L("No videos to shrink"),
+                message: L("Nothing in your library is a video that can be made smaller.")
             )
         } else {
             // Lazy: a library can hold hundreds of these.
             LazyVStack(alignment: .leading, spacing: 0) {
                 HStack {
-                    Text("\(videos.count) \(videos.count == 1 ? "video" : "videos")")
+                    Text("\(videos.count) \(videos.count == 1 ? L("video") : L("videos"))")
                         .font(.headline)
                     Spacer()
                     if scope == .select {
-                        Text("\(approvedCount) picked")
+                        Text(L("\(approvedCount) picked"))
                             .font(.hand(16))
                             .foregroundStyle(Theme.accent)
                         if !chosen.isEmpty {
-                            Button("Clear") { chosen = [] }
+                            Button(L("Clear")) { chosen = [] }
                                 .font(.subheadline.weight(.semibold))
                                 .padding(.leading, 6)
                         }
@@ -204,8 +204,8 @@ struct VideosView: View {
                 }
                 .padding(.bottom, 4)
                 Text(scope == .all
-                     ? "Every video is included. Switch to Select at the top to choose which ones. Tap a video to trim it or pick its quality yourself, or press and hold to play it."
-                     : "Tick the videos to shrink. Tap a video to trim it or pick its quality yourself, or press and hold to play it.")
+                     ? L("Every video is included. Switch to Select at the top to choose which ones. Tap a video to trim it or pick its quality yourself, or press and hold to play it.")
+                     : L("Tick the videos to shrink. Tap a video to trim it or pick its quality yourself, or press and hold to play it."))
                     .fixedSize(horizontal: false, vertical: true)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -224,8 +224,8 @@ struct VideosView: View {
                             }
                             .buttonStyle(.plain)
                             .disabled(blockedReason != nil)
-                            .accessibilityLabel("Include \(item.filename)")
-                            .accessibilityValue(chosen.contains(item.id) ? "Picked" : "Not picked")
+                            .accessibilityLabel(L("Include \(item.filename)"))
+                            .accessibilityValue(chosen.contains(item.id) ? L("Picked") : L("Not picked"))
                         }
                         VideoRow(item: item, pick: pick(item), saving: saving(item), blockedReason: blockedReason)
                             .tapAndHold(isEnabled: blockedReason == nil) {
@@ -248,14 +248,14 @@ struct VideosView: View {
                 confirming = true
             } label: {
                 Text(approved.isEmpty
-                     ? "Pick Videos"
-                     : "\(Self.buttonTitle(approved.count)), Save ~\(ByteFormatter.string(batchSaving, precision: .twoDecimals))")
+                     ? L("Pick Videos")
+                     : L("\(Self.buttonTitle(approved.count)), Save ~\(ByteFormatter.string(batchSaving, precision: .twoDecimals))"))
             }
             .buttonStyle(.sticker)
             .disabled(approved.isEmpty || check == nil || model.isChanging)
             Text(check == nil
-                 ? (error == nil ? "Checking your library…" : "Fix the problem above to continue.")
-                 : "One tap: copies first, then one swap. Originals go to Recently Deleted.")
+                 ? (error == nil ? L("Checking your library…") : L("Fix the problem above to continue."))
+                 : L("One tap: copies first, then one swap. Originals go to Recently Deleted."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -269,7 +269,7 @@ struct VideosView: View {
 
     private func blockedReason(_ item: MediaItem) -> String? {
         guard let check else { return nil }
-        if check.missing.contains(item.id) { return "not in your library any more" }
+        if check.missing.contains(item.id) { return L("not in your library any more") }
         return nil
     }
 
@@ -332,7 +332,7 @@ private struct VideoRow: View {
                     Text("\(VideoTime.resolution(item.pixelWidth, item.pixelHeight)) · \(item.creationDate.formatted(date: .abbreviated, time: .omitted))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Text("\(pick.quality.title.lowercased()) · \(pick.reason)")
+                    Text("\(pick.quality.title.midSentence) · \(pick.reason)")
                         .font(.hand(14))
                         .foregroundStyle(Theme.accent)
                         .lineLimit(1)
@@ -342,11 +342,11 @@ private struct VideoRow: View {
             VStack(alignment: .trailing, spacing: 1) {
                 Text(ByteFormatter.string(item.currentBytes, precision: .twoDecimals))
                     .font(.subheadline.weight(.bold).monospacedDigit())
-                Text("about −\(ByteFormatter.string(saving, precision: .twoDecimals))")
+                Text(L("about −\(ByteFormatter.string(saving, precision: .twoDecimals))"))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(Theme.accent)
             }
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.tertiary)
         }
@@ -419,13 +419,13 @@ struct VideoShrinkView: View {
         .safeAreaInset(edge: .bottom) { actionBar }
         .overlay {
             if model.isChanging {
-                WorkingOverlay(message: prepared == nil ? "Making a smaller copy…" : "Swapping in your smaller video…")
+                WorkingOverlay(message: prepared == nil ? L("Making a smaller copy…") : L("Swapping in your smaller video…"))
             }
         }
-        .confirmationDialog("Replace with the smaller video?", isPresented: $confirming, titleVisibility: .visible) {
-            Button("Replace Video") { Task { await replace() } }
+        .confirmationDialog(L("Replace with the smaller video?"), isPresented: $confirming, titleVisibility: .visible) {
+            Button(L("Replace Video")) { Task { await replace() } }
         } message: {
-            Text("The smaller copy goes in your library with the same date, location and favorite. The original goes to Recently Deleted, where you can recover it for 30 days.")
+            Text(L("The smaller copy goes in your library with the same date, location and favorite. The original goes to Recently Deleted, where you can recover it for 30 days."))
         }
         .task {
             await player.load(item.id)
@@ -456,7 +456,7 @@ struct VideoShrinkView: View {
                 VStack(spacing: 6) {
                     Image(systemName: "video.slash")
                         .font(.title2)
-                    Text("Can't play a preview of this video right now.")
+                    Text(L("Can't play a preview of this video right now."))
                         .font(.footnote)
                         .multilineTextAlignment(.center)
                 }
@@ -475,11 +475,11 @@ struct VideoShrinkView: View {
     private var trimSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Trim")
+                Text(L("Trim"))
                     .font(.headline)
                 Spacer()
                 if isTrimmed {
-                    Button("Keep all") { trim = .full(duration) }
+                    Button(L("Keep all")) { trim = .full(duration) }
                         .font(.subheadline.weight(.semibold))
                 }
             }
@@ -488,7 +488,7 @@ struct VideoShrinkView: View {
             HStack {
                 Text(VideoTime.string(trim.start))
                 Spacer()
-                Text(isTrimmed ? "keeping \(VideoTime.string(trim.length))" : "keeping all")
+                Text(isTrimmed ? L("keeping \(VideoTime.string(trim.length))") : L("keeping all"))
                     .font(.hand(15))
                     .foregroundStyle(isTrimmed ? Theme.accent : Color.secondary)
                 Spacer()
@@ -502,7 +502,7 @@ struct VideoShrinkView: View {
 
     private var qualitySection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Quality")
+            Text(L("Quality"))
                 .font(.headline)
             ForEach(VideoQuality.allCases) { option in
                 let estimate = VideoShrink.estimatedBytes(for: item, edit: VideoEdit(quality: option, trim: trim))
@@ -523,7 +523,7 @@ struct VideoShrinkView: View {
                             Text(Self.savingText(item.currentBytes - estimate))
                                 .font(.subheadline.weight(.bold).monospacedDigit())
                                 .foregroundStyle(Theme.accent)
-                            Text("\u{2248} \(ByteFormatter.string(estimate, precision: .twoDecimals)) after")
+                            Text(L("\u{2248} \(ByteFormatter.string(estimate, precision: .twoDecimals)) after"))
                                 .font(.caption2.monospacedDigit())
                                 .foregroundStyle(.secondary)
                         }
@@ -544,19 +544,19 @@ struct VideoShrinkView: View {
         return VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("BEFORE")
+                    Text(L("BEFORE"))
                         .font(.caption2.weight(.bold))
                         .tracking(1.4)
                         .foregroundStyle(.secondary)
                     SizeText(bytes: item.currentBytes, style: .title2, unitStyle: .subheadline, precision: .twoDecimals)
                 }
                 Spacer()
-                Image(systemName: "arrow.right")
+                Image(systemName: "arrow.forward")
                     .font(.headline)
                     .foregroundStyle(.tertiary)
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(prepared == nil ? "AFTER, ABOUT" : "AFTER, MEASURED")
+                    Text(prepared == nil ? L("AFTER, ABOUT") : L("AFTER, MEASURED"))
                         .font(.caption2.weight(.bold))
                         .tracking(1.4)
                         .foregroundStyle(prepared == nil ? Color.secondary : Theme.accent)
@@ -566,7 +566,7 @@ struct VideoShrinkView: View {
             }
             savedLine(saved: item.currentBytes - after, measured: prepared != nil)
             if let prepared {
-                Text("Your copy is ready, \(VideoTime.string(prepared.newDuration)) long. Nothing in Photos has changed yet.")
+                Text(L("Your copy is ready, \(VideoTime.string(prepared.newDuration)) long. Nothing in Photos has changed yet."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -583,14 +583,14 @@ struct VideoShrinkView: View {
                 .foregroundStyle(Theme.accent)
                 .accessibilityHidden(true)
             if saved > 0 {
-                Text("\(measured ? "Saves" : "Saves about") \(ByteFormatter.string(saved, precision: .twoDecimals))")
+                Text(measured ? L("Saves \(ByteFormatter.string(saved, precision: .twoDecimals))") : L("Saves about \(ByteFormatter.string(saved, precision: .twoDecimals))"))
                     .font(.headline)
                 Spacer(minLength: 6)
-                Text("\(Int((share * 100).rounded()))% smaller")
+                Text(L("\(Int((share * 100).rounded()))% smaller"))
                     .font(.subheadline.weight(.semibold).monospacedDigit())
                     .foregroundStyle(Theme.accent)
             } else {
-                Text("No space saved at this setting. Try Smaller file or trim it.")
+                Text(L("No space saved at this setting. Try Smaller file or trim it."))
                     .font(.subheadline.weight(.semibold))
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -601,26 +601,26 @@ struct VideoShrinkView: View {
 
     /// "Saves 120.40 MB", or "No saving" when there's nothing to gain.
     static func savingText(_ bytes: Int64) -> String {
-        bytes > 0 ? "Saves \(ByteFormatter.string(bytes, precision: .twoDecimals))" : "No saving"
+        bytes > 0 ? L("Saves \(ByteFormatter.string(bytes, precision: .twoDecimals))") : L("No saving")
     }
 
     private var actionBar: some View {
         VStack(spacing: 6) {
             if let prepared {
                 Button(prepared.savedBytes > 0
-                       ? "Replace Video, Save \(ByteFormatter.string(prepared.savedBytes, precision: .twoDecimals))"
-                       : "Replace Video") { confirming = true }
+                       ? L("Replace Video, Save \(ByteFormatter.string(prepared.savedBytes, precision: .twoDecimals))")
+                       : L("Replace Video")) { confirming = true }
                     .buttonStyle(.sticker)
                     .disabled(model.isChanging)
-                Button("Throw away the copy") { discardCopy() }
+                Button(L("Throw away the copy")) { discardCopy() }
                     .font(.footnote.weight(.semibold))
                     .disabled(model.isChanging)
-                    .accessibilityHint("Saves \(ByteFormatter.accessibilityString(prepared.savedBytes, precision: .twoDecimals)) if you replace instead")
+                    .accessibilityHint(L("Saves \(ByteFormatter.accessibilityString(prepared.savedBytes, precision: .twoDecimals)) if you replace instead"))
             } else {
-                Button("Make Smaller Copy") { Task { await prepare() } }
+                Button(L("Make Smaller Copy")) { Task { await prepare() } }
                     .buttonStyle(.sticker)
                     .disabled(model.isChanging || duration < VideoTrim.minimumLength)
-                Text("Makes a copy first so you see its real size. Nothing in Photos changes yet.")
+                Text(L("Makes a copy first so you see its real size. Nothing in Photos changes yet."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -734,11 +734,11 @@ private struct TrimBar: View {
                     .strokeBorder(Theme.accent, lineWidth: 3)
                     .frame(width: max(x(trim.end) - x(trim.start), 0) + handle * 2)
                     .offset(x: x(trim.start) - handle)
-                knob(at: x(trim.start) - handle, label: "Start", value: trim.start) { px in
+                knob(at: x(trim.start) - handle, isStart: true, value: trim.start) { px in
                     trim = VideoTrim(start: time(px), end: trim.end).clamped(to: duration)
                     scrub(trim.start)
                 }
-                knob(at: x(trim.end), label: "End", value: trim.end) { px in
+                knob(at: x(trim.end), isStart: false, value: trim.end) { px in
                     trim = VideoTrim(start: trim.start, end: time(px)).clamped(to: duration)
                     scrub(trim.end)
                 }
@@ -746,10 +746,12 @@ private struct TrimBar: View {
             .coordinateSpace(name: Self.space)
             .frame(height: geo.size.height)
         }
+        // Time runs left to right here in every language, like the system's own trimmer.
+        .environment(\.layoutDirection, .leftToRight)
     }
 
     /// `move` gets the finger's position along the bar.
-    private func knob(at offset: CGFloat, label: String, value: TimeInterval, move: @escaping (CGFloat) -> Void) -> some View {
+    private func knob(at offset: CGFloat, isStart: Bool, value: TimeInterval, move: @escaping (CGFloat) -> Void) -> some View {
         RoundedRectangle(cornerRadius: 6, style: .continuous)
             .fill(Theme.accent)
             .overlay(Capsule().fill(.white).frame(width: 3, height: 16))
@@ -759,11 +761,11 @@ private struct TrimBar: View {
                 move(value.location.x)
             })
             .accessibilityElement()
-            .accessibilityLabel("\(label) of the part to keep")
+            .accessibilityLabel(isStart ? L("Start of the part to keep") : L("End of the part to keep"))
             .accessibilityValue(VideoTime.string(value))
             .accessibilityAdjustableAction { direction in
                 let step: TimeInterval = direction == .increment ? 1 : -1
-                trim = (label == "Start"
+                trim = (isStart
                     ? VideoTrim(start: trim.start + step, end: trim.end)
                     : VideoTrim(start: trim.start, end: trim.end + step)).clamped(to: duration)
             }

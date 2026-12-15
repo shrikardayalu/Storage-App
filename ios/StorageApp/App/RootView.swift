@@ -70,22 +70,22 @@ struct RootView: View {
         return TabView(selection: $model.selectedTab) {
             NavigationStack { HomeView() }
                 .environment(\.drawInProgress, drawIn)
-                .tabItem { Label("Home", systemImage: "house") }
+                .tabItem { Label(L("Home"), systemImage: "house") }
                 .tag(AppTab.home)
 
             NavigationStack { LibraryView() }
-                .tabItem { Label("Library", systemImage: "photo.on.rectangle.angled") }
+                .tabItem { Label(L("Library"), systemImage: "photo.on.rectangle.angled") }
                 .tag(AppTab.library)
 
             NavigationStack { SettingsView() }
-                .tabItem { Label("Settings", systemImage: "gearshape") }
+                .tabItem { Label(L("Settings"), systemImage: "gearshape") }
                 .tag(AppTab.settings)
         }
         .alert(
-            "Something went wrong",
+            L("Something went wrong"),
             isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })
         ) {
-            Button("OK", role: .cancel) {}
+            Button(L("OK"), role: .cancel) {}
         } message: {
             Text(model.errorMessage ?? "")
         }

@@ -33,28 +33,28 @@ enum CleanupMethod: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .shrinkVideos: "Shrink & trim videos"
-        case .photoCleanup: "One-tap Photo Cleanup"
-        case .duplicates: "Duplicates and junk"
-        case .livePhotos: "Live Photos \u{2192} stills"
-        case .screenshots: "Re-save screenshots"
-        case .swipe: "Swipe to clean"
-        case .bursts: "Best shot of each burst"
-        case .chatAttachments: "Old Messages attachments"
+        case .shrinkVideos: L("Shrink & trim videos")
+        case .photoCleanup: L("One-tap Photo Cleanup")
+        case .duplicates: L("Duplicates and junk")
+        case .livePhotos: L("Live Photos \u{2192} stills")
+        case .screenshots: L("Re-save screenshots")
+        case .swipe: L("Swipe to clean")
+        case .bursts: L("Best shot of each burst")
+        case .chatAttachments: L("Old Messages attachments")
         }
     }
 
     /// One line under the title in onboarding's picks and Home's plan.
     var pitch: String {
         switch self {
-        case .shrinkVideos: "Same videos, a fraction of the size"
-        case .photoCleanup: "Live Photos to stills, duplicates and junk, all at once"
-        case .duplicates: "Copies, blurry shots, old screenshots"
-        case .livePhotos: "Keep the photo, drop the hidden video clip"
-        case .screenshots: "Same screenshots, a fraction of the size"
-        case .swipe: "Likely deletes, one at a time. Swipe left to delete"
-        case .bursts: "Keep the best shot, clear the rest"
-        case .chatAttachments: "We'll show you where they pile up"
+        case .shrinkVideos: L("Same videos, a fraction of the size")
+        case .photoCleanup: L("Live Photos to stills, duplicates and junk, all at once")
+        case .duplicates: L("Copies, blurry shots, old screenshots")
+        case .livePhotos: L("Keep the photo, drop the hidden video clip")
+        case .screenshots: L("Same screenshots, a fraction of the size")
+        case .swipe: L("Likely deletes, one at a time. Swipe left to delete")
+        case .bursts: L("Keep the best shot, clear the rest")
+        case .chatAttachments: L("We'll show you where they pile up")
         }
     }
 
@@ -257,7 +257,7 @@ struct SwipeCandidate: Identifiable, Equatable {
     static func all(from report: JunkReport) -> [SwipeCandidate] {
         let copies = report.duplicates.flatMap { group in
             group.items.filter { $0.id != group.suggestedKeeper }.map {
-                SwipeCandidate(item: $0, reason: group.isExact ? "An exact copy. The best one stays" : "Nearly the same as another shot",
+                SwipeCandidate(item: $0, reason: group.isExact ? L("An exact copy. The best one stays") : L("Nearly the same as another shot"),
                                keeper: group.suggestedKeeper)
             }
         }

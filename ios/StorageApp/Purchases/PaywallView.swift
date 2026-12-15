@@ -109,7 +109,7 @@ struct PaywallView: View {
         .sensoryFeedback(.selection, trigger: selected)
         .sensoryFeedback(.success, trigger: boughtTick)
         .alert(item: $message) { message in
-            Alert(title: Text(message.title), message: Text(message.body), dismissButton: .default(Text("OK")))
+            Alert(title: Text(message.title), message: Text(message.body), dismissButton: .default(Text(L("OK"))))
         }
     }
 
@@ -132,13 +132,13 @@ struct PaywallView: View {
                             .frame(height: 10)
                             .offset(y: 8)
                     }
-                Text(context.freedBytes == nil ? "more you can get back with Pro." : "more waiting for Pro.")
+                Text(context.freedBytes == nil ? L("more you can get back with Pro.") : L("more waiting for Pro."))
                     .font(.display(20))
                     .boiling()
                     .padding(.top, 2)
             } else {
                 HStack(alignment: .top, spacing: 10) {
-                    Text("Shrink it.\nDon't delete it.")
+                    Text(L("Shrink it.\nDon't delete it."))
                         .font(.display(32))
                         .boiling()
                     Spacer(minLength: 0)
@@ -152,8 +152,8 @@ struct PaywallView: View {
     }
 
     private var eyebrow: String {
-        guard let freed = context.freedBytes, freed > 0 else { return "your scan found" }
-        return "you just freed \(ByteFormatter.string(freed, precision: .twoDecimals)). nice. there's"
+        guard let freed = context.freedBytes, freed > 0 else { return L("your scan found") }
+        return L("you just freed \(ByteFormatter.string(freed, precision: .twoDecimals)). nice. there's")
     }
 
     private var features: some View {
@@ -171,7 +171,7 @@ struct PaywallView: View {
             HStack(spacing: 8) {
                 Image(systemName: "lock.shield")
                     .foregroundStyle(Theme.accent)
-                Text("Swipe to clean, burst picks and deleting by hand stay free.")
+                Text(L("Swipe to clean, burst picks and deleting by hand stay free."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -206,7 +206,7 @@ struct PaywallView: View {
                 if purchases.isPurchasing {
                     SketchSpinner(size: 22)
                 } else {
-                    Text(selected == .annual ? "Get Pro for the year" : "Get Pro")
+                    Text(selected == .annual ? L("Get Pro for the year") : L("Get Pro"))
                 }
             }
             .buttonStyle(.sticker)
@@ -252,7 +252,7 @@ private func restorePurchases(_ purchases: PurchaseStore, onPurchased: @escaping
             boughtTick.wrappedValue += 1
             onPurchased()
         } else if let body = outcome.message {
-            message.wrappedValue = PaywallMessage(title: "Restore Purchases", body: body)
+            message.wrappedValue = PaywallMessage(title: L("Restore Purchases"), body: body)
         }
     }
 }
@@ -273,9 +273,9 @@ private func handle(_ outcome: PurchaseStore.Outcome, onPurchased: () -> Void, b
     case .cancelled:
         break
     case .pending:
-        message = PaywallMessage(title: "Waiting for approval", body: "Pro turns on by itself as soon as the purchase is approved.")
+        message = PaywallMessage(title: L("Waiting for approval"), body: L("Pro turns on by itself as soon as the purchase is approved."))
     case .failed(let reason):
-        message = PaywallMessage(title: "Purchase didn't go through", body: reason)
+        message = PaywallMessage(title: L("Purchase didn't go through"), body: reason)
     }
 }
 
@@ -285,11 +285,11 @@ private struct LegalLinks: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            Button("Restore", action: onRestore)
+            Button(L("Restore"), action: onRestore)
             Text("·").foregroundStyle(.tertiary)
-            Link("Terms", destination: PaywallConfig.termsURL)
+            Link(L("Terms"), destination: PaywallConfig.termsURL)
             Text("·").foregroundStyle(.tertiary)
-            Link("Privacy", destination: PaywallConfig.privacyURL)
+            Link(L("Privacy"), destination: PaywallConfig.privacyURL)
         }
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
@@ -351,7 +351,7 @@ private struct PlanOption: View {
         .sticker(fill: isSelected ? Theme.mintSoft : Theme.surface, padding: 12)
         .overlay(alignment: .topTrailing) {
             if plan == .annual {
-                RubberStamp(top: "save", main: "\(savingsPercent)%", color: Theme.tomatoInk, angle: 8)
+                RubberStamp(top: L("save"), main: "\(savingsPercent)%", color: Theme.tomatoInk, angle: 8)
                     .scaleEffect(0.62)
                     .offset(x: 6, y: -14)
                     .boilingShape(0.35, seed: 9)
@@ -364,9 +364,9 @@ private struct PlanOption: View {
 
     private var subtitle: String {
         switch plan {
-        case .weekly: "Billed weekly, cancel anytime"
-        case .annual: "Just \(annualPerWeek)/week, billed yearly"
-        case .lifetime: "Pay once"
+        case .weekly: L("Billed weekly, cancel anytime")
+        case .annual: L("Just \(annualPerWeek)/week, billed yearly")
+        case .lifetime: L("Pay once")
         }
     }
 }
@@ -394,17 +394,17 @@ struct LifetimeOfferView: View {
                 .stamped(progress, at: 0.05)
 
             VStack(spacing: 10) {
-                Text(isOneTimeOffer ? "one-time offer" : "pay once")
+                Text(isOneTimeOffer ? L("one-time offer") : L("pay once"))
                     .font(.hand(20))
                     .foregroundStyle(Theme.accent)
                     .handwritten(progress, start: 0.12, length: 0.15)
-                Text("Not into subscriptions?\nPay once. Keep Pro forever.")
+                Text(L("Not into subscriptions?\nPay once. Keep Pro forever."))
                     .font(.display(32))
                     .multilineTextAlignment(.center)
                     .boiling()
                 // A tester bought Lifetime and wasn't sure what it gets, so it's spelled out.
-                Text("The same Pro as a subscription, without renewals: shrink and trim videos, Live Photos to stills, re-save screenshots, clear duplicates and junk in bulk, and one-tap Photo Cleanup. Future updates included."
-                     + (isOneTimeOffer ? " You can also find Lifetime in Settings." : ""))
+                Text(L("The same Pro as a subscription, without renewals: shrink and trim videos, Live Photos to stills, re-save screenshots, clear duplicates and junk in bulk, and one-tap Photo Cleanup. Future updates included.")
+                     + (isOneTimeOffer ? L(" You can also find Lifetime in Settings.") : ""))
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -416,7 +416,7 @@ struct LifetimeOfferView: View {
                     .font(.display(44))
                     .monospacedDigit()
                     .boiling()
-                Text("one payment")
+                Text(L("one payment"))
                     .font(.hand(18))
                     .foregroundStyle(.secondary)
             }
@@ -436,12 +436,12 @@ struct LifetimeOfferView: View {
                     if purchases.isPurchasing {
                         SketchSpinner(size: 22)
                     } else {
-                        Text("Get Lifetime for \(purchases.displayPrice(.lifetime))")
+                        Text(L("Get Lifetime for \(purchases.displayPrice(.lifetime))"))
                     }
                 }
                 .buttonStyle(.sticker)
 
-                Button(isOneTimeOffer ? "No thanks" : "Not now", action: onClose)
+                Button(isOneTimeOffer ? L("No thanks") : L("Not now"), action: onClose)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
 
@@ -472,7 +472,7 @@ struct LifetimeOfferView: View {
         .drawing($progress, duration: 1.4)
         .sensoryFeedback(.success, trigger: boughtTick)
         .alert(item: $message) { message in
-            Alert(title: Text(message.title), message: Text(message.body), dismissButton: .default(Text("OK")))
+            Alert(title: Text(message.title), message: Text(message.body), dismissButton: .default(Text(L("OK"))))
         }
     }
 }
@@ -488,7 +488,7 @@ private struct CloseButton: View {
                 .frame(width: 32, height: 32)
                 .background(Theme.well, in: Circle())
         }
-        .accessibilityLabel("Close")
+        .accessibilityLabel(L("Close"))
     }
 }
 

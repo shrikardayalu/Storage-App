@@ -22,7 +22,7 @@ struct RestartGuideView: View {
                         .font(.body.weight(.bold))
                         .frame(width: 44, height: 44)
                 }
-                .accessibilityLabel("Close")
+                .accessibilityLabel(L("Close"))
             }
             .padding(.horizontal, 12)
 
@@ -30,16 +30,16 @@ struct RestartGuideView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     header
                     steps
-                    Text("Any iPhone: Settings \u{2192} General \u{2192} Shut Down works too.")
+                    Text(L("Any iPhone: Settings \u{2192} General \u{2192} Shut Down works too."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    Picker("This iPhone has", selection: $hasHomeButton) {
-                        Text("Face ID").tag(false)
-                        Text("Home button").tag(true)
+                    Picker(L("This iPhone has"), selection: $hasHomeButton) {
+                        Text(L("Face ID")).tag(false)
+                        Text(L("Home button")).tag(true)
                     }
                     .pickerStyle(.segmented)
-                    .accessibilityLabel("Steps for")
+                    .accessibilityLabel(L("Steps for"))
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 140)
@@ -52,16 +52,16 @@ struct RestartGuideView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("worth a try")
+            Text(L("worth a try"))
                 .font(.hand(20))
                 .foregroundStyle(Theme.accent)
                 .handwritten(progress, start: 0, length: 0.2)
-            Text("Restart your iPhone")
+            Text(L("Restart your iPhone"))
                 .font(.display(34))
                 .boiling()
                 .tracking(-1)
                 .accessibilityAddTraits(.isHeader)
-            Text("A restart gives iOS a chance to clear out temporary files it's been holding on to. Sometimes that frees a lot, sometimes very little. SimpleShrink can't do it for you, but it measures what comes back.")
+            Text(L("A restart gives iOS a chance to clear out temporary files it's been holding on to. Sometimes that frees a lot, sometimes very little. SimpleShrink can't do it for you, but it measures what comes back."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -92,19 +92,19 @@ struct RestartGuideView: View {
     private var actionBar: some View {
         VStack(spacing: 8) {
             if isReady {
-                Label("Free space saved. Restart now, then open SimpleShrink again.", systemImage: "checkmark.circle.fill")
+                Label(L("Free space saved. Restart now, then open SimpleShrink again."), systemImage: "checkmark.circle.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.accent)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Done") { dismiss() }
+                Button(L("Done")) { dismiss() }
                     .buttonStyle(.sticker)
             } else {
-                Button("I'm Restarting Now") {
+                Button(L("I'm Restarting Now")) {
                     Task { await model.startRestart() }
                 }
                 .buttonStyle(.sticker)
-                Text("Saves today's free space, so the next open can show what came back.")
+                Text(L("Saves today's free space, so the next open can show what came back."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -122,11 +122,11 @@ enum RestartSteps {
     static func steps(hasHomeButton: Bool) -> [String] {
         [
             hasHomeButton
-                ? "Press and hold the side button until the power-off slider appears."
-                : "Press and hold the side button and either volume button until the power-off slider appears.",
-            "Drag the slider, then wait about 30 seconds for your iPhone to turn off.",
-            "Press and hold the side button until you see the Apple logo.",
-            "Unlock your iPhone and open SimpleShrink. It measures the space that came back.",
+                ? L("Press and hold the side button until the power-off slider appears.")
+                : L("Press and hold the side button and either volume button until the power-off slider appears."),
+            L("Drag the slider, then wait about 30 seconds for your iPhone to turn off."),
+            L("Press and hold the side button until you see the Apple logo."),
+            L("Unlock your iPhone and open SimpleShrink. It measures the space that came back."),
         ]
     }
 

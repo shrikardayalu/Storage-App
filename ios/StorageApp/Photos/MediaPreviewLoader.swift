@@ -2,6 +2,7 @@ import Photos
 import PhotosUI
 import SwiftUI
 import UIKit
+import StorageCore
 
 /// Loads one item big enough to look at closely, for the press-and-hold
 /// preview. Read-only: nothing here changes Photos.
@@ -76,7 +77,7 @@ struct LivePhotoPlayer: View {
                         Button {
                             plays += 1
                         } label: {
-                            Label("Play", systemImage: "livephoto")
+                            Label(L("Play"), systemImage: "livephoto")
                                 .font(.caption.weight(.bold))
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 6)
@@ -84,7 +85,7 @@ struct LivePhotoPlayer: View {
                         }
                         .buttonStyle(.plain)
                         .padding(10)
-                        .accessibilityLabel("Play Live Photo")
+                        .accessibilityLabel(L("Play Live Photo"))
                     }
             } else if couldNotLoad {
                 // The still is better than nothing.

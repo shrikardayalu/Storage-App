@@ -138,12 +138,12 @@ public enum JunkReason: String, CaseIterable, Identifiable, Hashable, Codable, S
 
     public var title: String {
         switch self {
-        case .duplicate: "Duplicates"
-        case .dark: "Black and pocket shots"
-        case .blurry: "Blurry shots"
-        case .receipt: "Receipts"
-        case .document: "Documents"
-        case .oldScreenshot: "Old screenshots"
+        case .duplicate: L("Duplicates")
+        case .dark: L("Black and pocket shots")
+        case .blurry: L("Blurry shots")
+        case .receipt: L("Receipts")
+        case .document: L("Documents")
+        case .oldScreenshot: L("Old screenshots")
         }
     }
 
@@ -317,15 +317,15 @@ public struct JunkReport: Hashable, Codable, Sendable {
     ///   - keepers: the copy they kept in each duplicate group they touched.
     public func validate(remove: Set<MediaItem.ID>, keepers: Set<MediaItem.ID>) throws {
         guard remove.isDisjoint(with: keepers) else {
-            throw PhotoChangeError.junkChanged("A photo you chose to keep was also marked for removal.")
+            throw PhotoChangeError.junkChanged(L("A photo you chose to keep was also marked for removal."))
         }
         for group in duplicates {
             let ids = Set(group.items.map(\.id))
             if ids.isSubset(of: remove) {
-                throw PhotoChangeError.junkChanged("Every copy of a duplicate was marked for removal.")
+                throw PhotoChangeError.junkChanged(L("Every copy of a duplicate was marked for removal."))
             }
             if !ids.isDisjoint(with: remove), ids.isDisjoint(with: keepers) {
-                throw PhotoChangeError.junkChanged("A duplicate has no copy picked to keep.")
+                throw PhotoChangeError.junkChanged(L("A duplicate has no copy picked to keep."))
             }
         }
     }
@@ -414,7 +414,8 @@ public enum JunkFinder {
     /// Prices plus a word receipts use.
     static func isReceipt(_ lines: [String]) -> Bool {
         let text = lines.joined(separator: "\n").lowercased()
-        let words = ["total", "subtotal", "tax", "change due", "cash", "visa", "mastercard", "receipt", "amount", "balance", "tip"]
+        let words = ["total", "subtotal", "tax", "change due", "cash", "visa", "mastercard", "receipt", "amount", "balance", "tip",
+                     "summe", "gesamt", "mwst", "betrag", "quittung", "kassenbon", "zu zahlen"]
         guard words.contains(where: { text.contains($0) }) else { return false }
         let prices = text.matches(of: #/\d+[.,]\d{2}\b/#).count
         return prices >= 2

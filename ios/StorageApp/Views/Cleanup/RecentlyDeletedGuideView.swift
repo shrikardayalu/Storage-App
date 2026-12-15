@@ -13,6 +13,7 @@ struct RecentlyDeletedGuideView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var step: Step = .done
     @State private var forward = true
     @State private var progress: CGFloat = 0
@@ -56,22 +57,22 @@ struct RecentlyDeletedGuideView: View {
             case .done, .summary: ""
             case .why:
                 switch swap {
-                case .none: "The space isn't back yet"
-                case .stills: "Your stills are safe"
-                case .video: "Your smaller video is safe"
-                case .screenshots: "Your screenshots are safe"
+                case .none: L("The space isn't back yet")
+                case .stills: L("Your stills are safe")
+                case .video: L("Your smaller video is safe")
+                case .screenshots: L("Your screenshots are safe")
                 }
-            case .openPhotos: "Open Photos"
-            case .findAlbum: "Find Recently Deleted"
+            case .openPhotos: L("Open Photos")
+            case .findAlbum: L("Find Recently Deleted")
             case .select:
                 switch swap {
-                case .none: "Tap Select, pick, Delete"
-                case .stills: "Delete only the Live versions"
-                case .video: "Delete only the original"
-                case .screenshots: "Delete only the old PNGs"
+                case .none: L("Tap Select, pick, Delete")
+                case .stills: L("Delete only the Live versions")
+                case .video: L("Delete only the original")
+                case .screenshots: L("Delete only the old PNGs")
                 }
-            case .confirm: "Confirm on iOS"
-            case .measure: "Your space, measured"
+            case .confirm: L("Confirm on iOS")
+            case .measure: L("Your space, measured")
             }
         }
 
@@ -80,26 +81,26 @@ struct RecentlyDeletedGuideView: View {
             case .done, .measure, .summary: ""
             case .why:
                 switch swap {
-                case .none: "iOS keeps deleted photos for 30 days in case you change your mind. Until you empty them, they still fill your iPhone."
-                case .stills: "Each still is already in your library, right where the Live Photo was. What went to Recently Deleted is only the old Live version: the same photo plus its 3-second video. iOS keeps it for 30 days, so it still takes space until you empty it."
-                case .video: "The smaller copy is already in your library, with the same date and place. What went to Recently Deleted is the original, full-size video. iOS keeps it for 30 days, so it still takes space until you empty it."
-                case .screenshots: "Each smaller copy is already in your library, with the same date. What went to Recently Deleted is the old PNG version of each screenshot. iOS keeps them for 30 days, so they still take space until you empty them."
+                case .none: L("iOS keeps deleted photos for 30 days in case you change your mind. Until you empty them, they still fill your iPhone.")
+                case .stills: L("Each still is already in your library, right where the Live Photo was. What went to Recently Deleted is only the old Live version: the same photo plus its 3-second video. iOS keeps it for 30 days, so it still takes space until you empty it.")
+                case .video: L("The smaller copy is already in your library, with the same date and place. What went to Recently Deleted is the original, full-size video. iOS keeps it for 30 days, so it still takes space until you empty it.")
+                case .screenshots: L("Each smaller copy is already in your library, with the same date. What went to Recently Deleted is the old PNG version of each screenshot. iOS keeps them for 30 days, so they still take space until you empty them.")
                 }
-            case .openPhotos: "SimpleShrink can't empty Recently Deleted for you. Only you can, and it takes about ten seconds."
-            case .findAlbum: "Scroll to the bottom, to Utilities. On iOS 17, it's in the Albums tab. Unlock it with Face ID or your passcode."
+            case .openPhotos: L("SimpleShrink can't empty Recently Deleted for you. Only you can, and it takes about ten seconds.")
+            case .findAlbum: L("Scroll to the bottom, to Utilities. On iOS 17, it's in the Albums tab. Unlock it with Face ID or your passcode.")
             case .select:
                 switch swap {
-                case .none: "Pick only what SimpleShrink just removed (shown below). Delete All works too, but only if nothing else in there matters to you."
-                case .stills: "The photos from SimpleShrink in here are the old Live versions (shown below). They look like your stills because they're the same photo, but your stills never go in Recently Deleted. Deleting these only removes the extra video."
-                case .video: "The video from SimpleShrink in here is the original, full-size one (shown below). It looks like your smaller copy because it's the same video, but your copy never goes in Recently Deleted."
-                case .screenshots: "The screenshots from SimpleShrink in here are the old PNG versions (shown below). They look like your screenshots because they're the same image, but your smaller copies never go in Recently Deleted."
+                case .none: L("Pick only what SimpleShrink just removed (shown below). Delete All works too, but only if nothing else in there matters to you.")
+                case .stills: L("The photos from SimpleShrink in here are the old Live versions (shown below). They look like your stills because they're the same photo, but your stills never go in Recently Deleted. Deleting these only removes the extra video.")
+                case .video: L("The video from SimpleShrink in here is the original, full-size one (shown below). It looks like your smaller copy because it's the same video, but your copy never goes in Recently Deleted.")
+                case .screenshots: L("The screenshots from SimpleShrink in here are the old PNG versions (shown below). They look like your screenshots because they're the same image, but your smaller copies never go in Recently Deleted.")
                 }
             case .confirm:
                 switch swap {
-                case .none: "Tap Delete From This iPhone. This is the step that gives the space back."
-                case .stills: "Tap Delete From This iPhone. This erases only the old Live versions. Your stills stay in your library."
-                case .video: "Tap Delete From This iPhone. This erases only the original. Your smaller video stays in your library."
-                case .screenshots: "Tap Delete From This iPhone. This erases only the old PNGs. Your smaller screenshots stay in your library."
+                case .none: L("Tap Delete From This iPhone. This is the step that gives the space back.")
+                case .stills: L("Tap Delete From This iPhone. This erases only the old Live versions. Your stills stay in your library.")
+                case .video: L("Tap Delete From This iPhone. This erases only the original. Your smaller video stays in your library.")
+                case .screenshots: L("Tap Delete From This iPhone. This erases only the old PNGs. Your smaller screenshots stay in your library.")
                 }
             }
         }
@@ -158,8 +159,10 @@ struct RecentlyDeletedGuideView: View {
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .gesture(DragGesture(minimumDistance: 30).onEnded { value in
-                if value.translation.width < -60 { go(+1) }
-                if value.translation.width > 60 { go(-1) }
+                // Pages turn the other way in right-to-left languages.
+                let width = layoutDirection == .rightToLeft ? -value.translation.width : value.translation.width
+                if width < -60 { go(+1) }
+                if width > 60 { go(-1) }
             })
             controls
         }
@@ -178,10 +181,10 @@ struct RecentlyDeletedGuideView: View {
         .task(id: step) {
             if step == .measure { await model.checkReclaim() }
         }
-        .alert("Couldn't open Photos", isPresented: $couldNotOpenPhotos) {
-            Button("OK", role: .cancel) {}
+        .alert(L("Couldn't open Photos"), isPresented: $couldNotOpenPhotos) {
+            Button(L("OK"), role: .cancel) {}
         } message: {
-            Text("Open the Photos app from your Home Screen, then follow the steps here.")
+            Text(L("Open the Photos app from your Home Screen, then follow the steps here."))
         }
     }
 
@@ -199,7 +202,7 @@ struct RecentlyDeletedGuideView: View {
                     .overlay(Circle().strokeBorder(Theme.ink, lineWidth: 1.5))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Close guide")
+            .accessibilityLabel(L("Close guide"))
             Spacer()
             StepDots(count: steps.count, current: steps.firstIndex(of: step) ?? 0)
             Spacer()
@@ -266,20 +269,20 @@ struct RecentlyDeletedGuideView: View {
     private var stepLinks: some View {
         if step == .summary {
             HStack(spacing: 20) {
-                Button("See the Full Steps") { showFullSteps(keepOn: false) }
-                Button("Turn Steps Back On") { showFullSteps(keepOn: true) }
+                Button(L("See the Full Steps")) { showFullSteps(keepOn: false) }
+                Button(L("Turn Steps Back On")) { showFullSteps(keepOn: true) }
             }
             .modifier(GuideLinkStyle())
         } else if step.isInPhotos || step == .why, showSteps {
             // Turns the steps off for good and switches to the one-page summary.
-            Button("Skip these steps from now on") {
+            Button(L("Skip these steps from now on")) {
                 showSteps = false
                 seeFullSteps = false
                 forward = true
                 withAnimation(.snappy.motionSafe) { step = .summary }
             }
             .modifier(GuideLinkStyle())
-            .accessibilityHint("Shows a one-page summary instead. You can turn the steps back on in Settings.")
+            .accessibilityHint(L("Shows a one-page summary instead. You can turn the steps back on in Settings."))
         }
     }
 
@@ -304,33 +307,33 @@ struct RecentlyDeletedGuideView: View {
             switch step {
             case .openPhotos:
                 Button(action: openPhotos) {
-                    Label("Open Photos", systemImage: "arrow.up.forward.app")
+                    Label(L("Open Photos"), systemImage: "arrow.up.forward.app")
                 }
                 .buttonStyle(.sticker)
-                Button("I'm in Photos, next") { go(+1) }
+                Button(L("I'm in Photos, next")) { go(+1) }
                     .buttonStyle(.soft)
             case .summary:
                 Button(action: openPhotos) {
-                    Label("Open Photos", systemImage: "arrow.up.forward.app")
+                    Label(L("Open Photos"), systemImage: "arrow.up.forward.app")
                 }
                 .buttonStyle(.sticker)
-                Button("I Emptied It, Measure") { go(+1) }
+                Button(L("I Emptied It, Measure")) { go(+1) }
                     .buttonStyle(.soft)
             case .measure:
-                Button(model.reclaim?.isDone == true ? "Done" : "Close for Now") { model.closeGuide() }
+                Button(model.reclaim?.isDone == true ? L("Done") : L("Close for Now")) { model.closeGuide() }
                     .buttonStyle(.sticker)
                 if model.reclaim?.isDone != true {
-                    Button(steps.contains(.summary) ? "Show the Summary Again" : "Show the Steps Again") {
+                    Button(steps.contains(.summary) ? L("Show the Summary Again") : L("Show the Steps Again")) {
                         forward = false
                         withAnimation(.snappy.motionSafe) { step = steps.contains(.summary) ? .summary : .openPhotos }
                     }
                     .buttonStyle(.soft)
                 }
             default:
-                Button(step == .done ? "Get the Space Back" : "Next") { go(+1) }
+                Button(step == .done ? L("Get the Space Back") : L("Next")) { go(+1) }
                     .buttonStyle(.sticker)
                 if step != .done {
-                    Button("Back") { go(-1) }
+                    Button(L("Back")) { go(-1) }
                         .buttonStyle(.soft)
                 }
             }
@@ -389,7 +392,7 @@ private struct DonePage: View {
                 }
                 .onReceipt()
                 .overlay(alignment: .bottomTrailing) {
-                    RubberStamp(top: "only touched", main: "what you OK'd")
+                    RubberStamp(top: L("only touched"), main: L("what you OK'd"))
                         .stamped(progress, at: 0.78)
                         .offset(x: 4, y: 20)
                 }
@@ -403,34 +406,34 @@ private struct DonePage: View {
 
     private var eyebrow: String {
         switch guide.kind {
-        case .deleted: "done, and double-checked"
-        case .convertedLivePhotos: "same photos, minus the video"
-        case .keptBurstPicks: "best shots kept"
-        case .shrunkVideo: "same memory, smaller file"
-        case .shrunkVideos: "one tap, every video checked"
-        case .photoCleanup: "one tap, every photo checked"
-        case .resavedScreenshots: "same screenshots, smaller files"
+        case .deleted: L("done, and double-checked")
+        case .convertedLivePhotos: L("same photos, minus the video")
+        case .keptBurstPicks: L("best shots kept")
+        case .shrunkVideo: L("same memory, smaller file")
+        case .shrunkVideos: L("one tap, every video checked")
+        case .photoCleanup: L("one tap, every photo checked")
+        case .resavedScreenshots: L("same screenshots, smaller files")
         }
     }
 
     private var title: String {
         switch guide.kind {
-        case .deleted: "Moved \(guide.count == 1 ? "1 item" : "\(guide.count) items") to Recently Deleted"
-        case .convertedLivePhotos: "Made \(guide.count == 1 ? "1 still" : "\(guide.count) stills")"
+        case .deleted: L("Moved \(guide.count == 1 ? L("1 item") : L("\(guide.count) items")) to Recently Deleted")
+        case .convertedLivePhotos: L("Made \(guide.count == 1 ? L("1 still") : L("\(guide.count) stills"))")
         case .keptBurstPicks(let receipt):
-            "Kept \(receipt.keepers.count == 1 ? "1 shot" : "\(receipt.keepers.count) shots"), moved \(guide.count) to Recently Deleted"
-        case .shrunkVideo(let result): result.wasTrimmed ? "Trimmed and shrank your video" : "Shrank your video"
-        case .shrunkVideos: guide.count == 1 ? "Shrank 1 video" : "Shrank \(guide.count) videos"
+            L("Kept \(receipt.keepers.count == 1 ? L("1 shot") : L("\(receipt.keepers.count) shots")), moved \(guide.count) to Recently Deleted")
+        case .shrunkVideo(let result): result.wasTrimmed ? L("Trimmed and shrank your video") : L("Shrank your video")
+        case .shrunkVideos: guide.count == 1 ? L("Shrank 1 video") : L("Shrank \(guide.count) videos")
         case .photoCleanup(let receipt, let stills):
             Self.cleanupTitle(removed: receipt?.deleted.count ?? 0, stills: stills.count)
-        case .resavedScreenshots: "Re-saved \(guide.count == 1 ? "1 screenshot" : "\(guide.count) screenshots")"
+        case .resavedScreenshots: L("Re-saved \(guide.count == 1 ? L("1 screenshot") : L("\(guide.count) screenshots"))")
         }
     }
 
     private static func cleanupTitle(removed: Int, stills: Int) -> String {
         let parts = [
-            removed > 0 ? "Removed \(removed == 1 ? "1 photo" : "\(removed) photos")" : nil,
-            stills > 0 ? "made \(stills == 1 ? "1 still" : "\(stills) stills")" : nil,
+            removed > 0 ? L("Removed \(removed == 1 ? L("1 photo") : L("\(removed) photos"))") : nil,
+            stills > 0 ? L("made \(stills == 1 ? L("1 still") : L("\(stills) stills"))") : nil,
         ].compactMap { $0 }
         let text = parts.joined(separator: ", ")
         return text.prefix(1).uppercased() + text.dropFirst()
@@ -439,21 +442,21 @@ private struct DonePage: View {
     @ViewBuilder
     private func deletedProof(_ receipt: DeletionReceipt) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text("Your library")
+            Text(L("Your library"))
                 .font(.subheadline.weight(.semibold))
             Spacer()
-            Text("\(receipt.countBefore) → \(receipt.countAfter) items")
+            Text(L("\(receipt.countBefore) → \(receipt.countAfter) items"))
                 .font(.metric(.title3))
                 .monospacedDigit()
         }
         DashedRule()
-        SafetyLine(done: receipt.onlyApprovedRemoved, text: "Exactly the \(receipt.deleted.count) you approved left your library", progress: progress, start: 0.3)
-        SafetyLine(done: receipt.onlyApprovedRemoved, text: "Every other item is still there", progress: progress, start: 0.42)
-        SafetyLine(done: true, text: "Nothing else in your library was touched", progress: progress, start: 0.54)
+        SafetyLine(done: receipt.onlyApprovedRemoved, text: L("Exactly the \(receipt.deleted.count) you approved left your library"), progress: progress, start: 0.3)
+        SafetyLine(done: receipt.onlyApprovedRemoved, text: L("Every other item is still there"), progress: progress, start: 0.42)
+        SafetyLine(done: true, text: L("Nothing else in your library was touched"), progress: progress, start: 0.54)
         DashedRule()
         HStack(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("WAITING IN RECENTLY DELETED")
+                Text(L("WAITING IN RECENTLY DELETED"))
                     .font(.caption2.weight(.bold))
                     .tracking(1.4)
                     .foregroundStyle(.secondary)
@@ -467,24 +470,24 @@ private struct DonePage: View {
     private func burstProof(_ receipt: BurstReceipt) -> some View {
         HStack(alignment: .firstTextBaseline) {
             // These counts are only the burst shots that were checked, not the whole library.
-            Text("These bursts")
+            Text(L("These bursts"))
                 .font(.subheadline.weight(.semibold))
             Spacer()
-            Text("\(receipt.countBefore) → \(receipt.countAfter) shots")
+            Text(L("\(receipt.countBefore) → \(receipt.countAfter) shots"))
                 .font(.metric(.title3))
                 .monospacedDigit()
         }
         DashedRule()
         SafetyLine(
             done: receipt.keptPick.count == receipt.keepers.count,
-            text: receipt.keepers.count == 1 ? "The burst has only your pick left" : "Each of the \(receipt.keepers.count) bursts has only your pick left",
+            text: receipt.keepers.count == 1 ? L("The burst has only your pick left") : L("Each of the \(receipt.keepers.count) bursts has only your pick left"),
             progress: progress, start: 0.3
         )
-        SafetyLine(done: receipt.onlyApprovedRemoved, text: "Exactly the other \(receipt.removed.count) shots left your library", progress: progress, start: 0.42)
-        SafetyLine(done: true, text: "Nothing else in your library was touched", progress: progress, start: 0.54)
+        SafetyLine(done: receipt.onlyApprovedRemoved, text: L("Exactly the other \(receipt.removed.count) shots left your library"), progress: progress, start: 0.42)
+        SafetyLine(done: true, text: L("Nothing else in your library was touched"), progress: progress, start: 0.54)
         DashedRule()
         VStack(alignment: .leading, spacing: 2) {
-            Text("WAITING IN RECENTLY DELETED")
+            Text(L("WAITING IN RECENTLY DELETED"))
                 .font(.caption2.weight(.bold))
                 .tracking(1.4)
                 .foregroundStyle(.secondary)
@@ -495,35 +498,35 @@ private struct DonePage: View {
     @ViewBuilder
     private func videoProof(_ result: VideoReplacement) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text("Video")
+            Text(L("Video"))
                 .font(.subheadline.weight(.semibold))
             Spacer()
-            Text("\(ByteFormatter.string(result.originalBytes, precision: .twoDecimals)) → \(ByteFormatter.string(result.newBytes, precision: .twoDecimals))")
+            Text(L("\(ByteFormatter.string(result.originalBytes, precision: .twoDecimals)) → \(ByteFormatter.string(result.newBytes, precision: .twoDecimals))"))
                 .font(.metric(.title3))
                 .monospacedDigit()
         }
         DashedRule()
-        SafetyLine(done: result.isSmaller, text: "Smaller, by \(ByteFormatter.string(max(result.savedBytes, 0), precision: .twoDecimals))", progress: progress, start: 0.26)
+        SafetyLine(done: result.isSmaller, text: L("Smaller, by \(ByteFormatter.string(max(result.savedBytes, 0), precision: .twoDecimals))"), progress: progress, start: 0.26)
         SafetyLine(
             done: result.rightLength,
             text: result.wasTrimmed
-                ? "Trimmed to \(VideoTime.string(result.newDuration)) of \(VideoTime.string(result.originalDuration))"
-                : "Full length, \(VideoTime.string(result.newDuration))",
+                ? L("Trimmed to \(VideoTime.string(result.newDuration)) of \(VideoTime.string(result.originalDuration))")
+                : L("Full length, \(VideoTime.string(result.newDuration))"),
             progress: progress, start: 0.34
         )
-        SafetyLine(done: result.keptDate, text: "Date kept", progress: progress, start: 0.42)
-        SafetyLine(done: result.keptLocation, text: "Location kept", progress: progress, start: 0.5)
-        SafetyLine(done: result.keptFavorite, text: "Favorite kept", progress: progress, start: 0.58)
-        SafetyLine(done: result.keptAlbum && result.originalGone, text: "Swapped in place, in the same albums", progress: progress, start: 0.66)
+        SafetyLine(done: result.keptDate, text: L("Date kept"), progress: progress, start: 0.42)
+        SafetyLine(done: result.keptLocation, text: L("Location kept"), progress: progress, start: 0.5)
+        SafetyLine(done: result.keptFavorite, text: L("Favorite kept"), progress: progress, start: 0.58)
+        SafetyLine(done: result.keptAlbum && result.originalGone, text: L("Swapped in place, in the same albums"), progress: progress, start: 0.66)
         if !result.keptEverything {
-            Text("Something didn't match. The original is in Recently Deleted, so you can recover it there instead of emptying it.")
+            Text(L("Something didn't match. The original is in Recently Deleted, so you can recover it there instead of emptying it."))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(Theme.tomatoInk)
                 .fixedSize(horizontal: false, vertical: true)
         }
         DashedRule()
         VStack(alignment: .leading, spacing: 2) {
-            Text("ORIGINAL IN RECENTLY DELETED")
+            Text(L("ORIGINAL IN RECENTLY DELETED"))
                 .font(.caption2.weight(.bold))
                 .tracking(1.4)
                 .foregroundStyle(.secondary)
@@ -536,35 +539,35 @@ private struct DonePage: View {
         let before = results.reduce(Int64(0)) { $0 + $1.originalBytes }
         let after = results.reduce(Int64(0)) { $0 + $1.newBytes }
         HStack(alignment: .firstTextBaseline) {
-            Text(results.count == 1 ? "1 video" : "\(results.count) videos")
+            Text(results.count == 1 ? L("1 video") : L("\(results.count) videos"))
                 .font(.subheadline.weight(.semibold))
             Spacer()
-            Text("\(ByteFormatter.string(before, precision: .twoDecimals)) → \(ByteFormatter.string(after, precision: .twoDecimals))")
+            Text(L("\(ByteFormatter.string(before, precision: .twoDecimals)) → \(ByteFormatter.string(after, precision: .twoDecimals))"))
                 .font(.metric(.title3))
                 .monospacedDigit()
         }
         DashedRule()
-        SafetyLine(done: results.allSatisfy(\.isSmaller), text: "Each one smaller, \(ByteFormatter.string(max(before - after, 0), precision: .twoDecimals)) in all", progress: progress, start: 0.26)
-        SafetyLine(done: results.allSatisfy(\.rightLength), text: "Full length, nothing cut", progress: progress, start: 0.34)
-        SafetyLine(done: results.allSatisfy(\.keptDate), text: "Dates kept", progress: progress, start: 0.42)
-        SafetyLine(done: results.allSatisfy(\.keptLocation), text: "Locations kept", progress: progress, start: 0.5)
-        SafetyLine(done: results.allSatisfy(\.keptFavorite), text: "Favorites kept", progress: progress, start: 0.58)
-        SafetyLine(done: results.allSatisfy { $0.keptAlbum && $0.originalGone }, text: "Swapped in place, in the same albums", progress: progress, start: 0.66)
+        SafetyLine(done: results.allSatisfy(\.isSmaller), text: L("Each one smaller, \(ByteFormatter.string(max(before - after, 0), precision: .twoDecimals)) in all"), progress: progress, start: 0.26)
+        SafetyLine(done: results.allSatisfy(\.rightLength), text: L("Full length, nothing cut"), progress: progress, start: 0.34)
+        SafetyLine(done: results.allSatisfy(\.keptDate), text: L("Dates kept"), progress: progress, start: 0.42)
+        SafetyLine(done: results.allSatisfy(\.keptLocation), text: L("Locations kept"), progress: progress, start: 0.5)
+        SafetyLine(done: results.allSatisfy(\.keptFavorite), text: L("Favorites kept"), progress: progress, start: 0.58)
+        SafetyLine(done: results.allSatisfy { $0.keptAlbum && $0.originalGone }, text: L("Swapped in place, in the same albums"), progress: progress, start: 0.66)
         if !results.allSatisfy(\.keptEverything) {
-            Text("\(results.filter { !$0.keptEverything }.count) didn't match exactly. The originals are in Recently Deleted, so you can recover them there instead of emptying it.")
+            Text(L("\(results.filter { !$0.keptEverything }.count) didn't match exactly. The originals are in Recently Deleted, so you can recover them there instead of emptying it."))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(Theme.tomatoInk)
                 .fixedSize(horizontal: false, vertical: true)
         }
         if skipped > 0 {
-            Text("\(skipped == 1 ? "1 video was" : "\(skipped) videos were") already efficient, so \(skipped == 1 ? "it was" : "they were") left alone.")
+            Text(skipped == 1 ? L("1 video was already efficient, so it was left alone.") : L("\(skipped) videos were already efficient, so they were left alone."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         DashedRule()
         VStack(alignment: .leading, spacing: 2) {
-            Text("ORIGINALS IN RECENTLY DELETED")
+            Text(L("ORIGINALS IN RECENTLY DELETED"))
                 .font(.caption2.weight(.bold))
                 .tracking(1.4)
                 .foregroundStyle(.secondary)
@@ -575,25 +578,25 @@ private struct DonePage: View {
     @ViewBuilder
     private func screenshotProof(_ receipt: ScreenshotResaveReceipt) -> some View {
         let results = receipt.resaved
-        SafetyLine(done: results.allSatisfy(\.isSameSize), text: "Same image, same size", progress: progress, start: 0.26)
-        SafetyLine(done: results.allSatisfy(\.keptDate), text: "Date kept", progress: progress, start: 0.34)
-        SafetyLine(done: results.allSatisfy(\.keptFavorite), text: "Favorites kept", progress: progress, start: 0.42)
-        SafetyLine(done: results.allSatisfy(\.keptAlbum), text: "Still in the same albums", progress: progress, start: 0.5)
+        SafetyLine(done: results.allSatisfy(\.isSameSize), text: L("Same image, same size"), progress: progress, start: 0.26)
+        SafetyLine(done: results.allSatisfy(\.keptDate), text: L("Date kept"), progress: progress, start: 0.34)
+        SafetyLine(done: results.allSatisfy(\.keptFavorite), text: L("Favorites kept"), progress: progress, start: 0.42)
+        SafetyLine(done: results.allSatisfy(\.keptAlbum), text: L("Still in the same albums"), progress: progress, start: 0.5)
         if !results.allSatisfy(\.keptEverything) {
-            Text("\(results.filter { !$0.keptEverything }.count) didn't match exactly. The originals are in Recently Deleted, so you can recover them there instead of emptying it.")
+            Text(L("\(results.filter { !$0.keptEverything }.count) didn't match exactly. The originals are in Recently Deleted, so you can recover them there instead of emptying it."))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(Theme.tomatoInk)
                 .fixedSize(horizontal: false, vertical: true)
         }
         if !receipt.skipped.isEmpty {
-            Text("\(receipt.skipped.count == 1 ? "1 screenshot was" : "\(receipt.skipped.count) screenshots were") already small, so \(receipt.skipped.count == 1 ? "it was" : "they were") left alone.")
+            Text(receipt.skipped.count == 1 ? L("1 screenshot was already small, so it was left alone.") : L("\(receipt.skipped.count) screenshots were already small, so they were left alone."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         DashedRule()
         VStack(alignment: .leading, spacing: 2) {
-            Text("BACK ONCE YOU EMPTY RECENTLY DELETED")
+            Text(L("BACK ONCE YOU EMPTY RECENTLY DELETED"))
                 .font(.caption2.weight(.bold))
                 .tracking(1.4)
                 .foregroundStyle(.secondary)
@@ -608,20 +611,20 @@ private struct DonePage: View {
             KeptVersusGoing(conversion: first, more: results.count - 1)
             DashedRule()
         }
-        SafetyLine(done: results.allSatisfy(\.isSameStill), text: "Same photo, same size, no video", progress: progress, start: 0.26)
-        SafetyLine(done: results.allSatisfy(\.keptDate), text: "Date kept", progress: progress, start: 0.34)
-        SafetyLine(done: results.allSatisfy(\.keptLocation), text: "Location kept", progress: progress, start: 0.42)
-        SafetyLine(done: results.allSatisfy(\.keptFavorite), text: "Favorites kept", progress: progress, start: 0.5)
-        SafetyLine(done: results.allSatisfy(\.keptAlbum), text: "Still in the same albums", progress: progress, start: 0.58)
+        SafetyLine(done: results.allSatisfy(\.isSameStill), text: L("Same photo, same size, no video"), progress: progress, start: 0.26)
+        SafetyLine(done: results.allSatisfy(\.keptDate), text: L("Date kept"), progress: progress, start: 0.34)
+        SafetyLine(done: results.allSatisfy(\.keptLocation), text: L("Location kept"), progress: progress, start: 0.42)
+        SafetyLine(done: results.allSatisfy(\.keptFavorite), text: L("Favorites kept"), progress: progress, start: 0.5)
+        SafetyLine(done: results.allSatisfy(\.keptAlbum), text: L("Still in the same albums"), progress: progress, start: 0.58)
         if !all {
-            Text("\(results.filter { !$0.keptEverything }.count) didn't match exactly. The originals are in Recently Deleted, so you can recover them there instead of emptying it.")
+            Text(L("\(results.filter { !$0.keptEverything }.count) didn't match exactly. The originals are in Recently Deleted, so you can recover them there instead of emptying it."))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(Theme.tomatoInk)
                 .fixedSize(horizontal: false, vertical: true)
         }
         DashedRule()
         VStack(alignment: .leading, spacing: 2) {
-            Text("OLD LIVE VERSIONS IN RECENTLY DELETED")
+            Text(L("OLD LIVE VERSIONS IN RECENTLY DELETED"))
                 .font(.caption2.weight(.bold))
                 .tracking(1.4)
                 .foregroundStyle(.secondary)
@@ -647,18 +650,18 @@ private struct MeasurePage: View {
         let reclaimed = reclaim?.reclaimedBytes ?? 0
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(done ? "there it is" : "come back after emptying it")
+                Text(done ? L("there it is") : L("come back after emptying it"))
                     .font(.hand(21))
                     .foregroundStyle(Theme.accent)
                     .handwritten(progress, start: 0, length: 0.2)
-                Text(done ? "You got your space back" : "Not back yet")
+                Text(done ? L("You got your space back") : L("Not back yet"))
                     .font(.display(34))
                     .boiling()
                     .tracking(-1.1)
                     .accessibilityAddTraits(.isHeader)
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("FREE SPACE BACK")
+                    Text(L("FREE SPACE BACK"))
                         .font(.caption2.weight(.bold))
                         .tracking(1.8)
                         .foregroundStyle(.secondary)
@@ -684,10 +687,10 @@ private struct MeasurePage: View {
                     .accessibilityHidden(true)
 
                     HStack {
-                        Text("of \(ByteFormatter.string(guide.expectedBytes, precision: .twoDecimals)) waiting")
+                        Text(L("of \(ByteFormatter.string(guide.expectedBytes, precision: .twoDecimals)) waiting"))
                         Spacer()
                         if let latest = reclaim?.latest {
-                            Text("checked \(latest.date.formatted(date: .omitted, time: .standard))")
+                            Text(L("checked \(latest.date.formatted(date: .omitted, time: .standard))"))
                         }
                     }
                     .font(.footnote)
@@ -698,7 +701,7 @@ private struct MeasurePage: View {
                 .sticker(radius: 24, padding: 0)
                 .overlay(alignment: .topTrailing) {
                     if done {
-                        RubberStamp(top: "measured", main: "space back")
+                        RubberStamp(top: L("measured"), main: L("space back"))
                             .stamped(progress, at: 0.55)
                             .offset(x: 8, y: -18)
                     }
@@ -707,7 +710,7 @@ private struct MeasurePage: View {
                 if !done {
                     checkStatus
                         .animation(.snappy.motionSafe, value: model.isCheckingReclaim)
-                    Text("Using iCloud Photos with Optimize iPhone Storage? Anything that was only in iCloud took no space here, so less than the full amount can come back.")
+                    Text(L("Using iCloud Photos with Optimize iPhone Storage? Anything that was only in iCloud took no space here, so less than the full amount can come back."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -722,7 +725,7 @@ private struct MeasurePage: View {
                         } else {
                             Image(systemName: "arrow.clockwise")
                         }
-                        Text(model.isCheckingReclaim ? "Checking Free Space…" : "Measure Again")
+                        Text(model.isCheckingReclaim ? L("Checking Free Space…") : L("Measure Again"))
                     }
                 }
                 .buttonStyle(.soft)
@@ -742,16 +745,16 @@ private struct MeasurePage: View {
         let check = model.lastReclaimCheck
         VStack(alignment: .leading, spacing: 6) {
             if model.isCheckingReclaim {
-                Text("Reading free space for a few seconds, since iOS can be slow to count space from Recently Deleted.")
+                Text(L("Reading free space for a few seconds, since iOS can be slow to count space from Recently Deleted."))
             } else if let check {
                 Text(check.gainedBytes > 0
-                     ? "Checked at \(check.date.formatted(date: .omitted, time: .standard)): \(ByteFormatter.string(check.gainedBytes, precision: .twoDecimals)) more came back. Still counting."
-                     : "Checked at \(check.date.formatted(date: .omitted, time: .standard)): no change yet.")
+                     ? L("Checked at \(check.date.formatted(date: .omitted, time: .standard)): \(ByteFormatter.string(check.gainedBytes, precision: .twoDecimals)) more came back. Still counting.")
+                     : L("Checked at \(check.date.formatted(date: .omitted, time: .standard)): no change yet."))
                     .fontWeight(.semibold)
                     .foregroundStyle(check.gainedBytes > 0 ? Theme.ink : Theme.tomatoInk)
-                Text("Open Recently Deleted in Photos. If the items are still there, they aren't erased yet: tap Select, pick them, then Delete From This iPhone. If it's empty, give iOS a minute and measure again.")
+                Text(L("Open Recently Deleted in Photos. If the items are still there, they aren't erased yet: tap Select, pick them, then Delete From This iPhone. If it's empty, give iOS a minute and measure again."))
             } else {
-                Text("Empty Recently Deleted, then come back here. SimpleShrink measures again each time you return. iOS can take a minute to update free space.")
+                Text(L("Empty Recently Deleted, then come back here. SimpleShrink measures again each time you return. iOS can take a minute to update free space."))
             }
         }
         .font(.subheadline)
@@ -786,30 +789,30 @@ private struct SummaryPage: View {
 
     private var lines: [String] {
         [
-            "Open Photos.",
-            "Scroll down to Utilities (the Albums tab on iOS 17), tap Recently Deleted and unlock it.",
+            L("Open Photos."),
+            L("Scroll down to Utilities (the Albums tab on iOS 17), tap Recently Deleted and unlock it."),
             selectLine,
-            "Tap Delete From This iPhone.",
+            L("Tap Delete From This iPhone."),
         ]
     }
 
     private var selectLine: String {
         switch swap {
-        case .none: "Tap Select, pick what SimpleShrink just removed, then Delete."
-        case .stills: "Tap Select, pick only the old Live versions, then Delete."
-        case .video: "Tap Select, pick only the original video, then Delete."
-        case .screenshots: "Tap Select, pick only the old PNG screenshots, then Delete."
+        case .none: L("Tap Select, pick what SimpleShrink just removed, then Delete.")
+        case .stills: L("Tap Select, pick only the old Live versions, then Delete.")
+        case .video: L("Tap Select, pick only the original video, then Delete.")
+        case .screenshots: L("Tap Select, pick only the old PNG screenshots, then Delete.")
         }
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("the quick version")
+                Text(L("the quick version"))
                     .font(.hand(21))
                     .foregroundStyle(Theme.accent)
                     .handwritten(progress, start: 0, length: 0.2)
-                Text("Empty Recently Deleted")
+                Text(L("Empty Recently Deleted"))
                     .font(.display(34))
                     .boiling()
                     .tracking(-1.1)
@@ -828,11 +831,11 @@ private struct SummaryPage: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .accessibilityElement(children: .combine)
-                        .accessibilityLabel("Step \(index + 1): \(line)")
+                        .accessibilityLabel(L("Step \(index + 1): \(line)"))
                     }
                     DashedRule()
                     HStack(alignment: .firstTextBaseline) {
-                        Text("Waiting in Recently Deleted")
+                        Text(L("Waiting in Recently Deleted"))
                             .font(.subheadline.weight(.semibold))
                         Spacer()
                         Text(ByteFormatter.string(guide.expectedBytes, precision: .twoDecimals))
@@ -918,7 +921,7 @@ private struct StepDots: View {
         }
         .animation(.snappy.motionSafe, value: current)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Step \(current + 1) of \(count)")
+        .accessibilityLabel(L("Step \(current + 1) of \(count)"))
     }
 }
 
@@ -936,10 +939,10 @@ private struct LookForThese: View {
         if !rows.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 Text(stillIDs.isEmpty
-                     ? "look for these"
+                     ? L("look for these")
                      : (stillIDs.count == rows.count
-                        ? "look for these, with the LIVE badge"
-                        : "look for these — LIVE badge on the old Live versions"))
+                        ? L("look for these, with the LIVE badge")
+                        : L("look for these — LIVE badge on the old Live versions")))
                     .font(.hand(18))
                     .foregroundStyle(Theme.accent)
                 ScrollView(.horizontal) {
@@ -967,10 +970,10 @@ private struct SwapSafeNote: View {
 
     private var text: String {
         switch swap {
-        case .video: "Your smaller video stays in your library. Only the original is in Recently Deleted."
-        case .screenshots: "Your smaller screenshots stay in your library. Only the old PNGs are in Recently Deleted."
-        case .stills: "Your stills stay in your library. Only the old Live versions are in Recently Deleted."
-        case .none: "What's below is only in Recently Deleted. Nothing else in your library was touched."
+        case .video: L("Your smaller video stays in your library. Only the original is in Recently Deleted.")
+        case .screenshots: L("Your smaller screenshots stay in your library. Only the old PNGs are in Recently Deleted.")
+        case .stills: L("Your stills stay in your library. Only the old Live versions are in Recently Deleted.")
+        case .none: L("What's below is only in Recently Deleted. Nothing else in your library was touched.")
         }
     }
 
@@ -991,7 +994,7 @@ struct LiveBadge: View {
     var body: some View {
         HStack(spacing: 2) {
             Image(systemName: "livephoto")
-            Text("LIVE")
+            Text(L("LIVE"))
         }
         .font(.system(size: Font.displaySize(8, relativeTo: .caption2), weight: .heavy))
         .foregroundStyle(Color(hex: 0x1A1A17))
@@ -1011,7 +1014,7 @@ private struct KeptVersusGoing: View {
         HStack(alignment: .top, spacing: 12) {
             column(
                 id: conversion.stillID, live: false, color: Theme.accent,
-                heading: "KEPT", detail: "Your still, in your library"
+                heading: L("KEPT"), detail: L("Your still, in your library")
             )
             Image(systemName: "arrow.left.arrow.right")
                 .font(.footnote.weight(.bold))
@@ -1019,11 +1022,11 @@ private struct KeptVersusGoing: View {
                 .padding(.top, 40)
             column(
                 id: conversion.originalID, live: true, color: Theme.tomatoInk,
-                heading: "IN RECENTLY DELETED", detail: "The old Live version: same photo plus its video"
+                heading: L("IN RECENTLY DELETED"), detail: L("The old Live version: same photo plus its video")
             )
         }
         if more > 0 {
-            Text("Same for the other \(more == 1 ? "1 photo" : "\(more) photos").")
+            Text(L("Same for the other \(more == 1 ? L("1 photo") : L("\(more) photos"))."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

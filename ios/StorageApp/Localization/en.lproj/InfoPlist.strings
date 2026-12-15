@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "SimpleShrink";
+"NSPhotoLibraryUsageDescription" = "SimpleShrink needs full access to find what takes up space, like duplicates and large videos. Your photos never leave this iPhone. Nothing is uploaded, and only the items you approve are changed.";

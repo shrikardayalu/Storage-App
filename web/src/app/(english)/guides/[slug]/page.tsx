@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { LanguageMenu } from "@/components/language-menu";
 import { guidePath, languageAlternates } from "@/lib/locales";
+import { marketAlternates } from "@/lib/market-guides";
 import { StickyCta } from "@/components/sticky-cta";
 import { getAllGuides, getGuide, getRelatedGuides, type GuideMeta } from "@/lib/guides";
 import { articleSchema, breadcrumbSchema, faqSchema, graph } from "@/lib/schema";
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
     description: guide.description,
     alternates: {
       canonical: `/guides/${guide.slug}`,
-      languages: `/guides/${guide.slug}` === guidePath ? languageAlternates(guidePath) : undefined,
+      languages: `/guides/${guide.slug}` === guidePath ? languageAlternates(guidePath) : marketAlternates(guide.slug),
     },
     openGraph: {
       type: "article",
