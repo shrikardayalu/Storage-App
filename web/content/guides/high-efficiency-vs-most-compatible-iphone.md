@@ -80,6 +80,6 @@ Sizes vary with the scene, so the honest test is your own camera:
 
 ## The format is only part of your storage
 
-Format decides how efficiently each file is stored. Resolution and frame rate decide how much there is to store, and for video they matter more. A minute of 4K at 60 fps is several times the size of a minute of 1080p at 30 fps in either format. The numbers are in [how to compress videos on iPhone](/guides/compress-videos-iphone), along with ways to shrink videos you've already recorded.
+Format decides how efficiently each file is stored. Resolution and frame rate decide how much there is to store, and for video they matter more. A minute of 4K at 60 fps is several times the size of a minute of 1080p at 30 fps in either format, so [choosing 1080p or 4K](/guides/1080p-vs-4k-iphone) matters more than this setting. The numbers are in [how to compress videos on iPhone](/guides/compress-videos-iphone), along with ways to shrink videos you've already recorded.
 
 Live Photos add a short video to every picture regardless of format; see [whether Live Photos take up more space](/guides/live-photos-storage-iphone). And if your phone is already full, start with [what to delete first when iPhone storage is full](/guides/iphone-storage-full).

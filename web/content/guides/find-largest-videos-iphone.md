@@ -67,7 +67,7 @@ Apple doesn't publish file sizes per minute, so check rather than guess. These a
 
 A short clip in 4K can be bigger than a long one in 1080p, which is why the **Info** check in step 2 matters. Length is a starting point, not the answer.
 
-To learn what your camera records by default, open **Settings → Camera → Record Video**. If you're not sure about the format choice, here's [High Efficiency vs Most Compatible explained](/guides/high-efficiency-vs-most-compatible-iphone). Either setting only changes new videos.
+To learn what your camera records by default, open **Settings → Camera → Record Video**, and see [how to choose between 1080p and 4K](/guides/1080p-vs-4k-iphone). If you're not sure about the format choice, here's [High Efficiency vs Most Compatible explained](/guides/high-efficiency-vs-most-compatible-iphone). Either setting only changes new videos.
 
 ## Is it actually your videos?
 

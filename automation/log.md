@@ -2,6 +2,17 @@
 
 One entry per run, newest first. Each says what changed, why it was picked, where the facts came from, and what to check later. Entries marked **device check** have steps a person should confirm on a real iPhone.
 
+## 2026-12-16 · new guide · `1080p-vs-4k-iphone`
+
+- **Keyword:** 1080p vs 4k iphone (secondary: is 4K worth it on iPhone, 30 or 60 fps, how much storage does 4K video use).
+- **Why:** Search Console (28 days) has one small unanswered cluster ("what happens if i offload photos app", 5 impressions, positions 7 to 9), which belongs on the offload guide and has no Apple source yet, so it went to the backlog. The "X vs Y" camera guide (high efficiency vs most compatible) is one of the site's strongest pages, at positions 6 to 10 for many phrasings, so this is its sibling, from the backlog row "best iphone video settings to save storage". Camera ring; the last guides were core (12-14), adjacent iCloud (12-13), adjacent sharing (12-11). Search results are mostly from the iPhone 6s to iPhone 13 years (Macworld 2015, iMore, PhoneArena, Computerworld). The one opened (Macworld, 2015) is about the iPhone 6s.
+- **Sources (opened this run, page text):** iPhone User Guide, "Record a video" (iph61f49e4bb: tap resolution and frame rate at the top in Video mode; Settings → Camera → Record Video; faster frame rates and higher resolutions make larger files). "Change video recording settings" (iphc1827d32f, iOS 27: Auto FPS / Auto Low Light FPS down to 24 fps; Slo-mo set to 1080p at 240 or 120 fps; Cinematic set to 1080p at 30 fps). Apple Support 116944 (HEVC smaller at the same visual quality; Formats setting; iCloud Photos keeps original format, resolution, frame rate). Apple Support 109041 (ProRes up to 30 times larger than HEVC; Pro models). iPhone User Guide, "See photo and video information" (iph0edb9c18f: swipe up for file size). iPhone 17 tech specs, apple.com (2622 × 1206 display). Macworld 671883 (frame sizes 3840 × 2160 and 1920 × 1080). App claims from docs/PRICING.md, only in the CTA.
+- **Arithmetic and judgment, not stated by Apple:** pixels per frame and per second (1×, 2×, 4×, 8×), the screen comparison, the crop figure, the 10 GB example; which situations suit 1080p, 4K, 30 or 60 fps.
+- **Left out (no source):** megabytes per minute by mode. Apple's web pages don't publish them; compress-videos-iphone already carries figures read from the Settings screen.
+- **Links:** out to high-efficiency-vs-most-compatible-iphone, find-largest-videos-iphone, compress-videos-iphone, trim-video-iphone; in from compress-videos-iphone (Method 3), find-largest-videos-iphone (recording settings) and high-efficiency-vs-most-compatible-iphone (last section). `updated` not bumped on those.
+- **Device check:** on iOS 27, whether **Record Video** still lists an estimated size per minute (written as "many iPhones"), and whether those figures match the table in compress-videos-iphone.
+- **Check on 2027-01-13:** indexed? Impressions for the keyword and "is 4k worth it on iphone"?
+
 ## 2026-12-14 · new guide · `messages-taking-up-storage-iphone`
 
 - **Keyword:** why is messages taking up so much storage on iphone (secondary: messages taking up storage iphone, delete attachments but keep the conversation, does Messages in iCloud free up space).

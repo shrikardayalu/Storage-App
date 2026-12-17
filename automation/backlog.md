@@ -33,6 +33,7 @@ When Search Console has data, real queries beat anything on this list.
 | draft | delete burst photos iphone | `delete-burst-photos-iphone` (draft: post-Done prompt and Bursts collection need a device check) | Best-shot picker (free) |
 | open | how to find blurry photos on iphone | No built-in filter; manual ways and limits | Swipe to clean |
 | open | why are iphone screenshots so large | PNG vs HEIC for screenshots, what re-saving does | Screenshot re-save (Pro) |
+| open | what happens if i offload the photos app on iphone | Search Console 2026-12-16: 5 impressions at positions 7-9 across three phrasings, landing on offload-vs-delete-app-iphone, which doesn't answer it; add a section or FAQ there once an Apple source is found | Photos is where the space is; shrink instead |
 | dropped | how to delete photos from iphone but not icloud | Same intent as `does-deleting-photos-from-iphone-delete-from-icloud` (2026-12-05): a section there | Shrinking instead of deleting |
 | published | how to see photo file size on iphone | `photo-file-size-iphone` | Scan shows where the space went |
 | open | is cleanup app safe for iphone | Search Console 2026-12-07: 4 impressions at position 80, landing elsewhere; check whether `are iphone cleaner apps safe` (compare) owns it before writing | Honest fit |
@@ -47,7 +48,7 @@ When Search Console has data, real queries beat anything on this list.
 | open | how to see total size of selected photos iphone | Forum results say selecting several shows a combined size; needs an Apple source first | Largest-first list |
 | published | trim video iphone to save space | `trim-video-iphone` | Trim tool |
 | open | convert 4k video to 1080p iphone | Shortcuts Encode Media, export options | Video shrink |
-| open | how much storage does 4k video use on iphone | Apple's per-minute table by mode | Video shrink |
+| open | how much storage does 4k video use on iphone | Apple's per-minute table by mode. No Apple web page found with the figures (2026-12-16); they need reading off a real iPhone's Record Video screen. Close to `1080p-vs-4k-iphone`: consider a table there instead of a page | Video shrink |
 | open | slo-mo video storage iphone | Why slo-mo is large, converting to normal speed | Video shrink |
 | published | how to cut out the middle of a video on iphone | `cut-middle-of-video-iphone` | Trim tool |
 
@@ -56,7 +57,7 @@ When Search Console has data, real queries beat anything on this list.
 | Status | Keyword | Angle | Tie-back |
 | --- | --- | --- | --- |
 | published | high efficiency vs most compatible iphone | `high-efficiency-vs-most-compatible-iphone` | Setting only affects new shots; app handles old ones |
-| open | best iphone video settings to save storage | 1080p/30 for everyday, when 4K is worth it | Shrinking what's already shot |
+| published | 1080p vs 4k iphone | `1080p-vs-4k-iphone` (from the row "best iphone video settings to save storage", 2026-12-16) | Shrinking what's already shot |
 | open | proraw file size iphone | When ProRAW is worth 25 MB+ a photo | Large-file review |
 | open | what is hdr video iphone storage | HDR, Dolby Vision, and file size | Video shrink |
 | dropped | turn off live photos permanently | Already answered in `live-photos-storage-iphone` (Preserve Settings step and FAQ), 2026-12-09; improve that page instead | Live Photos to stills |

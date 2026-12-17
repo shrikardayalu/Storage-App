@@ -68,7 +68,7 @@ A smaller copy is also the way through when a clip won't go in a text. For the o
 
 Go to **Settings → Camera**:
 
-- **Record Video:** choose **1080p HD at 30 fps** for everyday clips. Switch to 4K only when you need it.
+- **Record Video:** choose **1080p HD at 30 fps** for everyday clips. Switch to 4K only when you need it. Here's [when 4K is worth the space and when 1080p is enough](/guides/1080p-vs-4k-iphone).
 - **Formats:** choose **High Efficiency**, which records HEVC video that's much smaller than the older "Most Compatible" format. Here's [how High Efficiency and Most Compatible differ](/guides/high-efficiency-vs-most-compatible-iphone).
 - **Record Slo-mo:** a lower setting also helps if you use slo-mo a lot.
 
