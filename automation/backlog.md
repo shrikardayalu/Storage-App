@@ -31,13 +31,14 @@ When Search Console has data, real queries beat anything on this list.
 | Status | Keyword | Angle | Tie-back |
 | --- | --- | --- | --- |
 | draft | delete burst photos iphone | `delete-burst-photos-iphone` (draft: post-Done prompt and Bursts collection need a device check) | Best-shot picker (free) |
+| open | iphone screen recording hdr or sdr | Settings → General → Screen Capture (Apple iph2d2500abc): SDR = PNG screenshots + HEVC recordings, HDR = HEIF + HEVC (HDR10); no Apple figure on size difference, so only worth a page if Search Console shows the query | Screenshot re-save, video shrink |
 | open | how to find blurry photos on iphone | No built-in filter; manual ways and limits | Swipe to clean |
 | open | why are iphone screenshots so large | PNG vs HEIC for screenshots, what re-saving does | Screenshot re-save (Pro) |
 | open | what happens if i offload the photos app on iphone | Search Console 2026-12-16: 5 impressions at positions 7-9 across three phrasings, landing on offload-vs-delete-app-iphone, which doesn't answer it; add a section or FAQ there once an Apple source is found | Photos is where the space is; shrink instead |
 | dropped | how to delete photos from iphone but not icloud | Same intent as `does-deleting-photos-from-iphone-delete-from-icloud` (2026-12-05): a section there | Shrinking instead of deleting |
 | published | how to see photo file size on iphone | `photo-file-size-iphone` | Scan shows where the space went |
 | open | is cleanup app safe for iphone | Search Console 2026-12-07: 4 impressions at position 80, landing elsewhere; check whether `are iphone cleaner apps safe` (compare) owns it before writing | Honest fit |
-| open | delete screen recordings iphone | Find them, trim them, why they're huge | Trim and shrink |
+| published | delete screen recordings iphone | `delete-screen-recordings-iphone` (2026-12-22) | Trim and shrink |
 
 ## Core: videos
 

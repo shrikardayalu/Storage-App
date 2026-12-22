@@ -60,7 +60,7 @@ Apple doesn't publish file sizes per minute, so check rather than guess. These a
 
 | Check first | Why |
 | --- | --- |
-| Your longest videos | At the same settings, a longer recording holds more footage. Concerts, school shows and screen recordings add up fast |
+| Your longest videos | At the same settings, a longer recording holds more footage. Concerts, school shows and [forgotten screen recordings](/guides/delete-screen-recordings-iphone) add up fast |
 | Slo-mo videos | Recorded at high frame rates; the default is set in **Settings → Camera → Record Slo-mo** |
 | Videos shot in 4K or at 60 fps | Your recording settings are in **Settings → Camera → Record Video** |
 | Videos recorded in **Most Compatible** | Apple says HEVC (**High Efficiency**) uses less space than H.264 at the same quality |
