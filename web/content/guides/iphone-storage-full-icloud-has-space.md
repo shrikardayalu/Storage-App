@@ -20,7 +20,7 @@ faq:
   - q: "If I delete photos from my iPhone, are they still in iCloud?"
     a: "Not if you use iCloud Photos. Apple says photos and videos you delete on one device are deleted everywhere you use iCloud Photos. They wait in **Recently Deleted** for 30 days, then they're gone for good."
   - q: "Does iCloud Backup take up space on my iPhone?"
-    a: "iCloud Backup counts against your iCloud storage, not your phone's. If iCloud is full, Apple says your device won't back up to iCloud, so it's worth keeping iCloud from filling up even when the phone is the one complaining."
+    a: "iCloud Backup counts against your iCloud storage, not your phone's. If iCloud is full, Apple says your device won't back up to iCloud, so it's worth keeping iCloud from filling up even when the phone is the one complaining. If the backup itself is huge, here's [what makes an iPhone backup so big](/guides/why-is-iphone-backup-so-big)."
   - q: "Can I turn off iCloud Photos to get space back?"
     a: "It won't help in the way you'd hope. With Optimize Storage on, the full-size originals are kept in iCloud, not on the phone. If you're thinking about turning iCloud Photos off, make a backup copy of your library first, as Apple recommends."
 ---

@@ -75,7 +75,7 @@ Deleting a backup also turns off iCloud Backup for that device, so don't do this
 
 In the same **Backups** screen, tap your current iPhone and turn off apps you don't need backed up, then tap **Turn Off** to confirm. That app's backup data is removed from iCloud. Some apps are always backed up and can't be turned off.
 
-If you don't use iCloud Photos, your whole photo library is part of the backup. Apple shows its size as **Photo Library** on that same screen, and suggests saving photos to a computer if it's too big.
+If you don't use iCloud Photos, your whole photo library is part of the backup. Apple shows its size as **Photo Library** on that same screen, and suggests saving photos to a computer if it's too big. More on [why an iPhone backup gets so big](/guides/why-is-iphone-backup-so-big) and each way to shrink it.
 
 ### 3. Clear out photos and videos you don't want
 
