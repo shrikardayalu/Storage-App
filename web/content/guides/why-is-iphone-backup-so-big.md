@@ -1,7 +1,7 @@
 ---
 title: "Why Is My iPhone Backup So Big? What's in It and How to Shrink It"
 seoTitle: "Why Is My iPhone Backup So Big? How to Make It Smaller"
-description: "What an iCloud backup actually holds, why photos and Messages often make it huge, and how to check Next Backup Size and cut it down without losing anything."
+description: "What an iCloud backup holds, why photos and Messages often make it huge, and how to check Next Backup Size and cut it down without losing anything."
 topic: icloud-and-backup
 primaryKeyword: "why is my iphone backup so big"
 published: 2026-12-23
