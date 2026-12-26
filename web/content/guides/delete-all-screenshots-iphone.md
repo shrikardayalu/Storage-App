@@ -56,6 +56,8 @@ Deleted screenshots go to **Recently Deleted** and keep using storage for about 
 
 When you take a screenshot, a preview appears in the corner. Tap it, mark it up or share it, then tap **Done** and choose **Delete Screenshot**. It never makes it into your library.
 
+If the ones you keep take more room than you'd expect, it's the format: here's [why iPhone screenshots are so large](/guides/why-are-iphone-screenshots-so-large) and the setting that saves them as HEIF instead of PNG.
+
 ## Next: the bigger files
 
 Screenshots are a quick win, but videos are usually where most of the space is. Here's [what to delete first when your iPhone is full](/guides/iphone-storage-full), and [how to find duplicate photos](/guides/delete-duplicate-photos-iphone) too.

@@ -66,6 +66,7 @@ None of these change the original in your library. They make a compatible copy f
 ## What changes when you switch
 
 - **Only new shots are affected.** Nothing already in your library is converted, in either direction. Switching to High Efficiency today won't shrink last year's videos.
+- **Screenshots don't follow it.** They have their own SDR/HDR choice under **Settings → General → Screen Capture**, which is [why iPhone screenshots are so large](/guides/why-are-iphone-screenshots-so-large) even with High Efficiency on.
 - **Some video modes need High Efficiency.** On many iPhones, the most demanding options under **Settings → Camera → Record Video** only appear with High Efficiency selected. If a mode such as 4K at 60 fps has vanished, this is usually why.
 - **Storage estimates change.** The per-minute sizes listed at the bottom of the **Record Video** screen reflect the format you've chosen. Flip the setting and look again to see the difference on your own model.
 
