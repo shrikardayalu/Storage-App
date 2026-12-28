@@ -92,6 +92,6 @@ If a 25 MB limit is the target, you may need both.
 
 ## Other ways to send it
 
-Email isn't always the best route for a big video. If the person is in the same room, **AirDrop** is usually simpler than any email. For Messages limits, AirDrop steps and the rest, see [what to do when a video is too large to send on iPhone](/guides/video-too-large-to-send-iphone).
+Email isn't always the best route for a big video. If the person is in the same room, **AirDrop** is usually simpler than any email, and Apple lists no size limit for it (here's [what to check when a big AirDrop fails](/guides/airdrop-size-limit)). For Messages limits, AirDrop steps and the rest, see [what to do when a video is too large to send on iPhone](/guides/video-too-large-to-send-iphone).
 
 And if you're emailing long videos often because your phone is full of them, the bigger win is making the library itself smaller. [How to find the largest videos on iPhone](/guides/find-largest-videos-iphone) shows where to start.

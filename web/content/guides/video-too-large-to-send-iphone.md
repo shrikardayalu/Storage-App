@@ -62,7 +62,7 @@ AirDrop sends the full video straight to a nearby iPhone, iPad, Mac, or Apple Vi
 5. Tap **AirDrop**, then tap their name or device.
 6. They get an alert and tap **Accept**.
 
-If you walk out of range after the transfer starts, Apple says it carries on over the internet. That can use cellular data, which matters for a big file.
+If you walk out of range after the transfer starts, Apple says it carries on over the internet. That can use cellular data, which matters for a big file. Apple lists no AirDrop size limit; if a large video keeps failing, see [why big videos fail to AirDrop](/guides/airdrop-size-limit) for the checks that usually fix it.
 
 ## Send it by email with Mail Drop (anyone, anywhere)
 

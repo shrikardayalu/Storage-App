@@ -90,6 +90,8 @@ When Search Console has data, real queries beat anything on this list.
 | dropped | imessage video length limit | Folded into `video-too-large-to-send-iphone` on 2026-11-30: Apple publishes no number, so it's a section there, not a page | Video shrink |
 | open | share video with icloud link iphone | Copy iCloud Link: steps, how long the link lasts (not on Apple's sharing pages checked 2026-11-20; find a source) | Video shrink |
 | open | airdrop not working iphone | Range, Wi-Fi/Bluetooth, Everyone for 10 Minutes, over-the-internet fallback | Sending big videos |
+| published `airdrop-size-limit` | airdrop size limit | Search Console 2026-12-28: "airdrop size limit", "airdrop file size limit", "how big of a file can you airdrop", "airdrop large files" (6 impressions, positions 54-76) with no page targeting them; Apple lists no limit, so the page covers what actually fails | Shrink before sending |
+| open | airdrop over cellular data iphone | Out-of-range transfers (Apple iphcd8b9f0af); only if Search Console shows the query, else it stays a FAQ on airdrop-size-limit | Sending big videos |
 | published | how to email a large video from iphone | `email-large-video-iphone` | Video shrink |
 | open | send large video outlook iphone | Outlook app attachment limits and OneDrive links; needs a Microsoft source | Video shrink |
 | open | how to send long videos on iphone | Search Console 2026-12-05: "send a long video from iphone to iphone", "send long videos on iphone", "share long videos iphone" (about 25 impressions, positions 22-50) land on video-too-large-to-send-iphone; try a heading/title for "long" there before a new page | Video shrink |
