@@ -94,6 +94,19 @@ extension View {
     }
 }
 
+/// Starts the surrounding screen's tour again. Nil while the tour can't run.
+/// Home has no navigation bar, so it places its own question mark with this.
+private struct ReplayTourKey: EnvironmentKey {
+    static let defaultValue: (() -> Void)? = nil
+}
+
+extension EnvironmentValues {
+    var replayTour: (() -> Void)? {
+        get { self[ReplayTourKey.self] }
+        set { self[ReplayTourKey.self] = newValue }
+    }
+}
+
 // MARK: - Tour
 
 /// Runs a screen's tour the first time it opens, and again from its question mark.
@@ -114,6 +127,7 @@ private struct FeatureTourModifier: ViewModifier {
     func body(content: Content) -> some View {
         ScrollViewReader { scroll in
             content
+                .environment(\.replayTour, enabled ? { go(0) } : nil)
                 .accessibilityHidden(step != nil)
                 .overlayPreferenceValue(TourAnchors.self) { anchors in
                     GeometryReader { geometry in
@@ -133,9 +147,6 @@ private struct FeatureTourModifier: ViewModifier {
                     if tour != .home {
                         ToolbarItem(placement: .topBarTrailing) { help }
                     }
-                }
-                .overlay(alignment: .topTrailing) {
-                    if tour == .home, step == nil { help.padding(.trailing, 20).padding(.top, 12) }
                 }
                 .task(id: enabled) {
                     guard enabled, !seen, ScreenshotRoute.current == nil else { return }

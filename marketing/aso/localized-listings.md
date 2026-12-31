@@ -2,7 +2,7 @@
 
 Name, subtitle and keywords are in `metadata.json` (paste sheet: `metadata.md`).
 This file holds the rest of each listing: promotional text (170), description
-(4000) and What's New. Paste them into the matching localization in App Store
+(4000) and a first What's New line; the full 1.0.1 text is in `whats-new-1.0.1.md`. Paste them into the matching localization in App Store
 Connect once a build with the translations is uploaded. Screenshots are still
 English; new sets per language are a follow-up.
 

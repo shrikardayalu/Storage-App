@@ -66,15 +66,12 @@
 "save" = "절약";
 "Billed weekly, cancel anytime" = "매주 결제, 언제든 해지 가능";
 "Just {0}/week, billed yearly" = "주당 {0}, 연간 결제";
-"Pay once" = "한 번만 결제";
-"one-time offer" = "한정 제안";
+"Pay once, keep Pro forever" = "한 번 결제하고 Pro를 평생";
 "pay once" = "한 번 결제";
 "Not into subscriptions?\nPay once. Keep Pro forever." = "구독이 싫으신가요?\n한 번 결제하고 Pro를 평생 쓰세요.";
 "The same Pro as a subscription, without renewals: shrink and trim videos, Live Photos to stills, re-save screenshots, clear duplicates and junk in bulk, and one-tap Photo Cleanup. Future updates included." = "구독과 같은 Pro를 갱신 없이 이용하세요. 비디오 줄이기 및 다듬기, Live Photo 정지 사진 변환, 스크린샷 다시 저장, 중복 및 불필요한 사진 일괄 정리, 원탭 사진 정리. 향후 업데이트도 포함돼요.";
-" You can also find Lifetime in Settings." = " 평생 이용권은 설정에서도 찾을 수 있어요.";
 "one payment" = "한 번 결제";
 "Get Lifetime for {0}" = "{0}에 평생 이용권 구입";
-"No thanks" = "괜찮아요";
 "Not now" = "나중에";
 "Close" = "닫기";
 "Weekly" = "주간";

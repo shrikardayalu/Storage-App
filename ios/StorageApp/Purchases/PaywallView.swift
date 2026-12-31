@@ -12,8 +12,8 @@ struct PaywallContext: Equatable {
     static let generic = PaywallContext(proBytes: nil)
 }
 
-/// The whole upgrade flow: the main paywall (weekly and annual), then, if
-/// someone closes it without buying, a one-time lifetime offer. Calls
+/// The whole upgrade flow: the main paywall (weekly, annual and lifetime), then,
+/// the first time someone closes it without buying, a page about Lifetime. Calls
 /// `onDone` when finished, or dismisses itself when presented on its own.
 struct PaywallFlow: View {
     var context: PaywallContext = .generic
@@ -58,7 +58,7 @@ struct PaywallFlow: View {
     }
 }
 
-/// Main paywall: the person's own saving, what Pro does, and the two recurring plans.
+/// Main paywall: the person's own saving, what Pro does, and the three plans.
 struct PaywallView: View {
     let context: PaywallContext
     let onClose: () -> Void
@@ -72,11 +72,12 @@ struct PaywallView: View {
     @State private var boughtTick = 0
 
     /// One composition: pitch, benefits, plans and buy.
-    private var layout: some View {
-        VStack(alignment: .leading, spacing: 10) {
+    /// `compact` tightens it so three plans still fit a regular iPhone.
+    private func layout(compact: Bool) -> some View {
+        VStack(alignment: .leading, spacing: compact ? 6 : 10) {
             header
-            features
-            planPicker
+            features(compact: compact)
+            planPicker(compact: compact)
             footer
         }
         .padding(.horizontal, 20)
@@ -89,8 +90,9 @@ struct PaywallView: View {
         // phone, large text, an iPad running the iPhone app), it scrolls, so
         // the price, the terms and Restore are never cut off.
         ViewThatFits(in: .vertical) {
-            layout
-            ScrollView { layout }
+            layout(compact: false)
+            layout(compact: true)
+            ScrollView { layout(compact: true) }
                 .scrollIndicators(.hidden)
         }
         .overlay(alignment: .topTrailing) {
@@ -156,8 +158,8 @@ struct PaywallView: View {
         return L("you just freed \(ByteFormatter.string(freed, precision: .twoDecimals)). nice. there's")
     }
 
-    private var features: some View {
-        VStack(alignment: .leading, spacing: 11) {
+    private func features(compact: Bool) -> some View {
+        VStack(alignment: .leading, spacing: compact ? 6 : 11) {
             ForEach(Array(Plan.proFeatures.enumerated()), id: \.element.text) { index, feature in
                 HStack(spacing: 12) {
                     InkCheck(isOn: progress > 0.22 + Double(index) * 0.05, size: 22)
@@ -181,23 +183,23 @@ struct PaywallView: View {
             Spacer(minLength: 0)
         }
         .frame(maxHeight: .infinity, alignment: .top)
-        .onReceipt(padding: 16)
+        .onReceipt(padding: compact ? 12 : 16)
     }
 
-    private var planPicker: some View {
-        VStack(spacing: 8) {
+    private func planPicker(compact: Bool) -> some View {
+        VStack(spacing: compact ? 6 : 8) {
             ForEach(Array(Plan.paywallPlans.enumerated()), id: \.element.id) { index, plan in
                 PlanOption(plan: plan, price: purchases.displayPrice(plan), annualPerWeek: purchases.annualPerWeek,
-                           savingsPercent: purchases.annualSavingsPercent, isSelected: plan == selected) {
+                           savingsPercent: purchases.annualSavingsPercent, isSelected: plan == selected,
+                           padding: compact ? 8 : 12) {
                     selected = plan
                 }
                 // Outline then ink-wash, same sticker draw-in as the rest of the app.
-                .inkedIn(progress, start: 0.52 + CGFloat(index) * 0.14, length: 0.28,
+                .inkedIn(progress, start: 0.5 + CGFloat(index) * 0.1, length: 0.28,
                          seed: 40 &+ UInt64(index) &* 7)
             }
         }
-        // Room for the annual "save %" stamp that sits above the card.
-        .padding(.top, 12)
+        .padding(.top, compact ? 6 : 12)
     }
 
     private var footer: some View {
@@ -206,19 +208,26 @@ struct PaywallView: View {
                 if purchases.isPurchasing {
                     SketchSpinner(size: 22)
                 } else {
-                    Text(selected == .annual ? L("Get Pro for the year") : L("Get Pro"))
+                    Text(buyTitle)
                 }
             }
             .buttonStyle(.sticker)
             .disabled(purchases.isPurchasing)
             .inkedIn(progress, start: 0.78, length: 0.2, seed: 61)
 
-            Text(termsLine)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .settlesIn(progress, start: 0.9, length: 0.1)
+            // As tall as the longest plan's terms, so picking a plan never moves the page.
+            ZStack(alignment: .top) {
+                ForEach(Plan.paywallPlans) { plan in
+                    Text(purchases.disclosure(plan))
+                        .opacity(plan == selected ? 1 : 0)
+                        .accessibilityHidden(plan != selected)
+                }
+            }
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .settlesIn(progress, start: 0.9, length: 0.1)
 
             LegalLinks(onRestore: restore)
                 .disabled(purchases.isPurchasing)
@@ -226,8 +235,12 @@ struct PaywallView: View {
         }
     }
 
-    private var termsLine: String {
-        purchases.disclosure(selected)
+    private var buyTitle: String {
+        switch selected {
+        case .weekly: L("Get Pro")
+        case .annual: L("Get Pro for the year")
+        case .lifetime: L("Get Lifetime for \(purchases.displayPrice(.lifetime))")
+        }
     }
 
     private func buy() {
@@ -322,7 +335,10 @@ private struct PlanOption: View {
     let annualPerWeek: String
     let savingsPercent: Int
     let isSelected: Bool
+    var padding: CGFloat = 12
     let action: () -> Void
+    /// Keeps the "save %" stamp clear of the price, which grows with the text size.
+    @ScaledMetric(relativeTo: .headline) private var stampInset: CGFloat = 84
 
     var body: some View {
         Button(action: action) {
@@ -348,12 +364,13 @@ private struct PlanOption: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .sticker(fill: isSelected ? Theme.mintSoft : Theme.surface, padding: 12)
+        .sticker(fill: isSelected ? Theme.mintSoft : Theme.surface, padding: padding)
         .overlay(alignment: .topTrailing) {
             if plan == .annual {
                 RubberStamp(top: L("save"), main: "\(savingsPercent)%", color: Theme.tomatoInk, angle: 8)
                     .scaleEffect(0.62)
-                    .offset(x: 6, y: -14)
+                    .offset(y: -14)
+                    .padding(.trailing, stampInset)
                     .boilingShape(0.35, seed: 9)
             }
         }
@@ -366,16 +383,15 @@ private struct PlanOption: View {
         switch plan {
         case .weekly: L("Billed weekly, cancel anytime")
         case .annual: L("Just \(annualPerWeek)/week, billed yearly")
-        case .lifetime: L("Pay once")
+        case .lifetime: L("Pay once, keep Pro forever")
         }
     }
 }
 
-/// Shown once as an offer, after someone closes the paywall without buying,
-/// and any time from Settings > Pro, where it's a plain way to buy Lifetime.
+/// Lifetime on a page of its own: shown once after someone closes the paywall
+/// without buying, and any time from Settings > Pro. It's also a plan on the
+/// main paywall at the same price, so nothing here calls it a limited offer.
 struct LifetimeOfferView: View {
-    /// False when opened from Settings: no "one-time offer" wording there.
-    var isOneTimeOffer = true
     @Environment(PurchaseStore.self) private var purchases
     @State private var progress: CGFloat = 0
     @State private var message: PaywallMessage?
@@ -394,7 +410,7 @@ struct LifetimeOfferView: View {
                 .stamped(progress, at: 0.05)
 
             VStack(spacing: 10) {
-                Text(isOneTimeOffer ? L("one-time offer") : L("pay once"))
+                Text(L("pay once"))
                     .font(.hand(20))
                     .foregroundStyle(Theme.accent)
                     .handwritten(progress, start: 0.12, length: 0.15)
@@ -403,8 +419,7 @@ struct LifetimeOfferView: View {
                     .multilineTextAlignment(.center)
                     .boiling()
                 // A tester bought Lifetime and wasn't sure what it gets, so it's spelled out.
-                Text(L("The same Pro as a subscription, without renewals: shrink and trim videos, Live Photos to stills, re-save screenshots, clear duplicates and junk in bulk, and one-tap Photo Cleanup. Future updates included.")
-                     + (isOneTimeOffer ? L(" You can also find Lifetime in Settings.") : ""))
+                Text(L("The same Pro as a subscription, without renewals: shrink and trim videos, Live Photos to stills, re-save screenshots, clear duplicates and junk in bulk, and one-tap Photo Cleanup. Future updates included."))
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -441,7 +456,7 @@ struct LifetimeOfferView: View {
                 }
                 .buttonStyle(.sticker)
 
-                Button(isOneTimeOffer ? L("No thanks") : L("Not now"), action: onClose)
+                Button(L("Not now"), action: onClose)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
 

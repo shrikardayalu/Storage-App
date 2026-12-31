@@ -37,7 +37,7 @@ These block submission. In order:
 
 ## Worth doing first, but not blocking
 
-- [ ] **EU trader status.** Business → Agreements shows "Complete Compliance Requirements" for the Digital Services Act. Until you declare trader or non-trader, the app isn't offered in the 27 EU countries; everywhere else it is. It can be done after launch, and the EU storefronts open once Apple accepts it.
+- [x] **EU trader status** (active, checked 2026-12-31; the app is listed in Germany and France).
 - [x] **TestFlight for friends.** External testing passed Beta App Review (2026-11-21) and the build is going out to testers. Ask them to try Limited Photos access, an iCloud-only video and large text (step 6), and collect what they report.
   - [ ] Build 61 (the submitted build) is in TestFlight; add it to "SimpleShrink First Testers" so the testers check their own fixes.
   - [ ] First tester report (2026-11-30): Limited and full access fine, large text fine (692-photo library, no iCloud videos). Fixed in build 61 (in TestFlight and the submitted build), not yet checked by the testers: Swipe to clean cards stuck on a spinner (quick thumbnail first, Skip after 5 s), squished captions under the action buttons at large text, Library tab unclear, Live Photos wording, Pro hard to find, Lifetime unexplained, and a time-left estimate for video shrinking (about 1 min per video). Ask the testers to check these on build 61.
@@ -46,7 +46,7 @@ These block submission. In order:
 - [ ] **Have someone qualified read `/privacy` and `/terms`.** They match the code but aren't legal advice. They name no legal entity and no governing law, on purpose.
 - [ ] **Update Next.js.** The site runs 16.4.2; a moderate advisory (GHSA-mfr8-8qww-v76h) is fixed in later versions. The site doesn't use the affected feature combination in any obvious way, but update anyway.
 - [x] **Other App Store localizations** (2026-12-04). All 13 are on version 1.0.1 in App Store Connect: name, subtitle, keywords, description, promotional text and URLs, checked after reload. They go live with the next build, which needs version 1.0.1 (already set in `project.yml`).
-  - [ ] Write "What's New in This Version" for 1.0.1 before submitting (every localization needs it).
+  - [ ] Paste "What's New in This Version" for 1.0.1 into every localization before submitting. Drafted in `marketing/aso/whats-new-1.0.1.md` (2026-12-31).
 - [x] **Header and search results assets** uploaded (2026-11-20): `marketing/aso/creative/out/header.png` (3840 x 1646) and `search.png` (3840 x 2560), rendered by `node marketing/aso/creative/render.mjs` (add `--guides` to see Apple's safe areas). Checked in App Store Connect's Device Preview on iPhone and iPad. They show on iOS 27 and later.
 
 ## Launch day

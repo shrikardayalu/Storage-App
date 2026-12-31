@@ -135,7 +135,7 @@ Paste this into **App Review Information → Notes**. No sign-in is needed.
 >
 > Every deletion is reviewed on screen and confirmed by iOS. Photos go to Recently Deleted, and the app then shows how to empty it and measures the space that comes back.
 >
-> Pro can be bought from the paywall (weekly or annual). Lifetime is at Settings → Pro → Get Lifetime, Pay Once, and is also offered once after closing the paywall. Purchases are restored from the paywall or Settings → Pro → Restore Purchases, and managed from Settings → Pro → Manage Subscription.
+> Pro can be bought from the paywall (weekly, annual or lifetime). Lifetime is also at Settings → Pro → Get Lifetime, Pay Once. Purchases are restored from the paywall or Settings → Pro → Restore Purchases, and managed from Settings → Pro → Manage Subscription.
 >
 > Photos access: the app needs Full Access to make changes. With "Limit Access" it shows the picked photos and says that cleanups need full access, with a button to Settings.
 >

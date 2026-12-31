@@ -12,7 +12,7 @@ fall back to simulated purchases. Release builds never simulate.
 | -------- | ------------- | -------------------------------------------------- |
 | Weekly   | $4.99/week    | Main paywall, site                                 |
 | Annual   | $24.99/year   | Main paywall (selected by default), site ("save 90%") |
-| Lifetime | $34.99 once   | App only: offered once after the paywall is closed without buying, and always in Settings > Pro |
+| Lifetime | $34.99 once   | App only: main paywall, its own page once after the paywall is closed without buying, and always in Settings > Pro |
 
 Free does it by hand; Pro does the heavy hitters, and does them in one tap.
 

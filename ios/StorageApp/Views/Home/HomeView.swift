@@ -114,6 +114,7 @@ struct HomeView: View {
 /// The phone's real free space, how full it is, and what the app has freed so far.
 private struct StorageSummaryCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.replayTour) private var replayTour
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -124,7 +125,11 @@ private struct StorageSummaryCard: View {
                         Text(L("free"))
                             .font(.title3.weight(.semibold))
                             .foregroundStyle(.secondary)
+                        // Room for the question mark laid over this corner.
+                        Spacer(minLength: 26)
                     }
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                     UsageBar(fraction: snapshot.usedFraction)
                     HStack {
                         Text(L("\(ByteFormatter.string(snapshot.usedBytes, precision: .twoDecimals)) of \(ByteFormatter.string(snapshot.advertisedCapacityBytes)) used"))
@@ -139,6 +144,7 @@ private struct StorageSummaryCard: View {
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(accessibilityText(snapshot))
+                .overlay(alignment: .topTrailing) { tourButton }
             } else if model.storageReadFailed {
                 Text(L("Couldn't read this iPhone's storage."))
                     .font(.subheadline)
@@ -172,6 +178,22 @@ private struct StorageSummaryCard: View {
             }
         }
         .sticker(padding: 18)
+    }
+
+    /// Replays Home's tour. On this card, not in the header, where it sat on top of Get Pro.
+    private var tourButton: some View {
+        Button { replayTour?() } label: {
+            Image(systemName: "questionmark.circle")
+                .font(.system(size: 20))
+                .foregroundStyle(.secondary)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        // A full-size tap area that reaches into the card's padding.
+        .padding(-12)
+        .disabled(replayTour == nil)
+        .accessibilityLabel(L("Show this screen's tour"))
     }
 
     private func accessibilityText(_ snapshot: StorageSnapshot) -> String {

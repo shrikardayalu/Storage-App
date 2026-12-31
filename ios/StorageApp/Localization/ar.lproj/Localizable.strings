@@ -66,15 +66,12 @@
 "save" = "وفّر";
 "Billed weekly, cancel anytime" = "يُدفع أسبوعيًا، ويمكنك الإلغاء في أي وقت";
 "Just {0}/week, billed yearly" = "فقط {0} في الأسبوع، يُدفع سنويًا";
-"Pay once" = "ادفع مرة واحدة";
-"one-time offer" = "عرض لمرة واحدة";
+"Pay once, keep Pro forever" = "ادفع مرة واحدة واحتفظ بـ Pro للأبد";
 "pay once" = "ادفع مرة واحدة";
 "Not into subscriptions?\nPay once. Keep Pro forever." = "لا تحب الاشتراكات؟\nادفع مرة واحدة واحتفظ بـ Pro للأبد.";
 "The same Pro as a subscription, without renewals: shrink and trim videos, Live Photos to stills, re-save screenshots, clear duplicates and junk in bulk, and one-tap Photo Cleanup. Future updates included." = "Pro نفسه كما في الاشتراك، بلا تجديد: تصغير الفيديوهات وقصّها، وتحويل صور Live إلى صور ثابتة، وإعادة حفظ لقطات الشاشة، وحذف المكررات والصور غير المفيدة دفعة واحدة، وتنظيف الصور بنقرة واحدة. التحديثات القادمة مشمولة.";
-" You can also find Lifetime in Settings." = " تجد الخطة مدى الحياة في الإعدادات أيضًا.";
 "one payment" = "دفعة واحدة";
 "Get Lifetime for {0}" = "احصل على الخطة مدى الحياة مقابل {0}";
-"No thanks" = "لا، شكرًا";
 "Not now" = "ليس الآن";
 "Close" = "إغلاق";
 "Weekly" = "أسبوعي";

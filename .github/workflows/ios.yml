@@ -106,7 +106,7 @@ jobs:
           done
           xcrun simctl ui "$UDID" content_size large
           ls screenshots
-      - name: Screenshots on the smallest iPhone and an iPad
+      - name: Screenshots on the smallest iPhone, a regular one and an iPad
         # App Review also runs iPhone apps on small phones and on iPad. These
         # show whether the paywall, the Lifetime page and onboarding still fit.
         # Never fails the run: the devices on the runner change with Xcode.
@@ -124,7 +124,7 @@ jobs:
           print(found[0]["udid"] if found else "")
           ' "$1"
           }
-          for kind in "iPhone SE" "iPad"; do
+          for kind in "iPhone SE" "iPhone 16e" "iPad"; do
             UDID=$(pick "$kind")
             if [ -z "$UDID" ]; then echo "::warning::No $kind simulator on this runner"; continue; fi
             name=$(echo "$kind" | tr 'A-Z ' 'a-z-')

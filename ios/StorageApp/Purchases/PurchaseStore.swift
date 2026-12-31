@@ -84,8 +84,7 @@ final class PurchaseStore {
     /// Purchases are simulated because the App Store has no products for this build.
     var isSimulated: Bool { allowsSimulation && storeUnavailable }
 
-    /// The lifetime deal is a one-time offer: shown after the first paywall
-    /// dismissal, then never again.
+    /// The Lifetime page follows the first paywall dismissal, then never again.
     var canShowLifetimeOffer: Bool {
         !isPro && !defaults.bool(forKey: Keys.lifetimeOfferShown)
     }
@@ -226,7 +225,7 @@ final class PurchaseStore {
         return .purchased
     }
 
-    /// Clears a simulated plan and the one-time offer, for trying the flow again.
+    /// Clears a simulated plan and the Lifetime page's "already shown" mark, for trying the flow again.
     func resetSimulation() {
         activePlan = isSimulated ? nil : activePlan
         for key in [Keys.simulatedPlan, Keys.lifetimeOfferShown] {

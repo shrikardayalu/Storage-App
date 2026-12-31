@@ -44,9 +44,9 @@ enum PaywallConfig {
 /// What Pro can be bought as. Prices match web/src/lib/pricing.ts and
 /// `Products.storekit`; on a real store the paywall shows `Product.displayPrice`.
 ///
-/// The main paywall shows only `weekly` and `annual`. `lifetime` is offered
-/// once after someone dismisses the paywall without buying, and stays
-/// available in Settings > Pro.
+/// The main paywall shows all three, with `annual` selected. `lifetime` also
+/// has its own page, shown once after someone dismisses the paywall without
+/// buying, and always available in Settings > Pro.
 enum Plan: String, CaseIterable, Identifiable {
     case weekly
     case annual
@@ -54,7 +54,7 @@ enum Plan: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    static let paywallPlans: [Plan] = [.weekly, .annual]
+    static let paywallPlans: [Plan] = [.weekly, .annual, .lifetime]
 
     /// App Store Connect product IDs. Weekly and annual share one subscription
     /// group, so switching between them replaces rather than stacks.

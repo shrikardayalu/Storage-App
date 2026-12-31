@@ -147,7 +147,7 @@ private struct ProSection: View {
             } else {
                 Button(L("Upgrade to Pro")) { showingPaywall = true }
             }
-            // Always here, so Lifetime can be bought after the one-time offer has gone.
+            // Always here, so Lifetime can be bought without going through the paywall.
             if purchases.activePlan != .lifetime {
                 Button {
                     showingLifetime = true
@@ -174,7 +174,7 @@ private struct ProSection: View {
         }
         .manageSubscriptionsSheet(isPresented: $showingManage)
         .fullScreenCover(isPresented: $showingLifetime) {
-            LifetimeOfferView(isOneTimeOffer: false, onClose: { showingLifetime = false }, onPurchased: { showingLifetime = false })
+            LifetimeOfferView(onClose: { showingLifetime = false }, onPurchased: { showingLifetime = false })
                 .background(PaperBackground())
                 .tint(Theme.accent)
         }
