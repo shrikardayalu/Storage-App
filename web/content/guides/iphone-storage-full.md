@@ -95,4 +95,4 @@ A few built-in settings keep storage from filling back up:
 
 ## The short version
 
-Check **iPhone Storage**, go after videos first, and shrink before you delete: compress, trim, and keep Live Photos as stills. Then clear true clutter and empty **Recently Deleted**. For most people, that gets back more space than everything else combined.
+Check **iPhone Storage**, go after videos first, and shrink before you delete: compress, trim, and keep Live Photos as stills. Then clear true clutter and empty **Recently Deleted**. For most people, that gets back more space than everything else combined. And if you're wondering whether you can just add storage instead, here's [what your options are when an iPhone runs out of room](/guides/can-you-add-storage-to-iphone).

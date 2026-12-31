@@ -24,7 +24,8 @@ When Search Console has data, real queries beat anything on this list.
 | open | why is my iphone storage full after deleting everything | Search results are forums and vendor pages; check whether it is a distinct intent from `iphone-storage-full-but-nothing-on-phone` before writing, else add it as a section there | Scan shows where it went |
 | published | why is messages taking up so much storage on iphone | `messages-taking-up-storage-iphone` (from the row "messages taking up storage iphone", 2026-12-14) | Photos and videos are usually next on the list |
 | open | how much storage do i need on iphone | 128 vs 256 vs 512 by how you shoot | Shrinking as the cheaper alternative |
-| open | buy more iphone storage (can you add storage to an iphone) | You can't add internal storage; iCloud vs external vs shrinking | Shrinking is the one that's free |
+| published | buy more iphone storage (can you add storage to an iphone) | `can-you-add-storage-to-iphone` (2026-12-31) | Shrinking is the one that's free |
+| open | if i offload my photos app will i lose my photos | Search Console 2026-12-31: 6 impressions at positions 7-9 across four phrasings on offload-vs-delete-app-iphone; still needs an Apple source on whether Photos can be offloaded at all before adding a section there | Photos is where the space is; shrink instead |
 
 ## Core: photos and screenshots
 

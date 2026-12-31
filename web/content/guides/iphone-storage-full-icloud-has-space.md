@@ -16,7 +16,7 @@ ctaBody: "{app} finds the videos and Live Photos taking the most room and shrink
 quickAnswer: "iPhone storage and iCloud storage are two separate meters, so free space in iCloud doesn't add any room to your phone. The one place iCloud can take weight off the phone is Photos: turn on iCloud Photos with **Optimize Storage** (**Settings → [your name] → iCloud → Photos**, then **iPhone Storage → Optimize Storage** on iOS 27, or just **Optimize Storage** on iOS 26 and earlier), and the phone keeps smaller versions while iCloud keeps the originals. For everything else, check **Settings → General → iPhone Storage** and clear space on the phone itself."
 faq:
   - q: "Will buying more iCloud storage free up space on my iPhone?"
-    a: "Not by itself. A bigger iCloud plan only gives iCloud more room. It helps your phone only if you then use it, for example by turning on iCloud Photos with Optimize Storage so your original photos and videos live in iCloud instead of on the phone."
+    a: "Not by itself. A bigger iCloud plan only gives iCloud more room. It helps your phone only if you then use it, for example by turning on iCloud Photos with Optimize Storage so your original photos and videos live in iCloud instead of on the phone. There's no way to add built-in storage, so here's [what you can do instead when a phone runs out of room](/guides/can-you-add-storage-to-iphone)."
   - q: "If I delete photos from my iPhone, are they still in iCloud?"
     a: "Not if you use iCloud Photos. Apple says photos and videos you delete on one device are deleted everywhere you use iCloud Photos. They wait in **Recently Deleted** for 30 days, then they're gone for good."
   - q: "Does iCloud Backup take up space on my iPhone?"
