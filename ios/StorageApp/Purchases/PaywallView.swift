@@ -166,7 +166,7 @@ struct PaywallView: View {
                     Text(feature.text)
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
-                        .minimumScaleFactor(0.85)
+                        .minimumScaleFactor(0.75)
                 }
             }
             DashedRule().padding(.vertical, 2)
@@ -177,7 +177,7 @@ struct PaywallView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.85)
+                    .minimumScaleFactor(0.75)
             }
             // Grows the receipt into leftover height so plans stay tight underneath.
             Spacer(minLength: 0)
@@ -350,6 +350,8 @@ private struct PlanOption: View {
                     Text(subtitle)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                        // How it's billed is never cut off: it shrinks a little instead.
+                        .minimumScaleFactor(0.75)
                 }
                 Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 0) {
