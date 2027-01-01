@@ -46,7 +46,8 @@ These block submission. In order:
 - [ ] **Have someone qualified read `/privacy` and `/terms`.** They match the code but aren't legal advice. They name no legal entity and no governing law, on purpose.
 - [ ] **Update Next.js.** The site runs 16.4.2; a moderate advisory (GHSA-mfr8-8qww-v76h) is fixed in later versions. The site doesn't use the affected feature combination in any obvious way, but update anyway.
 - [x] **Other App Store localizations** (2026-12-04). All 13 are on version 1.0.1 in App Store Connect: name, subtitle, keywords, description, promotional text and URLs, checked after reload. They go live with the next build, which needs version 1.0.1 (already set in `project.yml`).
-  - [ ] Paste "What's New in This Version" for 1.0.1 into every localization before submitting. Drafted in `marketing/aso/whats-new-1.0.1.md` (2026-12-31).
+  - [x] 1.0.1 prepared in App Store Connect (2027-01-01): build 67 attached, What's New in all 15 localizations, German listing added, Korean and Arabic listings switched from English to native text, reviewer notes updated for Lifetime on the paywall.
+  - [ ] Try build 67 from TestFlight on an iPhone (paywall, Home, Arabic), then press Add for Review and submit 1.0.1.
 - [x] **Header and search results assets** uploaded (2026-11-20): `marketing/aso/creative/out/header.png` (3840 x 1646) and `search.png` (3840 x 2560), rendered by `node marketing/aso/creative/render.mjs` (add `--guides` to see Apple's safe areas). Checked in App Store Connect's Device Preview on iPhone and iPad. They show on iOS 27 and later.
 
 ## Launch day

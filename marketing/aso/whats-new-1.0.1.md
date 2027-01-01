@@ -1,7 +1,7 @@
 # What's New in 1.0.1
 
-Paste each block into **What's New in This Version** for that localization in App
-Store Connect. Draft: nothing here is submitted. Only English, German, Korean and
+In **What's New in This Version** for all 15 localizations in App Store Connect
+since 2027-01-01, checked after a reload. Not submitted yet. Only English, German, Korean and
 Arabic are translated inside the app; the others are store text only.
 
 ## en-US
@@ -73,7 +73,7 @@ Außerdem neu:
 ## ar-SA
 
 ```text
-SimpleShrink متوفر الآن بالعربية.
+تطبيق SimpleShrink متوفر الآن بالعربية.
 
 وفي هذا التحديث أيضًا:
 - الخطة مدى الحياة متاحة الآن بجانب الخطتين الأسبوعية والسنوية: ادفع مرة واحدة فقط.

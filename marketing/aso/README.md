@@ -63,7 +63,8 @@ Things to know about this setup:
   (zh-Hans has "SimpleShrink: Camera Roll Tidy") and carries its theme in the subtitle and
   keywords. In App Store Connect, add one localization per page load, save, then reload;
   adding a second one before reloading fails without saying so.
-- The app is English-only, so every localization is written in English. A
+- The app speaks English, German, Korean and Arabic, and those listings are native
+  (`localized-listings.md`). Every other localization is written in English. A
   shopper in the US whose iPhone is set to Spanish sees the Spanish (Mexico)
   listing, in English. The same listings are what Mexico, France, Brazil and
   the other home countries of these languages see.
